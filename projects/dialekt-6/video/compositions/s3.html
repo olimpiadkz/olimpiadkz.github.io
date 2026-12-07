@@ -15,21 +15,21 @@
     .s3-note { margin-top: 22px; font-size: 38px; font-weight: 700; color: #5b6b76; }
   </style>
   <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
-    <div id="s3-head" class="clip" data-start="0.2" data-duration="14.8">Әдеби тіл — баршаға ортақ</div>
-    <div id="s3-sub" class="clip" data-start="1" data-duration="14">Жазуда, кітапта, теледидарда, мектепте</div>
-    <div id="s3-c1" class="s3-chip clip" data-start="2" data-duration="13">
+    <div id="s3-head" class="clip" data-start="0.2" data-duration="14.9">Әдеби тіл — баршаға ортақ</div>
+    <div id="s3-sub" class="clip" data-start="1.6" data-duration="13.5">Жазуда, кітапта, теледидарда, мектепте</div>
+    <div id="s3-c1" class="s3-chip clip" data-start="4.0" data-duration="11.1">
       <svg viewBox="0 0 100 100"><path d="M50 25 C38 18 22 18 12 22 V80 C22 76 38 76 50 83 C62 76 78 76 88 80 V22 C78 18 62 18 50 25 Z M50 25 V83"/></svg>Кітап
     </div>
-    <div id="s3-c2" class="s3-chip clip" data-start="2.8" data-duration="12.2">
+    <div id="s3-c2" class="s3-chip clip" data-start="4.6" data-duration="10.5">
       <svg viewBox="0 0 100 100"><rect x="14" y="18" width="72" height="64" rx="4"/><path d="M24 32 H76 M24 46 H50 M24 58 H50 M24 70 H50 M58 46 H76 V70 H58 Z"/></svg>Газет
     </div>
-    <div id="s3-c3" class="s3-chip clip" data-start="3.6" data-duration="11.4">
+    <div id="s3-c3" class="s3-chip clip" data-start="5.3" data-duration="9.8">
       <svg viewBox="0 0 100 100"><rect x="12" y="24" width="76" height="52" rx="6"/><path d="M38 88 H62 M50 76 V88 M36 10 L50 24 L64 10"/></svg>Теледидар
     </div>
-    <div id="s3-c4" class="s3-chip clip" data-start="4.4" data-duration="10.6">
+    <div id="s3-c4" class="s3-chip clip" data-start="6.4" data-duration="8.7">
       <svg viewBox="0 0 100 100"><rect x="10" y="18" width="80" height="54" rx="4"/><path d="M22 34 H58 M22 48 H48 M30 86 L40 72 M70 86 L60 72"/></svg>Мектеп
     </div>
-    <div id="s3-row" class="clip" data-start="6.5" data-duration="8.5">
+    <div id="s3-row" class="clip" data-start="8.7" data-duration="6.4">
       <div id="s3-w1" class="s3-w"><div class="s3-big">қияр</div><div class="s3-note">әдеби сөз</div></div>
       <div id="s3-w2" class="s3-w"><div class="s3-big">бәдірең</div><div class="s3-note">диалект сөз · оңтүстікте</div></div>
     </div>
@@ -37,13 +37,13 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s3-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
-    tl.fromTo("#s3-sub", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1);
+    tl.fromTo("#s3-sub", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
     ["#s3-c1", "#s3-c2", "#s3-c3", "#s3-c4"].forEach((id, i) => {
-      tl.fromTo(id, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 2 + i * 0.8);
+      tl.fromTo(id, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, [4.0, 4.6, 5.3, 6.4][i]);
     });
-    tl.fromTo("#s3-w1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.5);
-    tl.fromTo("#s3-w2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.8);
-    tl.to("#root", { opacity: 0, duration: 0.4 }, 14.5);
+    tl.fromTo("#s3-w1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.7);
+    tl.fromTo("#s3-w2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 10.8);
+    tl.to("#root", { opacity: 0, duration: 0.4 }, 14.7);
     window.__timelines["s3"] = tl;
   </script>
 </template>

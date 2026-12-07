@@ -10,18 +10,18 @@
     #s8-r1 { top: 620px; } #s8-r2 { top: 740px; } #s8-r3 { top: 860px; }
   </style>
   <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
-    <div id="s8-tag" class="clip" data-start="0.2" data-duration="14.8">ҮЙ ТАПСЫРМАСЫ</div>
-    <div id="s8-q" class="clip" data-start="0.5" data-duration="14.5"><div id="s8-q-i">Сенің туған өлкеңде қандай диалект сөздер бар?</div></div>
-    <div id="s8-task" class="clip" data-start="5" data-duration="10"><div id="s8-task-i">Ата-әжеңнен сұрап, үш сөз жазып кел!</div></div>
-    <div id="s8-r1" class="s8-row clip" data-start="7" data-duration="8"><span class="s8-n">1</span><span id="s8-l1" class="s8-l"></span></div>
-    <div id="s8-r2" class="s8-row clip" data-start="7.6" data-duration="7.4"><span class="s8-n">2</span><span id="s8-l2" class="s8-l"></span></div>
-    <div id="s8-r3" class="s8-row clip" data-start="8.2" data-duration="6.8"><span class="s8-n">3</span><span id="s8-l3" class="s8-l"></span></div>
+    <div id="s8-tag" class="clip" data-start="0.2" data-duration="9.0">ҮЙ ТАПСЫРМАСЫ</div>
+    <div id="s8-q" class="clip" data-start="0.3" data-duration="8.9"><div id="s8-q-i">Сенің туған өлкеңде қандай диалект сөздер бар?</div></div>
+    <div id="s8-task" class="clip" data-start="5.4" data-duration="3.8"><div id="s8-task-i">Ата-әжеңнен сұрап, үш сөз жазып кел!</div></div>
+    <div id="s8-r1" class="s8-row clip" data-start="6.0" data-duration="3.2"><span class="s8-n">1</span><span id="s8-l1" class="s8-l"></span></div>
+    <div id="s8-r2" class="s8-row clip" data-start="6.4" data-duration="2.8"><span class="s8-n">2</span><span id="s8-l2" class="s8-l"></span></div>
+    <div id="s8-r3" class="s8-row clip" data-start="6.8" data-duration="2.4"><span class="s8-n">3</span><span id="s8-l3" class="s8-l"></span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s8-q-i", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.5);
-    tl.fromTo("#s8-task-i", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5);
-    [["#s8-l1", 7], ["#s8-l2", 7.6], ["#s8-l3", 8.2]].forEach(([id, t]) => {
+    tl.fromTo("#s8-q-i", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s8-task-i", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.4);
+    [["#s8-l1", 6.0], ["#s8-l2", 6.4], ["#s8-l3", 6.8]].forEach(([id, t]) => {
       tl.fromTo(id, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, t);
     });
     window.__timelines["s8"] = tl;

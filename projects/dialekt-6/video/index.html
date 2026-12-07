@@ -18,17 +18,26 @@
     </style>
   </head>
   <body>
-    <!-- Диалект сөздер (6-сынып). Инфографика кадрлары 2–8.
-         1-кадр (кіріспе) және 7, 8-кадрлардағы мұғалім — аватар клип, кейін қосылады.
-         Уақыттар сценарий бойынша шамамен; дауыс дайын болғанда соған теңестіріледі. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="143" data-width="1920" data-height="1080">
-      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="0" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="18" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="33" data-duration="40" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="73" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="93" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="113" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="s8" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="128" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <!-- Диалект сөздер (6-сынып). 1-кадр: мұғалім (әзірге фото), 2–8: инфографика. Диктор: Азхар (ElevenLabs v4).
+         Аватар клип дайын болғанда s1 ішіндегі фото орнына қойылады.
+         Уақыттар retime.py арқылы дауысқа сәйкестендірілген. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="111.6" data-width="1920" data-height="1080">
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.0" data-duration="12.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="12.3" data-duration="15.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="27.7" data-duration="15.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="42.8" data-duration="19.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="62.0" data-duration="12.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="74.8" data-duration="13.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="88.3" data-duration="14.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s8" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="102.4" data-duration="9.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.mp3" data-start="0.3" data-duration="11.47" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.mp3" data-start="12.6" data-duration="14.6" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.mp3" data-start="28.0" data-duration="14.29" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.mp3" data-start="43.1" data-duration="18.44" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.mp3" data-start="62.3" data-duration="11.96" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.mp3" data-start="75.1" data-duration="12.67" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.mp3" data-start="88.6" data-duration="13.32" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.mp3" data-start="102.7" data-duration="8.36" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
