@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f4efe6; font-family: "Nunito", sans-serif; color: #1d2b36; overflow: hidden; }
+    #s5-head { position: absolute; left: 160px; top: 110px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 84px; color: #0f5c6e; }
+    #s5-line { position: absolute; left: 260px; top: 470px; width: 1400px; height: 10px; border-radius: 5px; background: #0f5c6e; transform-origin: 0 50%; }
+    .s5-step { position: absolute; top: 380px; width: 430px; text-align: center; }
+    .s5-dot { width: 190px; height: 190px; margin: 0 auto; border-radius: 50%; background: #d9932b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 84px; }
+    .s5-t { margin-top: 30px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 52px; }
+    .s5-d { margin-top: 10px; font-size: 34px; font-weight: 700; color: #5b6b76; }
+    #s5-st1 { left: 45px; } #s5-st2 { left: 745px; } #s5-st3 { left: 1445px; }
+    #s5-end { position: absolute; left: 160px; top: 860px; width: 1600px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 66px; color: #c4553d; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div id="s5-head" class="clip" data-start="0.2" data-duration="19.8">Диалект сөздер қайдан шыққан?</div>
+    <div id="s5-line" class="clip" data-start="1.5" data-duration="18.5"></div>
+    <div id="s5-st1" class="s5-step clip" data-start="3" data-duration="17"><div class="s5-dot">1</div><div class="s5-t">Тұрмыс</div><div class="s5-d">күнделікті өмір</div></div>
+    <div id="s5-st2" class="s5-step clip" data-start="5" data-duration="15"><div class="s5-dot">2</div><div class="s5-t">Кәсіп</div><div class="s5-d">мал, егін, балық</div></div>
+    <div id="s5-st3" class="s5-step clip" data-start="7" data-duration="13"><div class="s5-dot">3</div><div class="s5-t">Араласу</div><div class="s5-d">көрші халықтармен</div></div>
+    <div id="s5-end" class="clip" data-start="11" data-duration="9">Диалект сөздер — тіліміздің бай қазынасы</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s5-line", { scaleX: 0 }, { scaleX: 1, duration: 6, ease: "none" }, 1.5);
+    [["#s5-st1", 3], ["#s5-st2", 5], ["#s5-st3", 7]].forEach(([id, t]) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, t);
+    });
+    tl.fromTo("#s5-end", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 11);
+    tl.to("#root", { opacity: 0, duration: 0.4 }, 19.5);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

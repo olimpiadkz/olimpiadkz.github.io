@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f4efe6; font-family: "Nunito", sans-serif; color: #1d2b36; overflow: hidden; }
+    #s6-head { position: absolute; left: 160px; top: 110px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 84px; color: #0f5c6e; }
+    #s6-book { position: absolute; left: 160px; top: 290px; width: 760px; height: 520px; }
+    #s6-book svg { width: 100%; height: 100%; }
+    .s6-pg { fill: #fff; stroke: #0f5c6e; stroke-width: 6; }
+    .s6-ln { stroke: #b9c3c9; stroke-width: 8; stroke-linecap: round; }
+    .s6-hl { stroke: #c4553d; stroke-width: 12; stroke-linecap: round; }
+    #s6-txt { position: absolute; left: 1000px; top: 320px; width: 780px; font-size: 48px; font-weight: 800; line-height: 1.3; }
+    #s6-txt b { color: #c4553d; }
+    #s6-dict { position: absolute; left: 1000px; top: 640px; width: 780px; border-radius: 26px; background: #0f5c6e; color: #fff; padding: 34px 44px; }
+    .s6-dt { font-size: 32px; font-weight: 800; opacity: .8; letter-spacing: .04em; text-transform: uppercase; }
+    .s6-de { margin-top: 16px; font-size: 46px; font-weight: 700; }
+    .s6-de b { font-family: "Montserrat", sans-serif; font-weight: 900; color: #ffd28a; }
+    .s6-de i { font-style: normal; opacity: .75; font-size: 36px; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div id="s6-head" class="clip" data-start="0.2" data-duration="19.8"><div id="s6-head-i">Әдебиеттегі диалект сөздер</div></div>
+    <div id="s6-book" class="clip" data-start="1" data-duration="19">
+      <svg id="s6-book-i" viewBox="0 0 760 520">
+        <path class="s6-pg" d="M380 60 C300 20 140 20 40 50 V480 C140 450 300 450 380 490 Z" />
+        <path class="s6-pg" d="M380 60 C460 20 620 20 720 50 V480 C620 450 460 450 380 490 Z" />
+        <line class="s6-ln" x1="90" y1="130" x2="330" y2="120" /><line class="s6-ln" x1="90" y1="190" x2="330" y2="180" />
+        <line class="s6-ln" x1="90" y1="250" x2="330" y2="240" /><line class="s6-ln" x1="90" y1="310" x2="330" y2="300" />
+        <line class="s6-ln" x1="90" y1="370" x2="300" y2="362" />
+        <line class="s6-ln" x1="430" y1="120" x2="670" y2="130" /><line class="s6-ln" x1="430" y1="180" x2="670" y2="190" />
+        <line class="s6-ln" x1="430" y1="240" x2="670" y2="250" /><line class="s6-ln" x1="430" y1="300" x2="670" y2="310" />
+        <line class="s6-ln" x1="430" y1="360" x2="640" y2="368" />
+        <line id="s6-hl1" class="s6-hl" x1="170" y1="240" x2="270" y2="236" />
+        <line id="s6-hl2" class="s6-hl" x1="480" y1="300" x2="580" y2="304" />
+      </svg>
+    </div>
+    <div id="s6-txt" class="clip" data-start="3" data-duration="17"><div id="s6-txt-i">Жазушылар диалект сөз арқылы кейіпкердің <b>қай жерден екенін</b> көрсетеді.</div></div>
+    <div id="s6-dict" class="clip" data-start="11" data-duration="9">
+      <div id="s6-dict-i">
+        <div class="s6-dt">Диалектологиялық сөздік</div>
+        <div class="s6-de"><b>бәдірең</b> <i>(оңт.)</i> — қияр</div>
+        <div class="s6-de"><b>бедре</b> <i>(бат.)</i> — шелек</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-head-i", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s6-book-i", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 1);
+    tl.fromTo("#s6-txt-i", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 3);
+    tl.fromTo("#s6-hl1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5);
+    tl.fromTo("#s6-hl2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.5);
+    tl.fromTo("#s6-dict-i", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 11);
+    tl.to("#root", { opacity: 0, duration: 0.4 }, 19.5);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>
