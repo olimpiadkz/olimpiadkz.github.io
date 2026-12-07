@@ -2,14 +2,17 @@
   <style>
     #root { position: absolute; inset: 0; background: #0f5c6e; font-family: "Nunito", sans-serif; color: #fff; overflow: hidden; }
     #s8-tag { position: absolute; left: 160px; top: 140px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 40px; letter-spacing: .08em; color: #ffd28a; }
-    #s8-q { position: absolute; left: 160px; top: 220px; width: 1600px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 92px; line-height: 1.1; }
-    #s8-task { position: absolute; left: 160px; top: 520px; font-size: 50px; font-weight: 800; }
-    .s8-row { position: absolute; left: 160px; width: 1100px; height: 90px; display: flex; align-items: flex-end; gap: 30px; }
+    #s8-q { position: absolute; left: 160px; top: 220px; width: 1000px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 76px; line-height: 1.1; }
+    #s8-task { position: absolute; left: 160px; top: 520px; width: 1000px; font-size: 46px; font-weight: 800; }
+    .s8-row { position: absolute; left: 160px; width: 950px; height: 90px; display: flex; align-items: flex-end; gap: 30px; }
     .s8-n { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 56px; color: #ffd28a; width: 50px; }
     .s8-l { flex: 1; height: 8px; border-radius: 4px; background: #f4efe6; margin-bottom: 14px; transform-origin: 0 50%; }
+    #s8-frame { position: absolute; left: 1240px; top: 120px; width: 560px; height: 840px; border-radius: 36px; overflow: hidden; border: 8px solid #ffd28a; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+    #s8-still, #s8-av { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
     #s8-r1 { top: 620px; } #s8-r2 { top: 740px; } #s8-r3 { top: 860px; }
   </style>
   <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div id="s8-frame"><img id="s8-still" src="assets/teacher.jpg" alt="" /><video id="s8-av" src="assets/avatar/s8.mp4" data-start="0.3" data-duration="8.36" muted playsinline></video></div>
     <div id="s8-tag" class="clip" data-start="0.2" data-duration="9.0">ҮЙ ТАПСЫРМАСЫ</div>
     <div id="s8-q" class="clip" data-start="0.3" data-duration="8.9"><div id="s8-q-i">Сенің туған өлкеңде қандай диалект сөздер бар?</div></div>
     <div id="s8-task" class="clip" data-start="5.4" data-duration="3.8"><div id="s8-task-i">Ата-әжеңнен сұрап, үш сөз жазып кел!</div></div>
