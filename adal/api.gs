@@ -6,7 +6,7 @@
 const MAX = [3, 2, 2, 2, 1]; // бағалау критерийлерінің ең жоғары балы (барлығы 10)
 const SH = {
   students: ['id', 'token', 'name', 'cls', 'grade', 'pinHash', 'created'],
-  works: ['id', 'sid', 'name', 'cls', 'taskId', 'title', 'text', 'light', 'aiHow', 'checks', 'oral', 'self', 'crit', 'score', 'comment', 'oralCall', 'status', 'at', 'gradedAt'],
+  works: ['id', 'sid', 'name', 'cls', 'taskId', 'title', 'text', 'light', 'aiHow', 'checks', 'oral', 'self', 'crit', 'score', 'comment', 'oralCall', 'status', 'at', 'gradedAt', 'proc'],
   tasks: ['id', 'title', 'kind', 'grade', 'letter', 'due', 'note', 'created'],
   survey: ['sid', 'cls', 'phase', 'answers', 'at'],
   quiz: ['sid', 'cls', 'qid', 'choice', 'ok', 'at'],
@@ -85,7 +85,15 @@ function taskOut_(t) { return { id: t.id, title: t.title, kind: t.kind, grade: +
 function workOut_(w) {
   return { id: w.id, sid: w.sid, name: w.name, cls: w.cls, taskId: w.taskId, title: w.title, text: w.text, light: w.light, aiHow: w.aiHow,
     checks: String(w.checks), oral: !!+w.oral, self: String(w.self).split(',').map(Number), crit: w.crit === '' ? null : String(w.crit).split(',').map(Number),
-    score: w.score === '' ? null : +w.score, comment: w.comment, oralCall: !!+w.oralCall, status: w.status, at: ts_(w.at), gradedAt: ts_(w.gradedAt) };
+    score: w.score === '' ? null : +w.score, proc: parseProc_(w.proc), comment: w.comment, oralCall: !!+w.oralCall, status: w.status, at: ts_(w.at), gradedAt: ts_(w.gradedAt) };
+}
+
+function parseProc_(v) { try { return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+// Жазу процесі: уақыт (мс), терілген және қойылған таңбалар саны. Тек сандар сақталады.
+function cleanProc_(p) {
+  p = p || {};
+  const n = (x, m) => Math.max(0, Math.min(m, Math.round(+x || 0)));
+  return JSON.stringify({ ms: n(p.ms, 36e6), typed: n(p.typed, 1e6), pasted: n(p.pasted, 1e6), pastes: n(p.pastes, 1e4), maxPaste: n(p.maxPaste, 1e6) });
 }
 
 function handle_(d) {
@@ -124,7 +132,7 @@ function handle_(d) {
       if (old && old.status === 'graded') return { ok: false, error: 'Мұғалім бағалап қойған, өзгертуге болмайды.' };
       const checks = (Array.isArray(d.checks) ? d.checks : []).slice(0, 6).map(x => x ? '1' : '0').join('').padEnd(6, '0');
       const row = [old ? old.id : 'w' + Date.now() + Math.floor(Math.random() * 1000), st.id, st.name, st.cls, clean(d.taskId, 40), clean(d.title, 160), text,
-        d.light, d.light === 'g' ? '' : clean(d.aiHow, 1500), "'" + checks, d.oral ? 1 : 0, nums_(d.self, MAX).join(','), '', '', '', 0, 'new', new Date(), ''];
+        d.light, d.light === 'g' ? '' : clean(d.aiHow, 1500), "'" + checks, d.oral ? 1 : 0, nums_(d.self, MAX).join(','), '', '', '', 0, 'new', new Date(), '', cleanProc_(d.proc)];
       const sh = sheet_('works');
       if (old) sh.getRange(old._row, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
       return { ok: true, id: row[0] };
