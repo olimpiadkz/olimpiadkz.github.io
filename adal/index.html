@@ -5,225 +5,326 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ар ілімі — адал сөз алаңы</title>
 <meta name="description" content="Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыру платформасы: ЖИ-бағдаршам, ашық баға, әдеби кейстер, оқушы және мұғалім панелі.">
-<meta name="theme-color" content="#10296b">
+<meta name="theme-color" content="#07090d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
+/* VOICE  кәсіби білім платформасы: салмақты, таза, сенім тудыратын
+   IDEA   түнгі көшедегі бағдаршам: қараңғыда жанған үш шам = ашықтық сигналы
+   PICTURE three.js 3D бағдаршам, тінтуірге бұрылады, шамдары кезекпен жанады
+   COLOUR қара түн (#07090d) және ақ қағаз; жұмыс түстері тек шамдар: жасыл, сары, қызыл
+   TYPE   Inter Tight (тақырып) + Inter (мәтін) + Lora (әдеби дәйексөз)
+   LAYOUT hero: мәтін сол жақта, 3D сахна оң жақта; телефонда мәтін, сахна, батырмалар */
 :root{
-  --blue:#1a3f99; --deep:#10296b; --night:#0a1a47; --sky:#eaf0ff; --sky2:#d6e2ff;
-  --paper:#f6f8fd; --card:#fff; --ink:#111a33; --muted:#56627f; --line:#d8e0f0;
-  --g:#1f9d55; --y:#eea200; --r:#e0412b; --gold:#f2c14e;
-  --head:"Geologica",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
-  --lift:0 16px 36px -22px rgba(16,41,107,.45);
+  --night:#07090d; --night2:#0e1117; --night3:#161a22;
+  --ink:#0b0d12; --ink2:#262b35; --paper:#ffffff; --mist:#f4f5f7; --mist2:#eceef2; --line:#e3e6eb; --muted:#5d6472;
+  --g:#1fb45a; --y:#f5a524; --r:#ec4436; --gold:#f5a524;
+  --head:"Inter Tight","Inter",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --serif:"Lora",Georgia,serif;
+  --sh:0 1px 2px rgba(11,13,18,.06),0 8px 24px -12px rgba(11,13,18,.12);
+  --sh2:0 2px 4px rgba(11,13,18,.06),0 24px 48px -20px rgba(11,13,18,.28);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;font-feature-settings:"cv11","ss01"}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--blue)}
-h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-weight:700}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* Жоғарғы жолақ */
-.demo-bar{background:repeating-linear-gradient(135deg,#ffe08a 0 16px,#ffd35a 16px 32px);color:#3b2a00;font-size:13px;font-weight:800;text-align:center;padding:6px 12px}
-.top{position:sticky;top:0;z-index:20;background:rgba(10,26,71,.94);backdrop-filter:blur(12px);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:800;font-size:18px;white-space:nowrap}
-.logo i{display:flex;gap:3px;background:#06102e;padding:5px 6px;border-radius:9px}
-.logo i b{width:9px;height:9px;border-radius:50%}
-.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
-.nav a{flex:none;color:#c5d2f3;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:10px;white-space:nowrap}
-.nav a:hover{color:#fff}
-.nav a.on{background:rgba(242,193,78,.16);color:var(--gold)}
-@media(max-width:760px){.nav{margin-left:0;width:100%;padding-bottom:8px}}
+.demo-bar{background:var(--y);color:#1c1200;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+.top{position:sticky;top:0;z-index:30;background:rgba(7,9,13,.82);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);color:#fff;border-bottom:1px solid rgba(255,255,255,.07)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.logo i{display:grid;gap:3px;background:linear-gradient(#232833,#12151b);padding:5px 6px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.4)}
+.logo i b{width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:11.5px;color:#8b93a4;letter-spacing:0;margin-top:1px}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#aab2c2;text-decoration:none;font-weight:500;font-size:14.5px;padding:8px 13px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav a.on{color:#fff;background:rgba(255,255,255,.09)}
+.nav a.cta-nav{background:#fff;color:var(--ink);font-weight:600;margin-left:6px}
+.nav a.cta-nav:hover{background:#e9ebef}
+@media(max-width:820px){.nav{margin-left:0;width:100%;padding-bottom:10px}.top .wrap{gap:6px;padding-top:8px}}
 
-/* Жалпы */
-.card{background:var(--card);border-radius:18px;box-shadow:var(--lift);padding:22px;border:1px solid rgba(16,41,107,.07)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-family:var(--head);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;min-height:46px;background:var(--blue);color:#fff;transition:filter .2s,transform .1s}
-.btn:hover{filter:brightness(1.1)}
-.btn:active{transform:translateY(1px)}
-.btn.gold{background:var(--gold);color:#241a00}
-.btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
-.btn.light{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
-.btn.sm{min-height:38px;padding:7px 13px;font-size:13.5px;border-radius:10px}
+/* Жалпы элементтер */
+.card{background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh);padding:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:11px;padding:12px 20px;font-family:var(--head);font-weight:600;font-size:15px;letter-spacing:-.005em;cursor:pointer;text-decoration:none;min-height:46px;background:var(--ink);color:#fff;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 16px -8px rgba(11,13,18,.5)}
+.btn:hover{background:#1d222c;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:var(--y);color:#1c1200;box-shadow:0 8px 24px -10px rgba(245,165,36,.7)}
+.btn.gold:hover{background:#ffb53d}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+.btn.light{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn.light:hover{background:rgba(255,255,255,.12)}
+.btn.sm{min-height:36px;padding:7px 13px;font-size:13.5px;border-radius:9px}
 .btn.red{background:var(--r)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--sky);color:var(--deep);white-space:nowrap}
-.pill.ok{background:#dcf5e7;color:#0d6a3a}
-.pill.wait{background:#fff1c9;color:#6d4d00}
-.pill.bad{background:#ffe3de;color:#a12d1c}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
-.dot.g{background:var(--g)}.dot.y{background:var(--y)}.dot.r{background:var(--r)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn svg{width:17px;height:17px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--mist2);color:var(--ink2);white-space:nowrap}
+.pill.ok{background:#e3f6ea;color:#0b6a33}
+.pill.wait{background:#fff3dc;color:#7a4b00}
+.pill.bad{background:#fde7e4;color:#9e2418}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.g{background:var(--g);box-shadow:0 0 0 3px rgba(31,180,90,.15)}.dot.y{background:var(--y);box-shadow:0 0 0 3px rgba(245,165,36,.18)}.dot.r{background:var(--r);box-shadow:0 0 0 3px rgba(236,68,54,.15)}
 .muted{color:var(--muted)}
 .small{font-size:13.5px}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
-label.lb{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
-input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 13px;font-size:16px;background:#fff;min-height:46px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,63,153,.14)}
-textarea{min-height:120px;resize:vertical;line-height:1.55}
-.err{color:#c4382a;font-weight:700;font-size:14px;min-height:1.3em;margin-top:8px}
-.page{padding:30px 0 70px;min-height:70vh}
-.page h1{font-size:clamp(28px,4.6vw,42px);margin-bottom:6px}
-.sec{padding:clamp(40px,6vw,76px) 0}
-.sec h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
-.lead{color:var(--muted);max-width:66ch;font-size:17px;margin-bottom:24px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+label.lb{display:block;font-weight:600;font-size:14px;margin:16px 0 7px;color:var(--ink2)}
+input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;border:1px solid #d5d9e0;border-radius:10px;padding:10px 13px;font-size:16px;background:#fff;min-height:46px;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#b9bfca}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(11,13,18,.08)}
+textarea{min-height:120px;resize:vertical;line-height:1.6}
+.err{color:#c0281b;font-weight:600;font-size:14px;min-height:1.3em;margin-top:8px}
+.page{padding:44px 0 80px;min-height:70vh}
+.page h1{font-size:clamp(30px,4.4vw,46px);margin-bottom:8px}
+.sec{padding:clamp(56px,8vw,112px) 0}
+.sec h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:14px;max-width:20ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:16px}
+.kicker i{width:22px;height:1.5px;background:currentColor}
+.lead{color:var(--muted);max-width:62ch;font-size:17.5px;line-height:1.65;margin-bottom:28px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--head);font-size:13px;font-weight:600;color:var(--muted)}
+th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--body);font-size:12.5px;font-weight:600;color:var(--muted)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tscroll{overflow-x:auto}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;background:#e4ebfa;padding:5px;border-radius:14px;width:max-content;max-width:100%}
-.tabs button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--muted);min-height:40px}
-.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 4px 12px -6px rgba(16,41,107,.4)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;z-index:50;box-shadow:var(--lift);max-width:90vw}
-.empty{padding:28px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
-.bar{height:12px;border-radius:99px;background:var(--sky);overflow:hidden;display:flex}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0;background:var(--mist2);padding:4px;border-radius:12px;width:max-content;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:8px 15px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--muted);min-height:38px;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,13,18,.08),0 2px 8px -2px rgba(11,13,18,.12)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;z-index:60;box-shadow:var(--sh2);max-width:90vw;animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;background:var(--mist)}
+.bar{height:10px;border-radius:99px;background:var(--mist2);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
-.kv dt{color:var(--muted);font-size:14px}.kv dd{font-weight:700}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}
+.kv dt{color:var(--muted);font-size:14px}.kv dd{font-weight:600}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .25s}
+.tilt:hover{box-shadow:var(--sh2)}
+.tilt>*{transform:translateZ(18px)}
 
-/* Hero */
-.hero{background:radial-gradient(80% 90% at 80% 20%,#2450b8 0%,var(--blue) 40%,var(--deep) 100%);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,64px)}
-.hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;line-height:1.02;letter-spacing:-.03em;max-width:15ch}
-.hero p.lead{color:#d6e1ff;margin:18px 0 22px}
-.hero .who{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:#b9c9f5;margin-bottom:24px}
-.hero .who b{color:#fff}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.lamps{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#071437;border-radius:26px;padding:18px;box-shadow:inset 0 -9px 0 #040c26,0 30px 60px -30px #000}
-.lamp{border:0;background:none;color:#fff;text-align:left;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-radius:16px}
-.lamp:hover{background:#ffffff0d}
-.bulb{width:clamp(60px,7.5vw,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffffff66,transparent 45%),var(--c);opacity:.28;box-shadow:inset 0 -8px 0 #0004;transition:opacity .3s,box-shadow .3s}
-.lamp.on .bulb{opacity:1;box-shadow:inset 0 -8px 0 #0003,0 0 40px var(--c)}
-.lamp b{display:block;font-family:var(--head);font-size:18px}
-.lamp small{display:block;color:#b9c7ee;font-size:14px;line-height:1.4}
-.lampnote{margin-top:14px;background:#ffffff14;border-radius:12px;padding:14px 16px;min-height:3.2em}
-@media(max-width:760px){.lamps{grid-template-columns:minmax(0,1fr);padding:10px}}
-.ornament{height:16px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 16C7 16 7 5 13 5c4 0 4 6 0 6-2 0-2-3 0-3M40 16c-7 0-7-11-13-11-4 0-4 6 0 6 2 0 2-3 0-3M13 5q7-9 14 0' stroke='black' stroke-width='3' fill='none'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 16C7 16 7 5 13 5c4 0 4 6 0 6-2 0-2-3 0-3M40 16c-7 0-7-11-13-11-4 0-4 6 0 6 2 0 2-3 0-3M13 5q7-9 14 0' stroke='black' stroke-width='3' fill='none'/%3E%3C/svg%3E") repeat-x}
+/* ========== HERO: 3D бағдаршам ========== */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 75% 45%,#141a26 0%,var(--night) 70%);color:#fff;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 70% at 70% 50%,#000 20%,transparent 75%);mask:radial-gradient(70% 70% at 70% 50%,#000 20%,transparent 75%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(86svh,760px);padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(46px,7.4vw,96px);font-weight:800;line-height:.95;letter-spacing:-.045em}
+.hero h1 span{display:block;color:#7d8597;font-weight:600;font-size:.52em;letter-spacing:-.03em;margin-top:12px;line-height:1.05}
+.hero .lead{color:#aeb6c6;margin:26px 0 30px;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .who{margin-top:34px;display:flex;align-items:center;gap:14px;color:#8d95a6;font-size:14.5px}
+.hero .who b{color:#fff;font-weight:600;display:block}
+.hero .who .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2a3140,#151922);display:grid;place-items:center;font-family:var(--head);font-weight:700;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.stage{position:relative;height:min(68svh,600px);min-height:420px}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.legend{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(14,17,23,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);padding:6px;border-radius:14px;z-index:2}
+.legend button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#aab2c2;font-weight:600;font-size:14px;padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;min-height:40px}
+.legend button.on{background:rgba(255,255,255,.1);color:#fff}
+.caption{position:absolute;right:0;top:50%;transform:translateY(-60%);max-width:240px;background:rgba(14,17,23,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;font-size:14px;color:#c9cfdb;z-index:2;transition:opacity .3s}
+.caption b{display:flex;align-items:center;gap:8px;color:#fff;font-family:var(--head);font-size:16px;margin-bottom:4px}
+.lamps{display:none}
+.stage.nogl .lamps{display:grid;gap:14px;position:absolute;inset:14% 34%;background:linear-gradient(#1b1f28,#0d1016);border-radius:28px;padding:20px;place-items:center;box-shadow:0 40px 80px -30px #000}
+.stage.nogl .lamps i{width:72%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.25}
+.stage.nogl .lamps i.on{opacity:1;box-shadow:0 0 40px var(--c)}
+.hstats{border-top:1px solid rgba(255,255,255,.08);position:relative}
+.hstats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hstats div{padding:22px 0;border-right:1px solid rgba(255,255,255,.08);padding-left:22px}
+.hstats div:first-child{padding-left:0}
+.hstats div:last-child{border-right:0}
+.hstats b{display:block;font-family:var(--head);font-size:clamp(26px,3vw,34px);font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1.1}
+.hstats span{color:#8d95a6;font-size:14px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:36px}.stage{height:440px;min-height:0;order:2}.caption{display:none}.hstats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:nth-child(2){border-right:0}.hstats div:nth-child(3){padding-left:0}.hstats div{border-bottom:1px solid rgba(255,255,255,.08)}}
+@media(max-width:520px){.legend button{padding:8px 9px;font-size:13px}.stage{height:400px}}
 
-.steps4{counter-reset:s}
-.steps4 .card{position:relative;padding-top:56px}
-.steps4 .card::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 15px/30px var(--head);text-align:center}
-.steps4 h3{font-size:18px;margin-bottom:6px}
-.feat a{text-decoration:none;color:inherit;display:block;height:100%}
-.feat .card{height:100%;transition:transform .2s}
-.feat .card:hover{transform:translateY(-3px)}
-.feat h3{font-size:19px;margin-bottom:6px;color:var(--deep)}
-.band-deep{background:var(--deep);color:#fff}
-.band-deep .lead{color:#c9d6fb}
-.band-sky{background:var(--sky)}
+/* Әдістеме: 3D қадамдар */
+.how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.how .sticky{position:sticky;top:110px}
+.steps{display:grid;gap:14px;perspective:1200px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.step .ic{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#1c212b,#0b0d12);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 20px -10px rgba(11,13,18,.6)}
+.step .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted)}
+.step small{display:block;font-weight:600;color:var(--muted);font-size:12.5px;margin-bottom:4px}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr);gap:24px}.how .sticky{position:static}}
+
+/* Бенто */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;perspective:1400px}
+.bento a{text-decoration:none;color:inherit;display:block}
+.bento .card{height:100%;display:flex;flex-direction:column;gap:8px;padding:26px}
+.bento h3{font-size:21px}
+.bento p{color:var(--muted)}
+.bento .more{margin-top:auto;padding-top:14px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.bento .more svg{width:16px;height:16px;transition:transform .2s}
+.bento a:hover .more svg{transform:translateX(3px)}
+.b-big{grid-column:span 4;grid-row:span 2}
+.b-sm{grid-column:span 2}
+.b-md{grid-column:span 3}
+.b-dark .card{background:var(--night2);color:#fff;border-color:#1d222c}
+.b-dark p{color:#9aa2b2}
+.mini{margin-top:16px;border-radius:12px;background:var(--night);border:1px solid #1f2430;padding:16px;display:grid;gap:10px}
+.mini .r{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:12px;align-items:center;font-size:13.5px;color:#aab2c2}
+.mini .r i{height:8px;border-radius:99px;background:#232836;position:relative;overflow:hidden}
+.mini .r i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);border-radius:99px}
+.mini .r b{color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.b-big,.b-sm,.b-md{grid-column:span 6}}
+
+/* Абай бөлігі */
+.verse{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.verse .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.verse blockquote{font-family:var(--serif);font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.verse cite{display:block;margin-top:22px;font-style:normal;color:#8d95a6;font-size:15px}
+.verse p{color:#aab2c2;font-size:17px}
+@media(max-width:900px){.verse .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* CTA */
+.final{background:var(--mist)}
+.final .box{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.final .box::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(245,165,36,.35),transparent 65%)}
+.final h2{color:#fff;margin:0}
+.final p{color:#aab2c2;margin-top:8px}
+.final .cta{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+@media(max-width:760px){.final .box{grid-template-columns:minmax(0,1fr)}}
 
 /* Кейстер */
-.kase{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
-.kase blockquote{margin:0 0 14px;padding:12px 16px;border-left:4px solid var(--blue);background:var(--sky);border-radius:0 10px 10px 0;font-weight:700;white-space:pre-line}
-.kase ol{padding-left:20px}.kase li{margin-bottom:6px}
-.linkbox{background:var(--deep);color:#fff;border-radius:16px;padding:20px}
-.linkbox h3{font-size:17px;margin:0 0 6px}
-.linkbox p{color:#d6e1ff;margin-bottom:12px}
-@media(max-width:820px){.kase{grid-template-columns:minmax(0,1fr)}}
-.q h3{font-size:17px;font-family:var(--body);font-weight:800;margin-bottom:10px;line-height:1.4}
-.q .opt{display:block;width:100%;text-align:left;min-height:44px;margin-bottom:8px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
-.q .opt:hover{border-color:var(--blue)}
-.q .opt.ok{border-color:var(--g);background:#e5f7ed}
-.q .opt.no{border-color:var(--r);background:#ffece8}
-.q .fb{font-size:15px;min-height:1.4em}
+.kase{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-bottom:18px}
+.kase h2{font-size:26px;margin-bottom:4px}
+.kase blockquote{margin:0 0 16px;padding:16px 20px;border-left:3px solid var(--ink);background:var(--mist);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:18px;line-height:1.55;white-space:pre-line}
+.kase ol{padding-left:20px}.kase li{margin-bottom:7px}
+.linkbox{background:var(--night2);color:#fff;border-radius:14px;padding:22px}
+.linkbox h3{font-size:16.5px;margin:0 0 6px}
+.linkbox p{color:#b3bbca;margin-bottom:14px}
+@media(max-width:860px){.kase{grid-template-columns:minmax(0,1fr)}}
+.q h3{font-size:16.5px;font-family:var(--body);font-weight:600;margin-bottom:12px;line-height:1.45;letter-spacing:0}
+.q .opt{display:block;width:100%;text-align:left;min-height:46px;margin-bottom:8px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.q .opt:hover{border-color:var(--ink)}
+.q .opt.ok{border-color:var(--g);background:#eaf8ef}
+.q .opt.no{border-color:var(--r);background:#fdecea}
+.q .fb{font-size:15px;min-height:1.4em;color:var(--ink2)}
 
 /* Жазу беті */
-.write{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
-.write .side{position:sticky;top:80px}
-.stepT{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.stepT span{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/28px var(--head);text-align:center;flex:none}
+.write{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.write .side{position:sticky;top:90px}
+.stepT{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.stepT span{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font:600 14px/28px var(--head);text-align:center;flex:none}
 .stepT h3{font-size:19px}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pick label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
-.pick label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.pick label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pick label:hover{border-color:#b9bfca}
+.pick label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 3px rgba(11,13,18,.08)}
 .pick input{position:absolute;opacity:0;pointer-events:none}
 .pick b{font-family:var(--head)}
 .pick small{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.35}
-@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}}
-.chk label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
-.chk input{width:20px;height:20px;accent-color:var(--g);margin-top:3px}
+@media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}}
+.chk label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff;transition:border-color .15s}
+.chk label:hover{border-color:#b9bfca}
+.chk input{width:20px;height:20px;accent-color:var(--g);margin-top:2px}
 .chk small{display:block;color:var(--muted);font-size:13.5px}
-.crit{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff}
+.crit{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:8px;background:#fff}
 .crit .top2{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.crit output{font:700 17px var(--head);white-space:nowrap}
-.crit input[type=range]{width:100%;accent-color:var(--blue);height:30px}
+.crit output{font:600 16px var(--head);white-space:nowrap}
+.crit input[type=range]{width:100%;accent-color:var(--ink);height:30px}
 .crit .d{font-size:13.5px;color:var(--muted)}
-.sum{font:800 clamp(44px,7vw,64px)/1 var(--head);color:var(--deep)}
-@media(max-width:860px){.write{grid-template-columns:minmax(0,1fr)}.write .side{position:static}}
+.sum{font:700 clamp(48px,7vw,68px)/1 var(--head);letter-spacing:-.04em}
+@media(max-width:900px){.write{grid-template-columns:minmax(0,1fr)}.write .side{position:static}}
 
 /* Кабинет */
-.hello{background:var(--deep);color:#fff;border-radius:20px;padding:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-.hello h1{font-size:clamp(24px,4vw,34px)}
-.hello .muted{color:#c3d1f5}
-.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.hello{background:radial-gradient(60% 120% at 100% 0%,rgba(245,165,36,.18),transparent 60%),radial-gradient(50% 120% at 0% 100%,rgba(31,180,90,.14),transparent 60%),var(--night2);color:#fff;border-radius:20px;padding:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hello h1{font-size:clamp(26px,4vw,38px)}
+.hello .muted{color:#aab2c2}
+.hello .cta{display:flex;gap:10px;flex-wrap:wrap}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
 .task:last-child{border-bottom:0}
-.task h3{font-size:16.5px;font-family:var(--body);font-weight:800}
-.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
-.likert label{border:2px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px;cursor:pointer;font-size:13px;font-weight:700;background:#fff}
-.likert label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.task h3{font-size:16px;font-family:var(--body);font-weight:600;letter-spacing:0;line-height:1.4}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.likert label{border:1px solid var(--line);border-radius:10px;text-align:center;padding:9px 2px;cursor:pointer;font-size:12.5px;font-weight:500;background:#fff;line-height:1.3}
+.likert label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
 .likert input{position:absolute;opacity:0}
-.likert b{display:block;font:700 18px var(--head)}
+.likert b{display:block;font:600 18px var(--head)}
 
 /* Мұғалім */
-.wk{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:14px;overflow:hidden}
-.wk header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 18px;background:var(--sky)}
-.wk header h3{font-size:17px;margin-right:auto}
-.wk .body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;padding:18px}
-.wk .txt{white-space:pre-wrap;max-height:300px;overflow:auto;background:var(--paper);border-radius:12px;padding:14px;font-size:15.5px}
-.gradeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px}
+.wk{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:14px;overflow:hidden;box-shadow:var(--sh)}
+.wk header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--mist)}
+.wk header h3{font-size:16.5px;margin-right:auto}
+.wk .body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;padding:20px}
+.wk .txt{white-space:pre-wrap;max-height:300px;overflow:auto;background:var(--mist);border-radius:12px;padding:16px;font-size:15.5px;font-family:var(--serif);line-height:1.65}
+.gradeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}
 .gradeRow select{width:auto;min-width:76px;min-height:40px;padding:6px 10px}
-@media(max-width:820px){.wk .body{grid-template-columns:minmax(0,1fr)}}
-.stat{padding:18px}
-.stat .n{font:800 clamp(30px,4vw,40px)/1 var(--head);color:var(--deep)}
-.hrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.hrow .tr{position:relative;height:22px;background:var(--sky);border-radius:6px}
+@media(max-width:860px){.wk .body{grid-template-columns:minmax(0,1fr)}}
+.stat{padding:20px}
+.stat .n{font:700 clamp(32px,4vw,42px)/1 var(--head);letter-spacing:-.035em}
+.hrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.hrow .tr{position:relative;height:20px;background:var(--mist2);border-radius:6px}
 .hrow .tr i{position:absolute;top:0;bottom:0;left:0;border-radius:6px}
-.hrow .tr i.pre{background:#9bb0e3}
-.hrow .tr i.post{background:var(--blue);top:6px;bottom:6px}
-@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr) auto}.hrow .tr{grid-column:1/-1;grid-row:2}}
-footer{background:var(--night);color:#b9c7ee;font-size:14.5px;margin-top:40px}
-footer .wrap{padding-top:26px;padding-bottom:30px}
-footer b{color:#fff}
+.hrow .tr i.pre{background:#c3c8d2}
+.hrow .tr i.post{background:var(--ink);top:6px;bottom:6px}
+@media(max-width:620px){.hrow{grid-template-columns:minmax(0,1fr) auto}.hrow .tr{grid-column:1/-1;grid-row:2}}
+.bank{margin-top:16px}
+.bank details{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fff}
+.bank summary{cursor:pointer;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center;list-style:none}
+.bank summary::-webkit-details-marker{display:none}
+.bank summary::after{content:"+";font:500 20px var(--head);color:var(--muted)}
+.bank details[open] summary::after{content:"–"}
+.bank .bi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.bank .bi h4{font-size:15.5px;font-weight:600}
+.bank .bi p{font-size:13.5px;color:var(--muted)}
+
+/* Футер */
+footer{background:var(--night);color:#8d95a6;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:56px;padding-bottom:28px}
+footer h4{color:#fff;font-family:var(--head);font-size:15px;margin-bottom:12px;font-weight:600}
+footer a{color:#aab2c2;text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .brand p{margin-top:12px;max-width:42ch}
+footer .base{border-top:1px solid rgba(255,255,255,.07);padding:18px 0 26px}
+footer .base .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(20px,env(safe-area-inset-left));font-size:13.5px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div id="demoBar" class="demo-bar" hidden></div>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#/"><i><b style="background:var(--g)"></b><b style="background:var(--y)"></b><b style="background:var(--r)"></b></i>Ар ілімі</a>
+    <a class="logo" href="#/" aria-label="Ар ілімі, басты бет"><i><b style="background:var(--g);color:var(--g)"></b><b style="background:var(--y);color:var(--y)"></b><b style="background:var(--r);color:var(--r)"></b></i><span>Ар ілімі<small>адал сөз алаңы</small></span></a>
     <nav class="nav" id="nav">
       <a href="#/" data-r="">Басты</a>
       <a href="#/keys" data-r="keys">Әдеби кейстер</a>
       <a href="#/ata-ana" data-r="ata-ana">Ата-аналарға</a>
       <a href="#/joba" data-r="joba">Жоба туралы</a>
-      <a href="#/kabinet" data-r="kabinet">Оқушы кабинеті</a>
       <a href="#/mugalim" data-r="mugalim">Мұғалім</a>
+      <a href="#/kabinet" data-r="kabinet" class="cta-nav">Оқушы кабинеті</a>
     </nav>
   </div>
 </header>
 <main id="app"></main>
 <footer>
-  <div class="ornament" style="transform:translateY(-100%)"></div>
   <div class="wrap">
-    <b>Ар ілімі: адал сөз алаңы</b> · Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыру жобасы<br>
-    Авторы: Алсай Мәулен Нұрқатұлы, қазақ тілі мен әдебиеті пәнінің мұғалімі · <span id="fSchool"></span>«Адал ұстаз – 2026»
+    <div class="brand">
+      <a class="logo" href="#/" style="display:flex"><i><b style="background:var(--g);color:var(--g)"></b><b style="background:var(--y);color:var(--y)"></b><b style="background:var(--r);color:var(--r)"></b></i><span>Ар ілімі<small>адал сөз алаңы</small></span></a>
+      <p>Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыратын авторлық жоба.</p>
+    </div>
+    <div><h4>Платформа</h4><a href="#/kabinet">Оқушы кабинеті</a><a href="#/mugalim">Мұғалім панелі</a><a href="#/keys">Әдеби кейстер</a><a href="#/ata-ana">Ата-аналарға</a><a href="#/joba">Жоба туралы</a></div>
+    <div><h4>Авторы</h4><p style="color:#fff;font-weight:600">Алсай Мәулен Нұрқатұлы</p><p>Қазақ тілі мен әдебиеті пәнінің мұғалімі</p><p id="fSchool" style="margin-top:6px"></p></div>
   </div>
+  <div class="base"><div class="wrap"><span>«Адал ұстаз – 2026» конкурсына ұсынылған авторлық жоба</span><span>© 2026 Ар ілімі</span></div></div>
 </footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script>
+window.addEventListener("DOMContentLoaded", () => {
 /* ================= БАПТАУ ================= */
 const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbwaREfdbVy0UgKfyyCJsdTEbIoVvxHzL7jL7Q1FaT7XlelZbxhCTWZLk1B1ypecvEVT/exec", // Apps Script /exec сілтемесі (api.gs)
-  school: "",     // Мектептің атауы (футерде көрінеді)
+  school: "«Жаңа ғасыр» №175 гимназия", // Мектептің атауы
 };
 /* ========================================== */
 {
@@ -245,7 +346,7 @@ const fmtD = ms => { if(!ms) return ""; const d=new Date(ms); return String(d.ge
 const words = t => (String(t).match(/[^\s]+/g)||[]).length;
 if (DEMO) { $("#demoBar").hidden = false; $("#demoBar").textContent = "Ішкі сынақ режимі: деректер тек осы құрылғыда сақталады."; }
 else if (!LIVE) { $("#demoBar").hidden = false; $("#demoBar").textContent = "Оқушы кабинеті мен мұғалім панелі серверге қосылғаннан кейін ашылады."; }
-if (CONFIG.school) $("#fSchool").textContent = CONFIG.school + " · ";
+if (CONFIG.school) $("#fSchool").textContent = CONFIG.school;
 
 /* ================= МАЗМҰН ================= */
 const LIGHT = {
@@ -281,10 +382,15 @@ const SURVEY = [
 const LIKERT = ["Мүлде келіспеймін","Келіспеймін","Білмеймін","Келісемін","Толық келісемін"];
 const CASES = [
   {g:"5",t:"Қарға мен түлкі",a:"Ахмет Байтұрсынұлы, «Қырық мысал» (1909)",s:"Түлкі қарғаны мақтап, ән салдырады. Қарға аузын ашқанда ірімшігі түсіп, түлкіге олжа болады.",q:["Түлкі ірімшікті адал жолмен алды ма? Неге?","Қарға неге алданып қалды?","Мақтау мен жағымпаздықтың айырмасы неде?"],l:"Мұғалімге жағынып баға сұрау немесе досыңды мақтап, оның жұмысын көшіріп алу да – түлкінің әдісі. Баға еңбекпен алынады."},
+  {g:"5",t:"Кел, балалар, оқылық!",a:"Ыбырай Алтынсарин (1879)",quote:"Кел, балалар, оқылық,\nОқығанды тоқылық.",s:"Ақын балаларды оқуға, білімді көңілге тоқуға шақырады.",q:["«Оқығанды тоқу» деген не?","Біреудің жауабын көшіріп алған бала оқығанын тоқи ала ма?","Сен не үшін оқисың: баға үшін бе, білім үшін бе?"],l:"Көшіріп алынған жауап дәптерде қалады, ал көңілге тоқылмайды. Білімді өз еңбегімен алған оқушы ғана «тоқиды»."},
   {g:"6",t:"Өрмекші, құмырсқа, қарлығаш",a:"Ыбырай Алтынсарин",s:"Жалқауланып жатқан бала өрмекшінің, құмырсқаның, қарлығаштың тынымсыз еңбегін көріп, ой түйеді.",q:["Бала неге ұялды?","Табиғаттағы әр тіршілік иесі өз ісін кімге тапсырады?","Өз еңбегінің жемісін көру неге қуанышты?"],l:"Біреудің жазғанын көшіріп алған оқушы – ұясын өзі салмаған қарлығаш секілді. Өз қолыңмен жасалған жұмыс қана саған қуаныш береді."},
+  {g:"6",t:"Аққу, шортан һәм шаян",a:"Ахмет Байтұрсынұлы, «Қырық мысал» (1909)",s:"Үшеуі бір арбаны сүйреуге кіріседі, бірақ әрқайсысы өз жағына тартып, арба орнынан қозғалмайды.",q:["Арба неге қозғалмады?","Топта әркімнің үлесі неге ашық болуы керек?","Сенің топтық жобаңда осындай жағдай болды ма?"],l:"Топтық жұмыста бір адам істеп, қалғаны атын ғана жазса, бұл да адалдықты бұзу. Әр мүшенің үлесі ашық көрсетілуі керек."},
   {g:"7",t:"Ғылым таппай мақтанба",a:"Абай Құнанбайұлы (1886)",quote:"Өсек, өтірік, мақтаншақ,\nЕріншек, бекер мал шашпақ –\nБес дұшпаның білсеңіз.\nТалап, еңбек, терең ой,\nҚанағат, рақым ойлап қой –\nБес асыл іс, көнсеңіз.",q:["Көшіріп алу Абай атаған қай «дұшпанға» жатады?","«Талап, еңбек, терең ой» эссе жазуда қалай көрінеді?","Өзіңнің бір «дұшпаныңды» атап, оны қалай жеңуге болатынын жаз."],l:"ЖИ жазған мәтінді өзімдікі деу – өтірік пен еріншектің қосындысы. Ал ЖИ-ден сұрап, ойланып, өзің жазу – талап пен терең ой."},
+  {g:"7",t:"Он тоғызыншы қара сөз",a:"Абай Құнанбайұлы",s:"Абай адамның есті болып тумайтынын, естіп, көріп, ұстап, татып, өз тәжірибесімен жақсы мен жаманды тани бастайтынын айтады.",q:["Абай бойынша адам қалай есті болады?","Дайын жауапты көшірген оқушы «өзі көріп, өзі танып» үлгере ме?","Өз қатеңнен не үйрендің? Бір мысал келтір."],l:"ЖИ берген дайын жауап «естіп-көріп» тануды алмастыра алмайды. Қатеңді өзің тапсаң ғана білімге айналады."},
   {g:"8",t:"Үш анық: ар ілімі",a:"Шәкәрім Құдайбердіұлы (1925)",s:"Шәкәрім адамгершіліктің негізі – ұждан деп біледі және оны мейірім, әділет, ынсап деп түсіндіреді.",q:["Ұждан, яғни ар-ождан, адамды не нәрседен сақтайды?","Әділет пен ынсап оқушы өмірінде қалай көрінеді?","Ешкім көрмей тұрғанда адал болу неге маңызды?"],l:"Бақылау жұмысында мұғалім бұрылып тұрғанда да көшірмеу – Шәкәрім айтқан ар ілімі. Адалдықтың өлшемі – ешкім көрмей тұрғандағы әрекетің."},
+  {g:"8",t:"Отыз екінші қара сөз",a:"Абай Құнанбайұлы",s:"Абай білім-ғылым үйренгісі келген адамға қойылатын шарттарды атайды: ең алдымен білімнің өзіне ынтамен, махаббатпен ұмтылу керек, оны мақтан не пайда үшін ғана іздемеу керек.",q:["Білімді мақтан үшін іздеудің қандай қаупі бар?","«Бес» баға үшін оқу мен білім үшін оқудың айырмасы неде?","Абайдың шартын бүгінгі оқушыға қалай түсіндірер едің?"],l:"Тек баға үшін оқыған адам оңай жолды, яғни көшіруді таңдайды. Білімнің өзіне ынталы оқушыға көшірудің мәні жоқ."},
   {g:"9",t:"Он жетінші қара сөз",a:"Абай Құнанбайұлы",s:"Қайрат, Ақыл және Жүрек қайсысы артық деп таласады. Ғылым үшеуі бірлессе ғана толық адам болатынын, ал басшылықты жүрекке беру керектігін айтады.",q:["Неге Ғылым жүректі басшы етеді?","Ақыл мен қайрат жүректен бөлек кетсе, не болады?","Толық адам ЖИ-ді қалай пайдаланар еді?"],l:"ЖИ – ақылға көмекші құрал ғана. Оны жүрек, яғни адалдық басқармаса, ақыл айлаға айналады. Толық адам құралды ашық әрі адал қолданады."},
+  {g:"9",t:"Ар мен ұждан: Шәкәрім мен Абай сабақтастығы",a:"Шәкәрім, «Үш анық»; Абай, қара сөздер",s:"Абай «толық адамды» ақыл, қайрат және жүректің бірлігімен өлшейді. Шәкәрім ұжданды адамгершіліктің түп негізі деп біледі. Екеуі де адамның ішкі сотын сыртқы бағадан жоғары қояды.",q:["Абай мен Шәкәрімнің ойы қай жерде түйіседі?","«Ішкі сот» пен мұғалімнің бағасы қайшы келсе, қайсысын таңдайсың?","Цифрлық дәуірде ар-ұжданның сынағы қандай?"],l:"ЖИ дәуірінде адалдықты сырттан толық бақылау мүмкін емес. Сондықтан ішкі сот, яғни ар-ұждан, оқушының басты сүйеніші болады."},
 ];
 const QUIZ = [
   {id:"q1",q:"Досың ЖИ жазған эссені өзінікі деп тапсырып, «бес» алды. Сен не істейсің?",o:["Үндемеймін, бұл менің ісім емес","Досыма жеке айтып, декларация толтыруды ұсынамын","Келесі жолы мен де солай істеймін"],ok:1,f:"Досыңды жария түрде масқараламай, жеке сөйлесу – адалдыққа да, достыққа да адал болу."},
@@ -293,6 +399,40 @@ const QUIZ = [
   {id:"q4",q:"Топтық жобада бір ғана оқушы жұмыс істеді, қалғаны тек атын жазды.",o:["Бәрімізге бірдей баға қойылсын","Әркімнің үлесін ашық жазып, мұғалімге айтамыз","Мен де келесі жолы жұмыс істемеймін"],ok:1,f:"Ашықтық – әр адамның еңбегін әділ бағалаудың шарты."},
   {id:"q5",q:"ЖИ эссеңнің жоспарын құрып берді, мәтінді өзің жаздың. Бағдаршамның қай түсін таңдайсың?",o:["Жасыл, өйткені мәтінді өзім жаздым","Сары, өйткені ЖИ идея беруге көмектесті","Ештеңе жазбаймын"],ok:1,f:"Идея мен жоспарға көмек те – көмек. Сары түс оны ашық көрсетеді, ал балл кемімейді."},
   {id:"q6",q:"Интернеттен тапқан әдемі сөйлемді эссеңе қосқың келеді.",o:["Өз сөзімдей етіп қоса саламын","Тырнақшаға алып, авторын көрсетемін","Бірнеше сөзін өзгертіп қосамын"],ok:1,f:"Дәйексөз – ұят емес, оны ашық белгілеу – мәдениет. Сөзін өзгерту оны сенікі етпейді."},
+  {id:"q7",q:"Мұғалім бағаны қате қойып, саған артық балл беріп жіберді.",o:["Үндемеймін, бұл менің пайдама","Мұғалімге айтып, бағаны түзетуді сұраймын","Достарыма мақтанамын"],ok:1,f:"Әділдік тек өз пайдаңа болғанда емес, зиянына болғанда да сыналады."},
+  {id:"q8",q:"Сыныптасың үй тапсырмасын «көшіріп берші» деп өтінді.",o:["Көшіруге беремін, дос қой","Бірге отырып, тапсырманы түсіндіріп беремін","Ақшаға беремін"],ok:1,f:"Нағыз көмек – дайын жауап емес, түсіндіру. Сонда досың да үйренеді, сен де адал қаласың."},
+  {id:"q9",q:"Олимпиада тапсырмаларының жауабы әлеуметтік желіде тарап кетті.",o:["Жауабын жаттап аламын","Қарамаймын, мұғалімге хабарлаймын","Тек өзіме сақтаймын"],ok:1,f:"Жария болған жауапты пайдалану барлық қатысушыға әділетсіз. Хабарлау – азаматтық жауапкершілік."},
+  {id:"q10",q:"ЖИ эссеңнің қорытынды абзацын жазып берді. Оны өзгертпей қалдырдың.",o:["Жасыл түсті таңдаймын","Қызыл түсті таңдап, сол абзацты белгілеймін","Сары түсті таңдаймын, ешкім білмейді"],ok:1,f:"Мәтіннің бір бөлігін ЖИ жазса – қызыл. Ол бөлікке балл қойылмайды, бірақ ашықтығың үшін жазаланбайсың."},
+  {id:"q11",q:"Мұғалім сенің эссеңді ауызша түсіндіріп беруді сұрады.",o:["Ренжимін, маған сенбейді деп ойлаймын","Қуана түсіндіремін, бұл – еңбегімді көрсету мүмкіндігі","Ауырып қалдым деп кетемін"],ok:1,f:"Ауызша қорғау – айып емес. Өз жұмысыңды түсіндіре алу – оның сенікі екенінің ең жақсы дәлелі."},
+  {id:"q12",q:"Сынып жетекшісі сабақтан қалғаныңды журналға белгілемеуді ұсынды, өйткені «сен жақсы оқушысың».",o:["Келісемін, рақмет айтамын","Белгілеуді сұраймын: ереже бәріне бірдей","Басқаларға айтпаймын"],ok:1,f:"Жақсы оқушыға жасалған жеңілдік басқаларға әділетсіз. Ереже бәріне бірдей болуы керек."},
+];
+/* Дайын тапсырмалар банкі: мұғалім бір батырмамен жариялайды */
+const BANK = [
+  {id:"b5-1",grade:5,kind:"Шағын жазба",title:"«Кел, балалар, оқылық»: мен неге оқимын?",note:"5–7 сөйлем. Ыбырайдың өлеңіндегі «оқығанды тоқу» ұғымын өз мысалыңмен түсіндір."},
+  {id:"b5-2",grade:5,kind:"Шағын жазба",title:"«Қарға мен түлкі»: мақтау мен жағымпаздық",note:"5–7 сөйлем. Мысалдағы жағдайды мектеп өміріндегі бір оқиғамен салыстыр."},
+  {id:"b5-3",grade:5,kind:"Әңгіме",title:"Менің адал ісім",note:"Өз өміріңнен адал әрекет жасаған бір оқиғаны әңгімеле. Көлемі: 80–120 сөз."},
+  {id:"b5-4",grade:5,kind:"Хат",title:"Досыма хат: «Көшіріп берме, түсіндіріп бер»",note:"Хат үлгісімен жаз: амандасу, негізгі ой, тілек. Көлемі: 60–100 сөз."},
+  {id:"b5-5",grade:5,kind:"Дәлелді пікір",title:"Сынып келісіміне бір ереже ұсынамын",note:"Бір ереже ұсынып, оны екі дәлелмен негізде. Көлемі: 50–80 сөз."},
+  {id:"b6-1",grade:6,kind:"Шағын жазба",title:"Өз еңбегімнің жемісі (Ыбырай әңгімесі бойынша)",note:"Өрмекші, құмырсқа, қарлығаш еңбегін өз еңбегіңмен салыстыр. Көлемі: 80–120 сөз."},
+  {id:"b6-2",grade:6,kind:"Эссе",title:"«Аққу, шортан һәм шаян»: топтағы әділдік",note:"Топтық жұмыста әр адамның үлесі неге ашық болуы керек? Көлемі: 120–180 сөз."},
+  {id:"b6-3",grade:6,kind:"Тіл жаттығуы",title:"«Адал», «әділ», «шыншыл»: мағыналық айырмасы",note:"Әр сөзге түсіндірме беріп, әрқайсысымен 2 сөйлем құра. Синонимдер мен антонимдерін жаз."},
+  {id:"b6-4",grade:6,kind:"Мазмұндама",title:"Адалдық туралы мәтінді өз сөзіммен мазмұндау",note:"Мұғалім оқыған мәтінді өз сөзіңмен мазмұнда. ЖИ-ге қайта жаздыруға болмайды, мұны декларацияда растайсың."},
+  {id:"b6-5",grade:6,kind:"Тіл жаттығуы",title:"Дәйексөзді дұрыс келтіру",note:"Оқыған шығармаңнан 3 дәйексөз алып, тырнақшамен, авторы және шығармасымен дұрыс жаз."},
+  {id:"b7-1",grade:7,kind:"Эссе",title:"«Ғылым таппай мақтанба»: менің бес дұшпаным",note:"Абай атаған дұшпандардың бірін таңдап, оны қалай жеңетініңді жаз. Көлемі: 150–250 сөз."},
+  {id:"b7-2",grade:7,kind:"Эссе",title:"19-қара сөз: өз көзіммен көріп, өз ойыммен таныдым",note:"Өз тәжірибеңнен үйренген бір сабақты Абай ойымен байланыстыр. Көлемі: 150–220 сөз."},
+  {id:"b7-3",grade:7,kind:"Зерттеу жазба",title:"ЖИ-мен сұхбат: жауабын сынап талдаймын",note:"ЖИ-ге тақырып бойынша 3 сұрақ қой. Жауаптарын жазып, әрқайсысының дұрыс-бұрысын өз дәлеліңмен талда. Бағдаршам: сары."},
+  {id:"b7-4",grade:7,kind:"Тіл жаттығуы",title:"Адалдық туралы мақал-мәтелдер",note:"Адалдық туралы 5 мақал-мәтелдің мағынасын түсіндіріп, біреуін шағын жағдаятпен көрсет."},
+  {id:"b7-5",grade:7,kind:"Пікірталас",title:"«Бір сұраққа қарау – көшіру ме?»",note:"Екі жақтың дәлелін жазып, өз ұстанымыңды негізде. Көлемі: 120–180 сөз."},
+  {id:"b8-1",grade:8,kind:"Эссе",title:"Шәкәрім: ар ілімі деген не?",note:"Ұждан ұғымын мектеп өміріндегі мысалмен аш. Көлемі: 200–300 сөз."},
+  {id:"b8-2",grade:8,kind:"Эссе",title:"32-қара сөз: баға үшін бе, білім үшін бе?",note:"Абайдың білім іздеу шарттарын бүгінгі оқушы өмірімен салыстыр. Көлемі: 200–300 сөз."},
+  {id:"b8-3",grade:8,kind:"Дәлелді эссе",title:"«Ешкім көрмей тұрғанда»",note:"Тезис, екі дәлел, мысал және қорытынды. Көлемі: 200–280 сөз."},
+  {id:"b8-4",grade:8,kind:"Іс қағазы",title:"Директорға ұсыныс хат: «Адалдық апталығы»",note:"Ресми хат үлгісімен жаз: кімге, кімнен, мазмұны, ұсыныс, күні, қолы."},
+  {id:"b8-5",grade:8,kind:"Тіл жаттығуы",title:"Публицистикалық стиль: адалдық туралы жаңалық",note:"Мектеп сайтына 100–150 сөздік жаңалық жаз: тақырып, лид, негізгі бөлім."},
+  {id:"b9-1",grade:9,kind:"Эссе",title:"17-қара сөз: толық адам және ЖИ",note:"Ақыл, қайрат, жүрек және ЖИ: толық адам құралды қалай қолданады? Көлемі: 250–350 сөз."},
+  {id:"b9-2",grade:9,kind:"Салыстырмалы эссе",title:"Абай мен Шәкәрім: ар мен ұждан",note:"Екі ойшылдың адамгершілік туралы ойын салыстыр. Көлемі: 250–350 сөз."},
+  {id:"b9-3",grade:9,kind:"Пікір-эссе",title:"«ЖИ – көмекші ме, әлде орынбасар ма?»",note:"Өз ұстанымыңды үш дәлелмен негізде, қарсы пікірге жауап бер. Көлемі: 250–350 сөз."},
+  {id:"b9-4",grade:9,kind:"Мақала",title:"Мектеп газетіне: «Адал баға»",note:"Публицистикалық мақала: тақырып, лид, дәлелдер, сұхбаттан дәйексөз, қорытынды. Көлемі: 200–300 сөз."},
+  {id:"b9-5",grade:9,kind:"Дебат тезистері",title:"«Мектепте ЖИ-ге тыйым салу керек пе?»",note:"Екі жақтың әрқайсысына 3 тезис жазып, әрқайсысын бір дәлелмен бекіт. Соңында өз ұстанымыңды айт."},
 ];
 
 /* ================= ДЕМО СЕРВЕР (localStorage) ================= */
@@ -382,17 +522,6 @@ const tkey = () => { try { return sessionStorage.getItem(K+"tkey"); } catch(_) {
 const setTkey = v => { try { v ? sessionStorage.setItem(K+"tkey", v) : sessionStorage.removeItem(K+"tkey"); } catch(_) {} };
 
 /* ================= ОРТАҚ КОМПОНЕНТТЕР ================= */
-function lampsHTML(){
-  return `<div class="lamps" role="group" aria-label="ЖИ-бағдаршам">${["g","y","r"].map(k=>`
-    <button class="lamp${k==="g"?" on":""}" data-k="${k}" style="--c:var(--${k})"><i class="bulb"></i><span><b>${LIGHT[k].n}</b><small>${LIGHT[k].s}</small></span></button>`).join("")}
-  </div><p class="lampnote" id="lampnote" aria-live="polite">${LIGHT.g.t}</p>`;
-}
-function bindLamps(root){
-  $$(".lamp", root).forEach(b => b.addEventListener("click", () => {
-    $$(".lamp", root).forEach(x => x.classList.toggle("on", x === b));
-    $("#lampnote", root).textContent = LIGHT[b.dataset.k].t;
-  }));
-}
 function quizHTML(answered = {}){
   return QUIZ.map(x => {
     const a = answered[x.id];
@@ -424,55 +553,210 @@ function procHTML(p, w){
 const statusPill = w => w.status === "graded" ? `<span class="pill ok">Бағаланды: ${w.score}/10</span>` : `<span class="pill wait">Тексеруде</span>`;
 
 /* ================= БЕТТЕР ================= */
+/* ================= 3D БАҒДАРШАМ (three.js) ================= */
+let SCENE = null;
+function stage3D(box, onLamp){
+  if (SCENE) { SCENE.stop(); SCENE = null; }
+  const T = window.THREE;
+  let gl = null;
+  try { const c = document.createElement("canvas"); gl = c.getContext("webgl2") || c.getContext("webgl"); } catch(_) {}
+  if (!T || !gl) { box.classList.add("nogl"); return { set(k){ $$(".lamps i", box).forEach(i=>i.classList.toggle("on", i.dataset.k===k)); }, stop(){} }; }
+  const W = () => box.clientWidth, H = () => box.clientHeight;
+  const renderer = new T.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setSize(W(), H());
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  box.prepend(renderer.domElement);
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(30, W()/H(), .1, 100);
+  cam.position.set(0, .2, 11.5);
+
+  scene.add(new T.HemisphereLight(0xc8d6ff, 0x07090d, .55));
+  const key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(4, 5, 6); scene.add(key);
+  const rim = new T.DirectionalLight(0x6f8cff, 1.2); rim.position.set(-5, 3, -4); scene.add(rim);
+  const rim2 = new T.DirectionalLight(0xffc27a, .5); rim2.position.set(5, -2, -3); scene.add(rim2);
+
+  const rig = new T.Group(); scene.add(rig);
+  // Корпус: дөңгелек бұрышты қорап
+  const rr = (w, h, r) => { const s = new T.Shape(), x = -w/2, y = -h/2;
+    s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r); s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r); s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y); return s; };
+  const bodyMat = new T.MeshStandardMaterial({ color:0x1a1e26, metalness:.55, roughness:.38 });
+  const body = new T.Mesh(new T.ExtrudeGeometry(rr(1.55, 4.1, .34), { depth:.9, bevelEnabled:true, bevelThickness:.1, bevelSize:.08, bevelSegments:6, curveSegments:24 }), bodyMat);
+  body.position.z = -.45; rig.add(body);
+  const plate = new T.Mesh(new T.ExtrudeGeometry(rr(1.32, 3.86, .26), { depth:.04, bevelEnabled:false, curveSegments:24 }), new T.MeshStandardMaterial({ color:0x0c0e13, metalness:.3, roughness:.6 }));
+  plate.position.z = .52; rig.add(plate);
+  // Тірек пен кронштейн
+  const pole = new T.Mesh(new T.CylinderGeometry(.13, .15, 6, 32), new T.MeshStandardMaterial({ color:0x2a2f3a, metalness:.7, roughness:.35 }));
+  pole.position.set(0, -5.1, -.1); rig.add(pole);
+  const cap = new T.Mesh(new T.CylinderGeometry(.5, .62, .16, 40), bodyMat); cap.position.set(0, 2.2, 0); rig.add(cap);
+
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+    const g = x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.25,"rgba(255,255,255,.55)"); g.addColorStop(1,"rgba(255,255,255,0)");
+    x.fillStyle = g; x.fillRect(0,0,128,128); return new T.CanvasTexture(c); })();
+  const COLORS = { g:0x1fd36a, y:0xffae1f, r:0xff4a3a };
+  const lamps = {};
+  ["g","y","r"].forEach((k, i) => {
+    const y = -1.25 + i * 1.25, col = new T.Color(COLORS[k]);
+    const ring = new T.Mesh(new T.TorusGeometry(.47, .055, 16, 48), new T.MeshStandardMaterial({ color:0x2b303b, metalness:.8, roughness:.3 }));
+    ring.position.set(0, y, .58); rig.add(ring);
+    const lensMat = new T.MeshStandardMaterial({ color:col.clone().multiplyScalar(.12), emissive:col, emissiveIntensity:.03, roughness:.22, metalness:.15 });
+    const lens = new T.Mesh(new T.SphereGeometry(.44, 48, 32), lensMat); lens.scale.z = .42; lens.position.set(0, y, .58); rig.add(lens);
+    const visor = new T.Mesh(new T.CylinderGeometry(.56, .56, .62, 40, 1, true, -Math.PI/2, Math.PI), new T.MeshStandardMaterial({ color:0x15181f, metalness:.5, roughness:.45, side:T.DoubleSide }));
+    visor.rotation.x = -Math.PI/2; visor.position.set(0, y + .02, .86); rig.add(visor);
+    const glow = new T.Sprite(new T.SpriteMaterial({ map:glowTex, color:col, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false }));
+    glow.scale.set(2.6, 2.6, 1); glow.position.set(0, y, .95); rig.add(glow);
+    const pl = new T.PointLight(col, 0, 5, 2); pl.position.set(0, y, 1.3); rig.add(pl);
+    lamps[k] = { lensMat, glow, pl, v:0 };
+  });
+  rig.rotation.set(-.05, -.45, 0);
+
+  let baseX = 0, active = "g", hold = 0, mx = 0, my = 0, tx = -.45, ty = -.05, drag = null, raf = 0, alive = true;
+  const order = ["g","y","r"], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const set = (k, user) => { active = k; if (user) hold = performance.now() + 7000; onLamp && onLamp(k); };
+  const el = renderer.domElement;
+  const onMove = e => { const r = box.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2;
+    if (drag) { tx = drag.ry + (e.clientX - drag.x) * .008; ty = Math.max(-.4, Math.min(.4, drag.rx + (e.clientY - drag.y) * .004)); } };
+  const onDown = e => { drag = { x:e.clientX, y:e.clientY, ry:tx, rx:ty }; el.setPointerCapture?.(e.pointerId); };
+  const onUp = () => { drag = null; };
+  box.addEventListener("pointermove", onMove); el.addEventListener("pointerdown", onDown); window.addEventListener("pointerup", onUp);
+  const ro = new ResizeObserver(() => { renderer.setSize(W(), H()); cam.aspect = W()/H(); cam.position.z = W() < 520 ? 13.5 : 11.5; cam.updateProjectionMatrix(); baseX = window.innerWidth > 900 ? -1.05 : 0; });
+  ro.observe(box);
+  let last = performance.now(), cyc = performance.now();
+  const loop = now => {
+    if (!alive) return;
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!drag && now > hold && now - cyc > 2600) { cyc = now; set(order[(order.indexOf(active) + 1) % 3]); }
+    if (drag || now <= hold) cyc = now;
+    for (const k of order) { const L = lamps[k], to = k === active ? 1 : 0; L.v += (to - L.v) * Math.min(1, dt * 7);
+      L.lensMat.emissiveIntensity = .03 + L.v * 1.15; L.glow.material.opacity = L.v * .75; L.pl.intensity = L.v * 1.8; }
+    const t = now / 1000, auto = drag ? 0 : (reduce ? 0 : Math.sin(t * .35) * .18);
+    const ry = tx + auto + (drag ? 0 : mx * .25), rx = ty + (drag ? 0 : my * .08);
+    rig.rotation.y += (ry - rig.rotation.y) * Math.min(1, dt * 4);
+    rig.rotation.x += (rx - rig.rotation.x) * Math.min(1, dt * 4);
+    rig.position.y = reduce ? 0 : Math.sin(t * .9) * .06; rig.position.x += (baseX - rig.position.x) * Math.min(1, dt * 6);
+    renderer.render(scene, cam);
+  };
+  raf = requestAnimationFrame(loop);
+  const stop = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("pointerup", onUp); renderer.dispose(); };
+  SCENE = { set:k => set(k, true), stop };
+  return SCENE;
+}
+
+/* 3D қисаю: карталар тінтуірге қарай бұрылады */
+function tilt(root){
+  if (matchMedia("(hover: none)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  $$(".tilt", root).forEach(el => {
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(1000px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-2px)`; });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+}
+
+const ICON = {
+  task:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  pen:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  light:'<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/></svg>',
+  scale:'<svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+};
+
 function pHome(){
   app.innerHTML = `
-  <section class="hero"><div class="wrap">
-    <h1>Ар ілімі: адал сөз алаңы</h1>
-    <p class="lead">Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыратын платформа. Оқушы жұмысына ЖИ-ді қалай қолданғанын ашық жазады, бағалау критерийлерін алдын ала біледі, ар мен ұжданды әдебиет арқылы талқылайды.</p>
-    <div class="who"><span>Авторы: <b>Алсай Мәулен Нұрқатұлы</b></span><span>Қазақ тілі мен әдебиеті пәнінің мұғалімі</span><span>5–9 сыныптар</span></div>
-    <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинетіне кіру</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
-    <div id="lampBox">${lampsHTML()}</div>
-  </div></section>
-  <section class="sec"><div class="wrap">
-    <h2>Жұмыс қалай тапсырылады</h2>
-    <p class="lead">Әр жазба жұмысы төрт қадамнан өтеді. Мұғалім мен оқушы бір критерийге қарайды, сондықтан баға ашық әрі түсінікті болады.</p>
-    <div class="grid g4 steps4">
-      <div class="card"><h3>Тапсырманы алады</h3><p class="muted">Мұғалім тапсырманы критерийлерімен бірге кабинетке жариялайды.</p></div>
-      <div class="card"><h3>Өз сөзімен жазады</h3><p class="muted">«Өз сөзім» чек-парағы жоспардан соңғы нұсқаға дейін жетелейді.</p></div>
-      <div class="card"><h3>Бағдаршамды толтырады</h3><p class="muted">ЖИ-ді қолданса, қалай қолданғанын ашық жазады. Ашықтық үшін балл кемімейді.</p></div>
-      <div class="card"><h3>Өзін бағалайды</h3><p class="muted">Алдымен өзі бағалайды, сосын мұғалімнің бағасы мен пікірін көреді.</p></div>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ар ілімі<span>адал сөз алаңы</span></h1>
+        <p class="lead">Қазақ тілі мен әдебиеті сабағындағы академиялық адалдық платформасы. Оқушы ЖИ-ді қалай қолданғанын ашық жариялайды, жұмысын ашық критериймен бағалайды, ал мұғалім әр жұмыстың жазылу процесін көреді.</p>
+        <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинеті ${ICON.arrow}</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
+        <div class="who"><span class="av">АМ</span><span><b>Алсай Мәулен Нұрқатұлы</b>Қазақ тілі мен әдебиеті пәнінің мұғалімі${CONFIG.school?" · "+esc(CONFIG.school):""}</span></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="lamps" aria-hidden="true"><i data-k="r" style="--c:var(--r)"></i><i data-k="y" style="--c:var(--y)"></i><i data-k="g" class="on" style="--c:var(--g)"></i></div>
+        <div class="caption" id="cap" aria-live="polite"></div>
+        <div class="legend" role="group" aria-label="ЖИ-бағдаршам">${["g","y","r"].map(k=>`<button data-k="${k}"><span class="dot ${k}"></span>${LIGHT[k].n}</button>`).join("")}</div>
+      </div>
+    </div>
+    <div class="hstats"><div class="wrap">
+      <div><b>5–9</b><span>сыныптарға арналған</span></div>
+      <div><b>${CASES.length}</b><span>әдеби кейс</span></div>
+      <div><b>${BANK.length}</b><span>дайын тапсырма</span></div>
+      <div><b>${QUIZ.length}</b><span>«Адал азамат» жағдаяты</span></div>
+    </div></div>
+  </section>
+
+  <section class="sec"><div class="wrap how">
+    <div class="sticky">
+      <span class="kicker"><i></i>Әдістеме</span>
+      <h2>Тыйым емес, ашықтық</h2>
+      <p class="lead">ЖИ-ді «ұстауға» тырысатын детекторлар қателеседі. Біз басқа жолды таңдадық: оқушы ЖИ көмегін өзі жариялайды, ашықтық үшін балл кемімейді, ал күмәнді жұмыс ауызша әңгімемен тексеріледі.</p>
+      <a class="btn ghost" href="#/joba">Жоба туралы толығырақ</a>
+    </div>
+    <div class="steps">
+      ${[["task","Тапсырманы алады","Мұғалім 25 дайын тапсырманың бірін немесе өз тапсырмасын критерийлерімен бірге жариялайды."],
+         ["pen","Өз сөзімен жазады","«Өз сөзім» чек-парағы жоспардан соңғы нұсқаға дейін жетелейді. Жазу уақыты мен қойылған мәтін көлемі ашық тіркеледі."],
+         ["light","Бағдаршамды толтырады","Жасыл, сары немесе қызыл: ЖИ-ді не үшін, қалай қолданғанын өзі жазады. Жасырған ғана адалдықты бұзады."],
+         ["scale","Өзін бағалайды, мұғалім растайды","Бес критерий бойынша алдымен өзі бағалайды, сосын мұғалімнің бағасы мен пікірін көреді. Айырма азайған сайын баға әділ бола түседі."]]
+        .map(([ic,h,p],i)=>`<div class="step tilt"><div class="ic">${ICON[ic]}</div><div><small>${i+1}-қадам</small><h3>${h}</h3><p>${p}</p></div></div>`).join("")}
     </div>
   </div></section>
-  <section class="sec band-sky"><div class="wrap">
-    <h2>Платформа бөлімдері</h2>
-    <div class="grid g3 feat">
-      <a href="#/keys"><div class="card"><h3>Әдеби кейстер</h3><p class="muted">Абай, Шәкәрім, Ыбырай, Ахмет Байтұрсынұлы шығармаларындағы адамгершілік таңдау және «Сен не істер едің?» жағдаяттары.</p></div></a>
-      <a href="#/kabinet"><div class="card"><h3>Оқушы кабинеті</h3><p class="muted">Тапсырмалар, жұмыс тапсыру, ЖИ-декларация, өзін өзі бағалау, мұғалім пікірі, сауалнама.</p></div></a>
-      <a href="#/mugalim"><div class="card"><h3>Мұғалім панелі</h3><p class="muted">Тексеру кезегі, критерий бойынша баға, тапсырмалар, оқушылар және жобаның нәтижесін өлшейтін статистика.</p></div></a>
-      <a href="#/ata-ana"><div class="card"><h3>Ата-аналарға</h3><p class="muted">Ашық баға қағидалары және сыныптың адалдық келісімі.</p></div></a>
-      <a href="#/joba"><div class="card"><h3>Жоба туралы</h3><p class="muted">Мақсаты, кезеңдері, өлшенетін көрсеткіштері.</p></div></a>
-      <a href="#/keys"><div class="card"><h3>Ашық критерийлер</h3><p class="muted">Эссе 10 балдық 5 критериймен бағаланады. Әр деңгейдің сипаттамасы жарияланған.</p></div></a>
+
+  <section class="sec" style="background:var(--mist)"><div class="wrap">
+    <span class="kicker"><i></i>Платформа</span>
+    <h2>Сабақтан статистикаға дейін бір жерде</h2>
+    <p class="lead">Оқушы, мұғалім және ата-ана бір критерийге қарайды. Әр әрекет жобаның нәтижесін өлшейтін нақты дерекке айналады.</p>
+    <div class="bento">
+      <a href="#/mugalim" class="b-big b-dark"><div class="card tilt"><h3>Мұғалім панелі</h3><p>Тексеру кезегі, бес критерий бойынша баға, «Ауызша тексеру» белгісі, дайын тапсырмалар банкі және жобаның тиімділігін көрсететін статистика.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="r"><span>Сауалнама: «дейін» → «кейін»</span><i style="--w:78%;--c:#fff"></i><b>↑</b></div>
+          <div class="r"><span>ЖИ көмегі ашық жарияланған</span><i style="--w:64%;--c:var(--y)"></i><b>●</b></div>
+          <div class="r"><span>Өзін бағалау мен мұғалім бағасы</span><i style="--w:86%;--c:var(--g)"></i><b>≈</b></div>
+          <div class="r"><span>Ауызша тексеру ұсынылған</span><i style="--w:18%;--c:var(--r)"></i><b>!</b></div>
+        </div><span class="more">Панельге кіру ${ICON.arrow}</span></div></a>
+      <a href="#/kabinet" class="b-sm"><div class="card tilt"><h3>Оқушы кабинеті</h3><p>Тапсырмалар, жұмыс тапсыру, декларация, мұғалім пікірі.</p><span class="more">Кіру ${ICON.arrow}</span></div></a>
+      <a href="#/keys" class="b-sm"><div class="card tilt"><h3>Әдеби кейстер</h3><p>Абай, Шәкәрім, Ыбырай, Байтұрсынұлы: кейіпкердің таңдауы және менің таңдауым.</p><span class="more">Ашу ${ICON.arrow}</span></div></a>
+      <a href="#/ata-ana" class="b-md"><div class="card tilt"><h3>Ата-аналарға</h3><p>Ашық баға қағидалары және сыныптың адалдық келісімі.</p><span class="more">Оқу ${ICON.arrow}</span></div></a>
+      <a href="#/keys" class="b-md"><div class="card tilt"><h3>«Адал азамат» жағдаяттары</h3><p>${QUIZ.length} өмірлік жағдаят: «Сен не істер едің?» Жауаптар мұғалімнің статистикасына қосылады.</p><span class="more">Шешу ${ICON.arrow}</span></div></a>
     </div>
-  </div></section>`;
-  bindLamps($("#lampBox"));
+  </div></section>
+
+  <section class="sec verse"><div class="wrap">
+    <div><blockquote>Талап, еңбек, терең ой,<br>Қанағат, рақым ойлап қой –<br>Бес асыл іс, көнсеңіз.</blockquote><cite>Абай Құнанбайұлы, «Ғылым таппай мақтанба», 1886</cite></div>
+    <p>ЖИ кез келген мәтінді бір минутта жазып береді. Бірақ «талап, еңбек, терең ойды» ешбір құрал алмастыра алмайды. Платформаның мақсаты – оқушының өз еңбегіне деген құрметін қалыптастыру.</p>
+  </div></section>
+
+  <section class="sec final"><div class="wrap"><div class="box">
+    <div><h2>Адал жұмысты бүгін бастаңыз</h2><p>Оқушы бір минутта тіркеледі. Мұғалім дайын тапсырмаларды бір батырмамен жариялайды.</p></div>
+    <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинеті</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
+  </div></div></section>`;
+  const cap = $("#cap");
+  const show = k => { $$(".legend button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    cap.innerHTML = `<b><span class="dot ${k}"></span>${LIGHT[k].n}</b>${esc(LIGHT[k].t.replace(/^[^:]+:\s*/, ""))}`; };
+  show("g");
+  const s3 = stage3D($("#stage"), show);
+  $(".legend").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; s3.set(b.dataset.k); show(b.dataset.k); });
+  tilt(app);
 }
 
 function pCases(){
   let g = LS.get(K+"case","7");
   app.innerHTML = `<div class="page"><div class="wrap">
+    <span class="kicker"><i></i>Әдебиет және адалдық</span>
     <h1>Әдеби кейстер</h1>
-    <p class="lead">Әр сыныпқа бір шығарма. Кейіпкердің адамгершілік таңдауын талдап, оны бүгінгі сабақтағы жағдаймен байланыстырамыз.</p>
+    <p class="lead">Әр сыныпқа екі шығарма. Кейіпкердің адамгершілік таңдауын талдап, оны бүгінгі сабақтағы жағдаймен байланыстырамыз. Шығармалардың сыныптарға бөлінуі ұсыныс ретінде берілген.</p>
     <div class="tabs" id="cTabs"></div><div id="cBody"></div>
-    <h2 style="margin:48px 0 6px;font-size:clamp(24px,3.6vw,32px)">Адал азамат: сен не істер едің?</h2>
-    <p class="lead">«Адал азамат» жобасы аясындағы жағдаяттар. ${token()?"Жауаптарың мұғалімнің статистикасына анонимді түрде қосылады.":"Кабинетке кірсең, жауаптарың мұғалімнің статистикасына қосылады."}</p>
+    <h2 style="margin:56px 0 8px;font-size:clamp(26px,3.6vw,36px)">Адал азамат: сен не істер едің?</h2>
+    <p class="lead">«Адал азамат» жобасы аясындағы ${QUIZ.length} жағдаят. ${token()?"Жауаптарың мұғалімнің статистикасына жалпы сан түрінде қосылады.":"Кабинетке кірсең, жауаптарың мұғалімнің статистикасына қосылады."}</p>
     <div class="grid g2" id="quiz"></div>
   </div></div>`;
+  const grades = [...new Set(CASES.map(c=>c.g))];
   const render = () => {
-    $("#cTabs").innerHTML = CASES.map(c=>`<button class="${c.g===g?"on":""}" data-g="${c.g}">${c.g}-сынып</button>`).join("");
-    const c = CASES.find(x=>x.g===g) || CASES[2];
-    $("#cBody").innerHTML = `<div class="card kase"><div><h2 style="font-size:26px;margin-bottom:4px">${c.t}</h2><p class="muted" style="margin-bottom:12px">${c.a}</p>
-      ${c.quote?`<blockquote>${c.quote}</blockquote>`:`<p style="margin-bottom:14px">${c.s}</p>`}<b>Талқылауға сұрақтар</b><ol>${c.q.map(x=>`<li>${x}</li>`).join("")}</ol></div>
-      <div class="linkbox"><h3>Бүгінгі сабақпен байланысы</h3><p>${c.l}</p><h3>Шағын жазба</h3><p>«Мен кейіпкердің орнында болсам...» деп 5–6 сөйлем жаз да, кабинетте ЖИ-бағдаршаммен тапсыр.</p><a class="btn gold sm" href="#/jaz/free">Жазба жазу</a></div></div>`;
+    $("#cTabs").innerHTML = grades.map(x=>`<button class="${x===g?"on":""}" data-g="${x}">${x}-сынып</button>`).join("");
+    $("#cBody").innerHTML = CASES.filter(c=>c.g===g).map(c => `<div class="card kase"><div><h2>${c.t}</h2><p class="muted" style="margin-bottom:14px">${c.a}</p>
+      ${c.quote?`<blockquote>${c.quote}</blockquote><p style="margin-bottom:14px">${c.s||""}</p>`:`<p style="margin-bottom:14px">${c.s}</p>`}<b>Талқылауға сұрақтар</b><ol style="margin-top:8px">${c.q.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+      <div class="linkbox"><h3>Бүгінгі сабақпен байланысы</h3><p>${c.l}</p><h3>Шағын жазба</h3><p>«Мен кейіпкердің орнында болсам...» деп 5–6 сөйлем жаз да, кабинетте ЖИ-бағдаршаммен тапсыр.</p><a class="btn gold sm" href="#/jaz/free">Жазба жазу</a></div></div>`).join("");
   };
   $("#cTabs").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; g=b.dataset.g; LS.set(K+"case",g); render(); });
   render();
@@ -788,7 +1072,7 @@ function tTasks(box){
     <form class="card" id="tkf"><h2 style="font-size:22px">Жаңа тапсырма</h2>
       <input type="hidden" id="kid">
       <label class="lb" for="ktt">Атауы</label><input type="text" id="ktt" maxlength="160" required placeholder="Мысалы: «Ғылым таппай мақтанба»: менің бес дұшпаным">
-      <div class="grid g3"><div><label class="lb" for="kk">Түрі</label><select id="kk"><option>Эссе</option><option>Шығарма</option><option>Шағын жазба</option><option>Мазмұндама</option><option>Кейс жауабы</option></select></div>
+      <div class="grid g3"><div><label class="lb" for="kk">Түрі</label><select id="kk">${["Эссе","Шығарма","Шағын жазба","Мазмұндама","Әңгіме","Хат","Дәлелді пікір","Тіл жаттығуы","Зерттеу жазба","Пікірталас","Іс қағазы","Мақала","Кейс жауабы"].map(k=>`<option>${k}</option>`).join("")}</select></div>
       <div><label class="lb" for="kg">Сынып</label><select id="kg"><option value="0">Барлығы</option>${[5,6,7,8,9,10,11].map(g=>`<option>${g}</option>`).join("")}</select></div>
       <div><label class="lb" for="kl">Әрпі</label><input type="text" id="kl" maxlength="2" placeholder="бәрі"></div></div>
       <label class="lb" for="kd">Мерзімі</label><input type="date" id="kd">
@@ -796,7 +1080,14 @@ function tTasks(box){
       <p class="err" id="ke"></p><div class="cta"><button class="btn">Сақтау</button><button type="reset" class="btn ghost" id="kr">Тазарту</button></div></form>
     <div class="card"><h2 style="font-size:22px">Тапсырмалар (${TD.tasks.length})</h2>
       ${TD.tasks.length ? TD.tasks.map(t=>{ const n = TD.works.filter(w=>w.taskId===t.id).length; return `<div class="task"><div><h3>${esc(t.title)}</h3><p class="small muted">${esc(t.kind)} · ${t.grade?esc(t.grade+(t.letter||""))+"-сынып":"барлық сынып"}${t.due?" · "+fmtD(new Date(t.due+"T00:00:00").getTime()):""} · тапсырған: ${n}</p></div>
-        <div class="cta"><button class="btn ghost sm" data-ed="${esc(t.id)}">Өзгерту</button><button class="btn red sm" data-del="${esc(t.id)}">Жою</button></div></div>`; }).join("") : `<div class="empty">Тапсырма жоқ.</div>`}</div></div>`;
+        <div class="cta"><button class="btn ghost sm" data-ed="${esc(t.id)}">Өзгерту</button><button class="btn red sm" data-del="${esc(t.id)}">Жою</button></div></div>`; }).join("") : `<div class="empty">Әзірге тапсырма жоқ. Төмендегі банктен дайын тапсырмаларды бір батырмамен жариялаңыз.</div>`}</div></div>
+    <div class="card bank"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="font-size:22px">Дайын тапсырмалар банкі (${BANK.length})</h2><span class="muted small">Жарияланғаны: ${BANK.filter(b=>TD.tasks.some(t=>t.id===b.id)).length}</span></div>
+      <p class="muted" style="margin:6px 0 14px">Әдеби кейстер мен тіл жаттығуларына негізделген тапсырмалар. Жарияланған тапсырма сол сыныптың барлық оқушысының кабинетінде шығады. Жариялағаннан кейін мерзімін, нұсқауын өзгертуге болады.</p>
+      ${[5,6,7,8,9].map(g=>{ const items = BANK.filter(b=>b.grade===g), left = items.filter(b=>!TD.tasks.some(t=>t.id===b.id)).length;
+        return `<details ${g===5?"open":""}><summary><span>${g}-сынып <span class="muted small" style="font-weight:500">· ${items.length} тапсырма, жарияланбағаны ${left}</span></span></summary>
+        <div class="bi" style="background:var(--mist)"><p>Сыныптың барлық тапсырмасын бірден жариялау</p><button class="btn sm" data-pubg="${g}" ${left?"":"disabled"}>Барлығын жариялау</button></div>
+        ${items.map(b=>{ const on = TD.tasks.some(t=>t.id===b.id); return `<div class="bi"><div><h4>${esc(b.title)}</h4><p>${esc(b.kind)} · ${esc(b.note)}</p></div>${on?`<span class="pill ok">Жарияланды</span>`:`<button class="btn ghost sm" data-pub="${b.id}">Жариялау</button>`}</div>`; }).join("")}</details>`; }).join("")}
+    </div>`;
   $("#tkf").addEventListener("submit", async e => {
     e.preventDefault();
     const r = await api("t_task", { tkey:tkey(), task:{ id:$("#kid").value||undefined, title:$("#ktt").value.trim(), kind:$("#kk").value, grade:+$("#kg").value, letter:$("#kl").value.trim(), due:$("#kd").value, note:$("#kn").value.trim() } });
@@ -805,7 +1096,17 @@ function tTasks(box){
   });
   $("#kr").addEventListener("click", () => $("#kid").value = "");
   box.addEventListener("click", async e => {
-    const ed = e.target.closest("[data-ed]"), del = e.target.closest("[data-del]");
+    const ed = e.target.closest("[data-ed]"), del = e.target.closest("[data-del]"), pub = e.target.closest("[data-pub]"), pubg = e.target.closest("[data-pubg]");
+    if (pub || pubg){
+      const list = pub ? BANK.filter(b=>b.id===pub.dataset.pub) : BANK.filter(b=>b.grade===+pubg.dataset.pubg && !TD.tasks.some(t=>t.id===b.id));
+      const btn = pub || pubg; btn.disabled = true;
+      for (let i = 0; i < list.length; i++){
+        const b = list[i]; btn.textContent = list.length > 1 ? `Жариялануда ${i+1}/${list.length}…` : "Жариялануда…";
+        const r = await api("t_task", { tkey:tkey(), task:{ id:b.id, title:b.title, kind:b.kind, grade:b.grade, letter:"", due:"", note:b.note } });
+        if (!r.ok) { toast(r.error || "Қате"); btn.disabled = false; return; }
+      }
+      toast(list.length > 1 ? `${list.length} тапсырма жарияланды` : "Тапсырма жарияланды"); pTeacher(); return;
+    }
     if (ed){ const t = TD.tasks.find(x=>x.id===ed.dataset.ed); $("#kid").value=t.id; $("#ktt").value=t.title; $("#kk").value=t.kind||"Эссе"; $("#kg").value=String(t.grade||0); $("#kl").value=t.letter||""; $("#kd").value=t.due||""; $("#kn").value=t.note||""; $("#ktt").focus(); }
     if (del){
       if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Растау"; setTimeout(()=>{ if (del.isConnected){ del.dataset.sure=""; del.textContent="Жою"; } }, 3000); return; }
@@ -890,6 +1191,7 @@ function copyText(t){ try { navigator.clipboard.writeText(t).then(()=>toast("К�
 const routes = { "":pHome, keys:pCases, "ata-ana":pParents, joba:pAbout, kiru:pLogin, kabinet:pCabinet, jaz:pWrite, jumys:pWork, saualnama:pSurvey, mugalim:pTeacher };
 function router(){
   const [r, arg] = location.hash.replace(/^#\/?/, "").split("/");
+  if (SCENE && r) { SCENE.stop(); SCENE = null; }
   const navR = ["kiru","jaz","jumys","saualnama"].includes(r) ? "kabinet" : r;
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (routes[r] ? navR : "")));
   (routes[r] || pHome)(arg ? decodeURIComponent(arg) : arg);
@@ -898,6 +1200,7 @@ function router(){
 window.addEventListener("hashchange", router);
 router();
 }
+});
 </script>
 </body>
 </html>
