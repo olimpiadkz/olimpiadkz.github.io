@@ -196,7 +196,7 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
-<div id="demoBar" class="demo-bar" hidden>Демо режим: деректер тек осы құрылғыда сақталады, кестедегі сандар үлгі ғана. Оқушы: Аружан С., 7А, PIN 2026 · Мұғалім PIN: 2026</div>
+<div id="demoBar" class="demo-bar" hidden></div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#/"><i><b style="background:var(--g)"></b><b style="background:var(--y)"></b><b style="background:var(--r)"></b></i>Ар ілімі</a>
@@ -222,12 +222,14 @@ footer b{color:#fff}
 <script>
 /* ================= БАПТАУ ================= */
 const CONFIG = {
-  endpoint: "",   // Apps Script /exec сілтемесі (api.gs). Бос болса — демо режим.
+  endpoint: "https://script.google.com/macros/s/AKfycbwaREfdbVy0UgKfyyCJsdTEbIoVvxHzL7jL7Q1FaT7XlelZbxhCTWZLk1B1ypecvEVT/exec", // Apps Script /exec сілтемесі (api.gs)
   school: "",     // Мектептің атауы (футерде көрінеді)
 };
 /* ========================================== */
 {
-const DEMO = !CONFIG.endpoint || /[?&]demo=1\b/.test(location.search);
+const LIVE = !!CONFIG.endpoint;
+const DEMO = !LIVE && /[?&]demo=1\b/.test(location.search); // тек әзірлеушінің ішкі сынағы үшін, үлгі дерек жоқ
+const READY = LIVE || DEMO;
 const K = DEMO ? "adal_demo_" : "adal_";
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
@@ -241,7 +243,8 @@ const LS = {
 function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2800); }
 const fmtD = ms => { if(!ms) return ""; const d=new Date(ms); return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear(); };
 const words = t => (String(t).match(/[^\s]+/g)||[]).length;
-if (DEMO) $("#demoBar").hidden = false;
+if (DEMO) { $("#demoBar").hidden = false; $("#demoBar").textContent = "Ішкі сынақ режимі: деректер тек осы құрылғыда сақталады."; }
+else if (!LIVE) { $("#demoBar").hidden = false; $("#demoBar").textContent = "Оқушы кабинеті мен мұғалім панелі серверге қосылғаннан кейін ашылады."; }
 if (CONFIG.school) $("#fSchool").textContent = CONFIG.school + " · ";
 
 /* ================= МАЗМҰН ================= */
@@ -296,7 +299,7 @@ const QUIZ = [
 const MAX = CRIT.map(c=>c[1]);
 const sum = a => (a||[]).reduce((x,y)=>x+(+y||0),0);
 const Mock = {
-  db(){ let db = LS.get(K+"db", null); if (!db){ db = seed(); LS.set(K+"db", db); } return db; },
+  db(){ let db = LS.get(K+"db", null); if (!db){ db = { phase:"pre", students:[], tasks:[], works:[], survey:[], quiz:[] }; LS.set(K+"db", db); } return db; },
   save(db){ LS.set(K+"db", db); },
   async call(action, d){
     const db = this.db();
@@ -329,7 +332,7 @@ const Mock = {
         const old = d.id ? db.works.find(w => w.id === d.id && w.sid === st.id) : null;
         if (old && old.status === "graded") return { ok:false, error:"Мұғалім бағалап қойған, өзгертуге болмайды." };
         const w = { id: old ? old.id : "w"+Date.now(), sid:st.id, name:st.name, cls:st.cls, taskId:d.taskId, title:d.title, text:d.text, light:d.light,
-          aiHow: d.light==="g" ? "" : d.aiHow, checks:(d.checks||[]).map(x=>x?"1":"0").join(""), oral:!!d.oral, self:d.self, crit:null, score:null, comment:"", oralCall:false, status:"new", at:Date.now(), gradedAt:0 };
+          aiHow: d.light==="g" ? "" : d.aiHow, checks:(d.checks||[]).map(x=>x?"1":"0").join(""), oral:!!d.oral, self:d.self, proc:d.proc||null, crit:null, score:null, comment:"", oralCall:false, status:"new", at:Date.now(), gradedAt:0 };
         if (old) Object.assign(old, w); else db.works.push(w);
         this.save(db); return { ok:true, id:w.id };
       }
@@ -344,7 +347,7 @@ const Mock = {
         if (!db.quiz.some(q=>q.sid===st.id && q.qid===d.qid)) { db.quiz.push({ sid:st.id, cls:st.cls, qid:d.qid, choice:d.choice, ok:!!d.ok }); this.save(db); }
         return { ok:true };
       }
-      case "t_login": return d.pin === "2026" ? { ok:true, tkey:"demo" } : { ok:false, error:"PIN қате (демо: 2026)" };
+      case "t_login": return d.pin === "2026" ? { ok:true, tkey:"demo" } : { ok:false, error:"PIN қате." };
       case "t_data": if (!tOk()) return { ok:false, error:"AUTH" };
         return { ok:true, phase:db.phase, students:db.students.map(({token,pin,...s})=>s), tasks:db.tasks, works:db.works, survey:db.survey, quiz:db.quiz };
       case "t_grade": {
@@ -366,44 +369,6 @@ const Mock = {
     return { ok:false, error:"UNKNOWN" };
   }
 };
-function seed(){
-  let s = 11; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  const db = { phase:"post", students:[], tasks:[], works:[], survey:[], quiz:[] };
-  db.tasks = [
-    { id:"t5", title:"«Қарға мен түлкі»: мақтау мен жағымпаздық", kind:"Шағын жазба", grade:5, letter:"", due:"2026-12-15", note:"5–6 сөйлем. Өз өміріңнен мысал келтір." },
-    { id:"t6", title:"Өз еңбегімнің жемісі (Ыбырай әңгімесі бойынша)", kind:"Шағын жазба", grade:6, letter:"", due:"2026-12-15", note:"Өрмекші, құмырсқа, қарлығаш еңбегін өз еңбегіңмен салыстыр." },
-    { id:"t7", title:"«Ғылым таппай мақтанба»: менің бес дұшпаным", kind:"Эссе", grade:7, letter:"", due:"2026-12-16", note:"Абай атаған дұшпандардың бірін таңдап, оны қалай жеңетініңді жаз. Көлемі: 150–250 сөз." },
-    { id:"t8", title:"Шәкәрім: ар ілімі деген не?", kind:"Эссе", grade:8, letter:"", due:"2026-12-17", note:"Ұждан ұғымын мектеп өміріндегі мысалмен аш." },
-    { id:"t9", title:"17-қара сөз: толық адам және ЖИ", kind:"Эссе", grade:9, letter:"", due:"2026-12-18", note:"Ақыл, қайрат, жүрек және ЖИ: толық адам құралды қалай қолданады?" },
-  ];
-  const names = ["Нұрислам","Айару","Ерасыл","Дана","Әлихан","Томирис","Санжар","Мадина","Бекзат","Аяулым","Інжу","Алинұр","Жансая","Димаш","Ақбота","Нұрдәулет"];
-  const cls = ["5А","6Б","7А","7А","8Ә","9А"];
-  const sample = "Абай атаған бес дұшпанның ішінде маған ең жақыны – еріншектік. Кейде үй тапсырмасын соңғы сағатқа қалдырып, дайын жауап іздеймін. Бірақ көшіріп алған жауап маған қуаныш бермейді, өйткені ол менің еңбегім емес. Енді жоспар құрып, күн сайын аз-аздан жазуды үйрендім.";
-  names.forEach((n,i) => {
-    const c = cls[i % cls.length], g = parseInt(c), id = "d"+i;
-    db.students.push({ id, token:"tok_"+id, name:n, cls:c, grade:g, pin:"-" });
-    const t = db.tasks.find(x=>x.grade===g);
-    const base = 2.6 + rnd()*1.2;
-    db.survey.push({ sid:id, cls:c, phase:"pre", answers:SURVEY.map(()=>Math.max(1,Math.min(5,Math.round(base + rnd()*1.4 - .7)))) });
-    if (rnd() < .75) db.survey.push({ sid:id, cls:c, phase:"post", answers:SURVEY.map(()=>Math.max(1,Math.min(5,Math.round(base + .7 + rnd()*1.2 - .4)))) });
-    QUIZ.forEach(q => { if (rnd() < .8){ const ok = rnd() < .78; db.quiz.push({ sid:id, cls:c, qid:q.id, choice: ok ? q.ok : (q.ok+1)%3, ok }); } });
-    if (t && rnd() < .85){
-      const r = rnd(), light = r < .45 ? "g" : r < .85 ? "y" : "r";
-      const self = MAX.map(m => Math.min(m, Math.round(m*(.55+rnd()*.5))));
-      const graded = rnd() < .7, crit = graded ? self.map((v,k)=>Math.max(0,Math.min(MAX[k], v + (rnd()<.3?-1:0)))) : null;
-      db.works.push({ id:"dw"+i, sid:id, name:n, cls:c, taskId:t.id, title:t.title, text:sample, light, aiHow: light==="g"?"": light==="y" ? "ЖИ-ден тақырыпқа сұрақтар сұрадым, емлені тексердім." : "Қорытынды абзацты ЖИ жазды, оны курсивпен белгіледім.",
-        checks: CHECKS.map(()=> rnd()<.8?"1":"0").join(""), oral: rnd()<.8, self, crit, score: crit?sum(crit):null, comment: graded ? "Ойың айқын. Дәйексөздің авторын көрсетуді ұмытпа." : "", oralCall:false, status: graded?"graded":"new", at:Date.now()-864e5*(1+i%5), gradedAt: graded?Date.now()-864e5:0 });
-    }
-  });
-  // Қорғауда көрсетуге арналған оқушы: Аружан С., 7А, PIN 2026
-  db.students.push({ id:"show", token:"tok_show", name:"Аружан С.", cls:"7А", grade:7, pin:"2026" });
-  db.survey.push({ sid:"show", cls:"7А", phase:"pre", answers:[4,3,4,3,3,4,2,4] });
-  db.works.push({ id:"show_w1", sid:"show", name:"Аружан С.", cls:"7А", taskId:"t7", title:db.tasks[2].title,
-    text:"Абай «Ғылым таппай мақтанба» өлеңінде адамның бес дұшпанын атайды: өсек, өтірік, мақтаншақ, еріншек, бекер мал шашпақ. Менің ойымша, оқушының ең қауіпті дұшпаны – еріншектік.\n\nЕріншек адам дайын жауапты іздейді. Бүгін ЖИ кез келген эссені бір минутта жазып береді. Бірақ ол мәтін менікі емес. Абай «талап, еңбек, терең ой» деп бекер айтпаған.\n\nСондықтан мен ЖИ-ді тек сұрақ қоюға қолдандым, ал жауабын өзім іздедім. Өз еңбегіммен жазылған жұмыс маған шын қуаныш береді.",
-    light:"y", aiHow:"Эссенің жоспарын өзім құрдым. ЖИ-ден «еріншектік оқушыға қалай зиян келтіреді?» деп сұрап, жауабын оқыдым, бірақ мәтінді өз сөзіммен жаздым.", checks:"111111", oral:true, self:[3,2,1,1,1], crit:[3,2,2,1,1], score:9, comment:"Жарайсың! Абайдың сөзін орынды келтірдің. Келесі жолы дәйексөзді тырнақшаға алып, өлеңнің жылын көрсет.", oralCall:false, status:"graded", at:Date.now()-3*864e5, gradedAt:Date.now()-864e5 });
-  return db;
-}
-
 /* ================= API ================= */
 async function api(action, d = {}){
   if (DEMO) return Mock.call(action, d);
@@ -447,6 +412,14 @@ function bindQuiz(root, save){
 function critBars(self, crit){
   return `<table><thead><tr><th>Критерий</th><th class="n">Өзім</th><th class="n">Мұғалім</th></tr></thead><tbody>${CRIT.map((c,i)=>`<tr><td>${c[0]}</td><td class="n">${self?.[i]??"–"} / ${c[1]}</td><td class="n">${crit?crit[i]:"–"} / ${c[1]}</td></tr>`).join("")}
   <tr><td><b>Барлығы</b></td><td class="n"><b>${sum(self)}</b> / 10</td><td class="n"><b>${crit?sum(crit):"–"}</b> / 10</td></tr></tbody></table>`;
+}
+const PROC0 = () => ({ ms:0, typed:0, pasted:0, pastes:0, maxPaste:0 });
+const pasteShare = p => { const t = (p?.typed||0) + (p?.pasted||0); return t ? Math.round((p.pasted||0) / t * 100) : 0; };
+const fmtMin = ms => { const m = Math.round((ms||0)/60000); return m < 1 ? "1 минуттан аз" : m + " мин"; };
+const procFlag = (w) => w.proc && words(w.text) >= 40 && (pasteShare(w.proc) >= 50 || (w.proc.ms||0) < words(w.text) * 1500);
+function procHTML(p, w){
+  if (!p) return `<dt>Жазу процесі</dt><dd class="muted" style="font-weight:600">дерек жоқ</dd>`;
+  return `<dt>Жазу уақыты</dt><dd>${fmtMin(p.ms)}</dd><dt>Пернетақтамен терілгені</dt><dd>${p.typed} таңба</dd><dt>Қойылған мәтін</dt><dd>${p.pasted} таңба${p.pastes?` (${p.pastes} рет, ең үлкені ${p.maxPaste})`:""} · ${pasteShare(p)}%</dd>`;
 }
 const statusPill = w => w.status === "graded" ? `<span class="pill ok">Бағаланды: ${w.score}/10</span>` : `<span class="pill wait">Тексеруде</span>`;
 
@@ -548,8 +521,14 @@ function pAbout(){
   </div></div>`;
 }
 
+function notReady(){
+  app.innerHTML = `<div class="page"><div class="wrap" style="max-width:640px"><h1>Жақында ашылады</h1>
+    <div class="card" style="margin-top:14px"><p>Оқушы кабинеті мен мұғалім панелі серверге қосылғаннан кейін жұмыс істейді. Әзірге әдеби кейстерді, жағдаяттарды және ата-аналарға арналған бөлімді қарай аласыз.</p>
+    <div class="cta" style="margin-top:14px"><a class="btn" href="#/keys">Әдеби кейстер</a><a class="btn ghost" href="#/ata-ana">Ата-аналарға</a></div></div></div></div>`;
+}
 /* ---------- Оқушы ---------- */
 function pLogin(){
+  if (!READY) return notReady();
   if (token()) { location.hash = "#/kabinet"; return; }
   let mode = "in";
   app.innerHTML = `<div class="page"><div class="wrap" style="max-width:560px">
@@ -596,6 +575,7 @@ async function loadMe(){
 function loading(){ app.innerHTML = `<div class="page"><div class="wrap"><p class="muted">Жүктелуде…</p></div></div>`; }
 
 async function pCabinet(){
+  if (!READY) return notReady();
   if (!token()) { location.hash = "#/kiru"; return; }
   loading(); const r = await loadMe(); if (!r) return;
   const byTask = {}; r.works.forEach(w => byTask[w.taskId] = w);
@@ -624,6 +604,7 @@ async function pCabinet(){
 }
 
 async function pWrite(arg){
+  if (!READY) return notReady();
   if (!token()) { location.hash = "#/kiru"; return; }
   loading(); const r = await loadMe(); if (!r) return;
   let task = null, old = null;
@@ -632,7 +613,8 @@ async function pWrite(arg){
   const draftKey = K+"draft_"+(old?old.id:arg||"free");
   const dr = LS.get(draftKey, null);
   const st = { title: old?.title ?? dr?.title ?? task?.title ?? "", text: old?.text ?? dr?.text ?? "", light: old?.light ?? dr?.light ?? "", aiHow: old?.aiHow ?? dr?.aiHow ?? "",
-    checks: old ? old.checks.split("").map(x=>x==="1") : dr?.checks ?? CHECKS.map(()=>false), oral: old?.oral ?? dr?.oral ?? false, self: old?.self ?? dr?.self ?? MAX.map(()=>0) };
+    checks: old ? old.checks.split("").map(x=>x==="1") : dr?.checks ?? CHECKS.map(()=>false), oral: old?.oral ?? dr?.oral ?? false, self: old?.self ?? dr?.self ?? MAX.map(()=>0),
+    proc: { ...PROC0(), ...(old?.proc || dr?.proc || {}) } };
   app.innerHTML = `<div class="page"><div class="wrap">
     <p><a href="#/kabinet">← Кабинетке оралу</a></p>
     <h1>${old?"Жұмысты өзгерту":task?esc(task.title):"Еркін жазба"}</h1>
@@ -654,7 +636,8 @@ async function pWrite(arg){
       </div>
       <aside class="side card">
         <p class="muted small">Өзіңе қойған баға</p><div><span class="sum" id="wsum">0</span><span class="muted"> / 10</span></div>
-        <dl class="kv" style="margin:16px 0"><dt>Сөз саны</dt><dd id="sw">0</dd><dt>Бағдаршам</dt><dd id="sl">таңдалмаған</dd><dt>Чек-парақ</dt><dd id="sc">0 / 6</dd></dl>
+        <dl class="kv" style="margin:16px 0"><dt>Сөз саны</dt><dd id="sw">0</dd><dt>Бағдаршам</dt><dd id="sl">таңдалмаған</dd><dt>Чек-парақ</dt><dd id="sc">0 / 6</dd><dt>Жазу уақыты</dt><dd id="st">0 мин</dd><dt>Қойылған мәтін</dt><dd id="sp">0%</dd></dl>
+        <p class="small muted" style="background:var(--sky);border-radius:10px;padding:10px 12px;margin-bottom:14px">Ашықтық үшін: жазу уақыты және мәтіннің қанша бөлігі теріліп, қанша бөлігі дайын күйінде қойылғаны мұғалімге көрінеді. Черновигіңді басқа жерден көшірсең, оны ЖИ-декларацияда немесе мұғалімге айт.</p>
         <p class="err" id="we"></p>
         <button class="btn gold" style="width:100%" id="wsend">${old?"Сақтау":"Тапсыру"}</button>
         <p class="small muted" style="margin-top:10px">Тапсыру арқылы жұмыстың адал орындалғанын растайсың.</p>
@@ -674,15 +657,27 @@ async function pWrite(arg){
     $("#sc").textContent = st.checks.filter(Boolean).length + " / 6";
     CRIT.forEach((c,i)=>{ $("#so"+i).textContent = st.self[i]+" / "+c[1]; $("#sd"+i).textContent = c[3][st.self[i]]; });
     $("#wsum").textContent = sum(st.self);
+    $("#st").textContent = fmtMin(st.proc.ms); $("#sp").textContent = pasteShare(st.proc) + "%";
     if (!old) LS.set(draftKey, st);
   };
+  // Жазу процесі: уақыт, терілген және қойылған таңбалар (тек негізгі мәтін өрісі)
+  const tx = $("#wx"); let prevLen = tx.value.length, last = 0;
+  tx.addEventListener("input", e => {
+    const now = Date.now(), len = tx.value.length, delta = len - prevLen; prevLen = len;
+    if (last && now - last < 60000) st.proc.ms += now - last;
+    last = now;
+    if (delta <= 0) return;
+    const it = e.inputType || "";
+    if (/^insertFrom(Paste|Drop)/.test(it) || delta > 60) { st.proc.pasted += delta; st.proc.pastes++; st.proc.maxPaste = Math.max(st.proc.maxPaste, delta); }
+    else st.proc.typed += delta;
+  });
   $("#wf").addEventListener("input", upd); $("#wf").addEventListener("change", upd); upd();
   $("#wf").addEventListener("submit", async e => {
     e.preventDefault(); collect();
     const err = !st.text.trim() || st.text.trim().length < 20 ? "Мәтін тым қысқа." : !st.light ? "Бағдаршам түсін таңда." : (st.light !== "g" && st.aiHow.trim().length < 10) ? "ЖИ-ді қалай қолданғаныңды жаз." : !task && st.title.trim().length < 3 ? "Тақырыбын жаз." : "";
     if (err) { $("#we").textContent = err; return; }
     $("#wsend").disabled = true;
-    const r2 = await api("submit", { token:token(), id: old?.id, taskId: task?.id || "free", title: st.title.trim(), text: st.text, light: st.light, aiHow: st.aiHow, checks: st.checks, oral: st.oral, self: st.self });
+    const r2 = await api("submit", { token:token(), id: old?.id, taskId: task?.id || "free", title: st.title.trim(), text: st.text, light: st.light, aiHow: st.aiHow, checks: st.checks, oral: st.oral, self: st.self, proc: st.proc });
     $("#wsend").disabled = false;
     if (!r2.ok) { $("#we").textContent = r2.error || "Қате"; return; }
     LS.del(draftKey); toast("Жұмыс тапсырылды. Рақмет, адал еңбек үшін!"); location.hash = "#/jumys/" + r2.id;
@@ -704,7 +699,7 @@ async function pWork(id){
         ${w.status!=="graded"?`<a class="btn ghost sm" style="margin-top:14px" href="#/jaz/edit-${esc(w.id)}">Өзгерту</a>`:""}</div>
       <div class="grid">
         <div class="card"><h3 style="margin-bottom:10px">Адалдық декларациясы</h3>
-          <dl class="kv"><dt>Бағдаршам</dt><dd><span class="dot ${w.light}"></span> ${LIGHT[w.light].n}: ${LIGHT[w.light].s}</dd>${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${chk} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайынмын":"Әзірге жоқ"}</dd></dl></div>
+          <dl class="kv"><dt>Бағдаршам</dt><dd><span class="dot ${w.light}"></span> ${LIGHT[w.light].n}: ${LIGHT[w.light].s}</dd>${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${chk} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайынмын":"Әзірге жоқ"}</dd>${procHTML(w.proc)}</dl></div>
         <div class="card"><h3 style="margin-bottom:10px">Бағалау</h3>${critBars(w.self, w.crit)}
           ${w.status==="graded" ? `${w.comment?`<div style="margin-top:14px;background:var(--sky);border-radius:12px;padding:14px"><b>Мұғалімнің пікірі</b><p>${esc(w.comment)}</p></div>`:""}${w.oralCall?`<p class="pill wait" style="margin-top:12px">Мұғалім жұмысыңды ауызша қорғауға шақырады</p>`:""}
           ${Math.abs(sum(w.self)-w.score)<=1?`<p class="small muted" style="margin-top:10px">Өзіңді дәл бағаладың: айырмасы 1 балдан аспайды.</p>`:""}` : `<p class="muted" style="margin-top:10px">Мұғалім әлі тексерген жоқ.</p>`}</div>
@@ -734,6 +729,7 @@ async function pSurvey(){
 /* ---------- Мұғалім ---------- */
 let TD = null, tTab = "queue";
 async function pTeacher(){
+  if (!READY) return notReady();
   if (!tkey()) {
     app.innerHTML = `<div class="page"><div class="wrap" style="max-width:460px"><h1>Мұғалім панелі</h1><p class="muted">Кіру үшін мұғалімнің PIN-ін енгізіңіз.</p>
       <form class="card" id="tf"><label class="lb" for="tp">PIN</label><input type="password" id="tp" inputmode="numeric" maxlength="8" required><p class="err" id="te"></p><button class="btn" style="width:100%">Кіру</button></form></div></div>`;
@@ -760,14 +756,15 @@ const classes = () => [...new Set(TD.students.map(s=>s.cls))].sort((a,b)=>parseI
 
 function tQueue(box){
   const f = LS.get(K+"tq", { st:"new", cls:"", light:"" });
-  const list = TD.works.filter(w => (f.st==="all" || (f.st==="new" ? w.status!=="graded" : w.status==="graded")) && (!f.cls || w.cls===f.cls) && (!f.light || w.light===f.light)).sort((a,b)=>b.at-a.at);
+  const list = TD.works.filter(w => (f.st==="all" || (f.st==="flag" ? procFlag(w) : f.st==="new" ? w.status!=="graded" : w.status==="graded")) && (!f.cls || w.cls===f.cls) && (!f.light || w.light===f.light)).sort((a,b)=>b.at-a.at);
   box.innerHTML = `<div class="grid g3" style="margin-bottom:16px">
-    <select id="fs" aria-label="Күйі"><option value="new">Тексерілмеген</option><option value="graded">Бағаланған</option><option value="all">Барлығы</option></select>
+    <select id="fs" aria-label="Күйі"><option value="new">Тексерілмеген</option><option value="graded">Бағаланған</option><option value="all">Барлығы</option><option value="flag">Ауызша тексеру ұсынылғандар</option></select>
     <select id="fc" aria-label="Сынып"><option value="">Барлық сынып</option>${classes().map(c=>`<option>${esc(c)}</option>`).join("")}</select>
     <select id="fl" aria-label="Бағдаршам"><option value="">Барлық түс</option>${["g","y","r"].map(k=>`<option value="${k}">${LIGHT[k].n}</option>`).join("")}</select></div>
-    ${list.length ? list.map(w => { const crit = w.crit || w.self; return `<article class="wk" data-id="${esc(w.id)}"><header><h3>${esc(w.title||"Еркін жазба")}</h3><span class="pill">${esc(w.name)} · ${esc(w.cls)}</span><span class="pill"><span class="dot ${w.light}"></span>${LIGHT[w.light].n}</span>${statusPill(w)}<span class="small muted">${fmtD(w.at)}</span></header>
+    ${list.length ? list.map(w => { const crit = w.crit || w.self; return `<article class="wk" data-id="${esc(w.id)}"><header><h3>${esc(w.title||"Еркін жазба")}</h3><span class="pill">${esc(w.name)} · ${esc(w.cls)}</span><span class="pill"><span class="dot ${w.light}"></span>${LIGHT[w.light].n}</span>${statusPill(w)}${procFlag(w)?`<span class="pill bad">Ауызша тексеру</span>`:""}<span class="small muted">${fmtD(w.at)}</span></header>
       <div class="body"><div><div class="txt">${esc(w.text)}</div>
-        <dl class="kv" style="margin-top:12px">${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${w.checks.split("").filter(x=>x==="1").length} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайын":"Жоқ"}</dd><dt>Өзін бағалауы</dt><dd>${sum(w.self)} / 10</dd><dt>Сөз саны</dt><dd>${words(w.text)}</dd></dl></div>
+        <dl class="kv" style="margin-top:12px">${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${w.checks.split("").filter(x=>x==="1").length} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайын":"Жоқ"}</dd><dt>Өзін бағалауы</dt><dd>${sum(w.self)} / 10</dd><dt>Сөз саны</dt><dd>${words(w.text)}</dd>${procHTML(w.proc)}</dl>
+        ${procFlag(w)?`<p class="pill bad" style="margin-top:10px;white-space:normal">Мәтіннің көп бөлігі дайын күйінде қойылған немесе тым жылдам жазылған. Ауызша тексеру ұсынылады.</p>`:""}</div>
       <div><h3 style="font-size:16px;margin-bottom:8px">Баға ${w.crit?"":"<span class='small muted'>(оқушының өз бағасы қойылған, өзгертіңіз)</span>"}</h3>
         ${CRIT.map((c,i)=>`<div class="gradeRow"><span>${c[0]} <span class="small muted">(өзі: ${w.self[i]})</span></span><select data-g="${i}" aria-label="${c[0]}">${Array.from({length:c[1]+1},(_,v)=>`<option ${v===+crit[i]?"selected":""}>${v}</option>`).join("")}</select></div>`).join("")}
         <p style="margin:8px 0"><b>Барлығы: <span class="gsum">${sum(crit)}</span> / 10</b></p>
@@ -853,7 +850,7 @@ function tStats(box){
         ${["g","y","r"].map(k=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="dot ${k}"></span> ${LIGHT[k].n}: ${LIGHT[k].s}</span><b>${L[k]} (${Math.round(L[k]/n*100)}%)</b></div>`).join("")}
         <p class="small muted" style="margin-top:10px">Сары мен қызыл түс – бұзушылық емес, ашықтық. Олардың үлесі оқушылардың ЖИ-ді жасырмай қолданатынын көрсетеді.</p></div>
       <div class="card"><h3>Бағалаудың әділдігі</h3>
-        <dl class="kv" style="margin-top:12px"><dt>Өзін бағалау (орташа)</dt><dd>${f1(avg(G.map(w=>sum(w.self))))} / 10</dd><dt>Мұғалім бағасы (орташа)</dt><dd>${f1(avg(G.map(w=>w.score)))} / 10</dd><dt>Орташа айырма</dt><dd>${f1(gap)} балл</dd><dt>«Өз сөзім» чек-парағы</dt><dd>${f1(chk)} / 6</dd><dt>Ауызша қорғауға дайын</dt><dd>${W.length?Math.round(W.filter(w=>w.oral).length/n*100):0}%</dd></dl>
+        <dl class="kv" style="margin-top:12px"><dt>Өзін бағалау (орташа)</dt><dd>${f1(avg(G.map(w=>sum(w.self))))} / 10</dd><dt>Мұғалім бағасы (орташа)</dt><dd>${f1(avg(G.map(w=>w.score)))} / 10</dd><dt>Орташа айырма</dt><dd>${f1(gap)} балл</dd><dt>«Өз сөзім» чек-парағы</dt><dd>${f1(chk)} / 6</dd><dt>Ауызша қорғауға дайын</dt><dd>${W.length?Math.round(W.filter(w=>w.oral).length/n*100):0}%</dd><dt>Орташа жазу уақыты</dt><dd>${(()=>{const a=W.filter(w=>w.proc).map(w=>w.proc.ms);return a.length?fmtMin(avg(a)):"–";})()}</dd><dt>Ауызша тексеру ұсынылған</dt><dd>${W.filter(procFlag).length} жұмыс</dd></dl>
         <p class="small muted" style="margin-top:10px">Айырма азайған сайын оқушы критерийлерді жақсы түсінеді, ал баға ашық әрі болжамды болады.</p></div>
     </div>
     <div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Сауалнама: «дейін» және «кейін»</h3><span class="muted small">дейін: ${pre.length} оқушы · кейін: ${post.length} оқушы · шкала 1–5</span></div>
@@ -872,13 +869,13 @@ function tSettings(box){
   box.innerHTML = `<div class="grid g2" style="align-items:start">
     <div class="card"><h3>Сауалнама кезеңі</h3><p class="muted">Жоба басында «Бастапқы», соңында «Қорытынды» кезеңін ашыңыз. Оқушы әр кезеңде бір рет толтырады.</p>
       <div class="tabs" id="ph">${[["pre","Бастапқы (дейін)"],["post","Қорытынды (кейін)"],["off","Жабық"]].map(([k,l])=>`<button data-p="${k}" class="${TD.phase===k?"on":""}">${l}</button>`).join("")}</div></div>
-    <div class="card"><h3>Деректерді жүктеу</h3><p class="muted">Барлық жұмыстың кестесі (Excel-де ашылады). ${DEMO?"":"Толық деректер сіздің Google кестеңізде де сақталады."}</p>
+    <div class="card"><h3>Деректерді жүктеу</h3><p class="muted">Барлық жұмыстың кестесі (Excel-де ашылады). ${LIVE?"Толық деректер сіздің Google кестеңізде де сақталады.":""}</p>
       <div class="cta" style="margin-top:12px"><button class="btn" id="csv">CSV жүктеу</button><button class="btn ghost" id="csvc">Кестені көшіру</button></div></div>
-    ${DEMO?`<div class="card"><h3>Демо деректерді тазарту</h3><p class="muted">Үлгі оқушылар мен жұмыстарды өшіріп, демоны басынан бастайды.</p><button class="btn red" id="reset" style="margin-top:12px">Тазарту</button></div>`:""}
+    ${DEMO?`<div class="card"><h3>Сынақ деректерін тазарту</h3><button class="btn red" id="reset" style="margin-top:12px">Тазарту</button></div>`:""}
   </div>`;
   $("#ph").addEventListener("click", async e => { const b=e.target.closest("button"); if(!b) return; const r = await api("t_phase", { tkey:tkey(), phase:b.dataset.p }); if (r.ok){ TD.phase=b.dataset.p; toast("Кезең өзгерді"); drawTeacher(); } });
-  const table = () => { const h = ["Оқушы","Сынып","Тапсырма","Бағдаршам","ЖИ қолдануы","Чек-парақ","Өзін бағалау","Мұғалім бағасы","Пікір","Күні","Сөз саны"];
-    return [h, ...TD.works.map(w=>[w.name,w.cls,w.title,LIGHT[w.light].n,w.aiHow,w.checks.split("").filter(x=>x==="1").length,sum(w.self),w.score??"",w.comment,fmtD(w.at),words(w.text)])]; };
+  const table = () => { const h = ["Оқушы","Сынып","Тапсырма","Бағдаршам","ЖИ қолдануы","Чек-парақ","Өзін бағалау","Мұғалім бағасы","Пікір","Күні","Сөз саны","Жазу уақыты (мин)","Терілген таңба","Қойылған таңба"];
+    return [h, ...TD.works.map(w=>[w.name,w.cls,w.title,LIGHT[w.light].n,w.aiHow,w.checks.split("").filter(x=>x==="1").length,sum(w.self),w.score??"",w.comment,fmtD(w.at),words(w.text),w.proc?Math.round(w.proc.ms/60000):"",w.proc?.typed??"",w.proc?.pasted??""])]; };
   $("#csv").addEventListener("click", () => {
     const csv = "﻿" + table().map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\n");
     try { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="ar-ilimi-jumystar.csv"; document.body.appendChild(a); a.click(); a.remove(); } catch(_) { toast("Жүктеу мүмкін болмады, «Кестені көшіру» батырмасын басыңыз"); }
