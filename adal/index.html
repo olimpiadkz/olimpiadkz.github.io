@@ -114,11 +114,20 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tilt>*{transform:translateZ(18px)}
 
 /* ========== HERO: 3D бағдаршам ========== */
-.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 75% 45%,#141a26 0%,var(--night) 70%);color:#fff;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 70% at 70% 50%,#000 20%,transparent 75%);mask:radial-gradient(70% 70% at 70% 50%,#000 20%,transparent 75%);z-index:-1}
+.hero{--lc:31,211,106;position:relative;overflow:hidden;color:#fff;isolation:isolate;background:radial-gradient(38% 46% at 74% 50%,rgba(var(--lc),.16),transparent 70%),radial-gradient(55% 60% at 8% 0%,rgba(84,104,255,.26),transparent 62%),radial-gradient(45% 55% at 100% 100%,rgba(168,85,247,.16),transparent 60%),linear-gradient(180deg,#0a0d1a 0%,#07090d 100%);transition:background .6s}
+.hcv{position:absolute;inset:0;z-index:0;display:block;cursor:grab}
+.hero .wrap,.hero .hstats{position:relative;z-index:1}
+.hero .wrap{pointer-events:none}
+.hero .wrap>div:first-child,.legend,.caption{pointer-events:auto}
+.hero h1 span{background:linear-gradient(90deg,#3ee08a 0%,#ffc04a 50%,#ff6a55 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bgcv{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+main,footer{position:relative;z-index:1}
+.rv{opacity:0;transform:perspective(1000px) rotateX(16deg) translateY(44px) scale(.97);transform-origin:50% 100%;transition:opacity .8s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,rgba(7,9,13,.7));z-index:0;pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(86svh,760px);padding-top:48px;padding-bottom:48px}
 .hero h1{font-size:clamp(46px,7.4vw,96px);font-weight:800;line-height:.95;letter-spacing:-.045em}
-.hero h1 span{display:block;color:#7d8597;font-weight:600;font-size:.52em;letter-spacing:-.03em;margin-top:12px;line-height:1.05}
+.hero h1 span{display:block;font-weight:600;font-size:.52em;letter-spacing:-.03em;margin-top:12px;line-height:1.05}
 .hero .lead{color:#aeb6c6;margin:26px 0 30px;font-size:18px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .who{margin-top:34px;display:flex;align-items:center;gap:14px;color:#8d95a6;font-size:14.5px}
@@ -136,7 +145,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stage.nogl .lamps{display:grid;gap:14px;position:absolute;inset:14% 34%;background:linear-gradient(#1b1f28,#0d1016);border-radius:28px;padding:20px;place-items:center;box-shadow:0 40px 80px -30px #000}
 .stage.nogl .lamps i{width:72%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.25}
 .stage.nogl .lamps i.on{opacity:1;box-shadow:0 0 40px var(--c)}
-.hstats{border-top:1px solid rgba(255,255,255,.08);position:relative}
+.hstats{border-top:1px solid rgba(255,255,255,.08);background:rgba(7,9,13,.35);backdrop-filter:blur(6px)}
 .hstats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .hstats div{padding:22px 0;border-right:1px solid rgba(255,255,255,.08);padding-left:22px}
 .hstats div:first-child{padding-left:0}
@@ -188,7 +197,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.verse .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
 
 /* CTA */
-.final{background:var(--mist)}
+.final{background:transparent}
 .final .box{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
 .final .box::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(245,165,36,.35),transparent 65%)}
 .final h2{color:#fff;margin:0}
@@ -553,96 +562,208 @@ function procHTML(p, w){
 const statusPill = w => w.status === "graded" ? `<span class="pill ok">Бағаланды: ${w.score}/10</span>` : `<span class="pill wait">Тексеруде</span>`;
 
 /* ================= БЕТТЕР ================= */
-/* ================= 3D БАҒДАРШАМ (three.js) ================= */
-let SCENE = null;
-function stage3D(box, onLamp){
+/* ================= 3D: HERO САХНАСЫ (three.js) ================= */
+let SCENE = null, BG = null;
+const hasGL = () => { try { const c = document.createElement("canvas"); return !!(window.THREE && (c.getContext("webgl2") || c.getContext("webgl"))); } catch(_) { return false; } };
+const LAMP_HEX = { g:0x1fd36a, y:0xffae1f, r:0xff4a3a };
+const LAMP_CSS = { g:"31,211,106", y:"255,174,31", r:"255,74,58" };
+function glowTexture(T){
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  const g = x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.25,"rgba(255,255,255,.5)"); g.addColorStop(1,"rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0,0,128,128); return new T.CanvasTexture(c);
+}
+
+function heroScene(hero, stage, onLamp){
   if (SCENE) { SCENE.stop(); SCENE = null; }
   const T = window.THREE;
-  let gl = null;
-  try { const c = document.createElement("canvas"); gl = c.getContext("webgl2") || c.getContext("webgl"); } catch(_) {}
-  if (!T || !gl) { box.classList.add("nogl"); return { set(k){ $$(".lamps i", box).forEach(i=>i.classList.toggle("on", i.dataset.k===k)); }, stop(){} }; }
-  const W = () => box.clientWidth, H = () => box.clientHeight;
+  if (!hasGL()) { stage.classList.add("nogl"); return { set(k){ $$(".lamps i", stage).forEach(i=>i.classList.toggle("on", i.dataset.k===k)); }, stop(){} }; }
+  const small = innerWidth < 700, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new T.WebGLRenderer({ antialias:true, alpha:true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.setSize(W(), H());
-  renderer.outputEncoding = T.sRGBEncoding;
-  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
-  box.prepend(renderer.domElement);
-  const scene = new T.Scene();
-  const cam = new T.PerspectiveCamera(30, W()/H(), .1, 100);
-  cam.position.set(0, .2, 11.5);
+  renderer.setPixelRatio(Math.min(small ? 1.5 : 2, devicePixelRatio || 1));
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  const el = renderer.domElement; el.className = "hcv"; hero.prepend(el);
+  const scene = new T.Scene(); scene.fog = new T.Fog(0x080a12, 16, 52);
+  const cam = new T.PerspectiveCamera(30, 1, .1, 120); cam.position.set(0, 2.4, 14); const LOOK_Y = -.7;
 
   scene.add(new T.HemisphereLight(0xc8d6ff, 0x07090d, .55));
   const key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(4, 5, 6); scene.add(key);
-  const rim = new T.DirectionalLight(0x6f8cff, 1.2); rim.position.set(-5, 3, -4); scene.add(rim);
+  const rim = new T.DirectionalLight(0x6f8cff, 1.3); rim.position.set(-5, 3, -4); scene.add(rim);
   const rim2 = new T.DirectionalLight(0xffc27a, .5); rim2.position.set(5, -2, -3); scene.add(rim2);
 
+  /* --- Толқынды нүктелер жазығы (көкжиекке дейін) --- */
+  const NX = small ? 90 : 140, NZ = small ? 50 : 72, SX = .45, SZ = .55, FY = -2.6;
+  const wpos = new Float32Array(NX * NZ * 3), wcol = new Float32Array(NX * NZ * 3);
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const p = (i * NZ + j) * 3; wpos[p] = (i - NX/2) * SX; wpos[p+1] = FY; wpos[p+2] = 8 - j * SZ; }
+  const wgeo = new T.BufferGeometry();
+  wgeo.setAttribute("position", new T.BufferAttribute(wpos, 3)); wgeo.setAttribute("color", new T.BufferAttribute(wcol, 3));
+  const wave = new T.Points(wgeo, new T.PointsMaterial({ size: small ? .13 : .12, vertexColors:true, transparent:true, opacity:.95, blending:T.AdditiveBlending, depthWrite:false }));
+  scene.add(wave);
+
+  /* --- Қалқыған жарық бөлшектері --- */
+  const NP = small ? 160 : 320, ppos = new Float32Array(NP * 3), pspd = new Float32Array(NP);
+  for (let i = 0; i < NP; i++) { ppos[i*3] = (Math.random() - .5) * 34; ppos[i*3+1] = FY + Math.random() * 11; ppos[i*3+2] = -22 + Math.random() * 26; pspd[i] = .15 + Math.random() * .4; }
+  const pgeo = new T.BufferGeometry(); pgeo.setAttribute("position", new T.BufferAttribute(ppos, 3));
+  const tex = glowTexture(T);
+  const dust = new T.Points(pgeo, new T.PointsMaterial({ size:.22, map:tex, color:0x9fb4ff, transparent:true, opacity:.55, blending:T.AdditiveBlending, depthWrite:false }));
+  scene.add(dust);
+
+  /* --- Бағдаршам --- */
   const rig = new T.Group(); scene.add(rig);
-  // Корпус: дөңгелек бұрышты қорап
   const rr = (w, h, r) => { const s = new T.Shape(), x = -w/2, y = -h/2;
     s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r); s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
     s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r); s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y); return s; };
-  const bodyMat = new T.MeshStandardMaterial({ color:0x1a1e26, metalness:.55, roughness:.38 });
+  const bodyMat = new T.MeshStandardMaterial({ color:0x1a1e26, metalness:.6, roughness:.34 });
   const body = new T.Mesh(new T.ExtrudeGeometry(rr(1.55, 4.1, .34), { depth:.9, bevelEnabled:true, bevelThickness:.1, bevelSize:.08, bevelSegments:6, curveSegments:24 }), bodyMat);
   body.position.z = -.45; rig.add(body);
   const plate = new T.Mesh(new T.ExtrudeGeometry(rr(1.32, 3.86, .26), { depth:.04, bevelEnabled:false, curveSegments:24 }), new T.MeshStandardMaterial({ color:0x0c0e13, metalness:.3, roughness:.6 }));
   plate.position.z = .52; rig.add(plate);
-  // Тірек пен кронштейн
-  const pole = new T.Mesh(new T.CylinderGeometry(.13, .15, 6, 32), new T.MeshStandardMaterial({ color:0x2a2f3a, metalness:.7, roughness:.35 }));
-  pole.position.set(0, -5.1, -.1); rig.add(pole);
+  const pole = new T.Mesh(new T.CylinderGeometry(.13, .15, 8, 32), new T.MeshStandardMaterial({ color:0x2a2f3a, metalness:.7, roughness:.35 }));
+  pole.position.set(0, -6.1, -.1); rig.add(pole);
   const cap = new T.Mesh(new T.CylinderGeometry(.5, .62, .16, 40), bodyMat); cap.position.set(0, 2.2, 0); rig.add(cap);
-
-  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
-    const g = x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.25,"rgba(255,255,255,.55)"); g.addColorStop(1,"rgba(255,255,255,0)");
-    x.fillStyle = g; x.fillRect(0,0,128,128); return new T.CanvasTexture(c); })();
-  const COLORS = { g:0x1fd36a, y:0xffae1f, r:0xff4a3a };
   const lamps = {};
   ["g","y","r"].forEach((k, i) => {
-    const y = -1.25 + i * 1.25, col = new T.Color(COLORS[k]);
+    const y = -1.25 + i * 1.25, col = new T.Color(LAMP_HEX[k]);
     const ring = new T.Mesh(new T.TorusGeometry(.47, .055, 16, 48), new T.MeshStandardMaterial({ color:0x2b303b, metalness:.8, roughness:.3 }));
     ring.position.set(0, y, .58); rig.add(ring);
     const lensMat = new T.MeshStandardMaterial({ color:col.clone().multiplyScalar(.12), emissive:col, emissiveIntensity:.03, roughness:.22, metalness:.15 });
     const lens = new T.Mesh(new T.SphereGeometry(.44, 48, 32), lensMat); lens.scale.z = .42; lens.position.set(0, y, .58); rig.add(lens);
     const visor = new T.Mesh(new T.CylinderGeometry(.56, .56, .62, 40, 1, true, -Math.PI/2, Math.PI), new T.MeshStandardMaterial({ color:0x15181f, metalness:.5, roughness:.45, side:T.DoubleSide }));
     visor.rotation.x = -Math.PI/2; visor.position.set(0, y + .02, .86); rig.add(visor);
-    const glow = new T.Sprite(new T.SpriteMaterial({ map:glowTex, color:col, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false }));
-    glow.scale.set(2.6, 2.6, 1); glow.position.set(0, y, .95); rig.add(glow);
-    const pl = new T.PointLight(col, 0, 5, 2); pl.position.set(0, y, 1.3); rig.add(pl);
-    lamps[k] = { lensMat, glow, pl, v:0 };
+    const glow = new T.Sprite(new T.SpriteMaterial({ map:tex, color:col, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false }));
+    glow.scale.set(2.8, 2.8, 1); glow.position.set(0, y, .95); rig.add(glow);
+    const pl = new T.PointLight(col, 0, 7, 2); pl.position.set(0, y, 1.4); rig.add(pl);
+    lamps[k] = { lensMat, glow, pl, v:0, col };
   });
-  rig.rotation.set(-.05, -.45, 0);
+  // Жердегі жарық дағы (шам түсімен)
+  const pool = new T.Sprite(new T.SpriteMaterial({ map:tex, color:0xffffff, transparent:true, opacity:.0, blending:T.AdditiveBlending, depthWrite:false }));
+  scene.add(pool);
 
-  let baseX = 0, active = "g", hold = 0, mx = 0, my = 0, tx = -.45, ty = -.05, drag = null, raf = 0, alive = true;
-  const order = ["g","y","r"], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const set = (k, user) => { active = k; if (user) hold = performance.now() + 7000; onLamp && onLamp(k); };
-  const el = renderer.domElement;
-  const onMove = e => { const r = box.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2;
+  let baseX = 0, baseY = 0, sc = 1, active = "g", hold = 0, mx = 0, my = 0, tx = -.45, ty = -.05, drag = null, raf = 0, alive = true;
+  const order = ["g","y","r"], tint = new T.Color(LAMP_HEX.g), tmp = new T.Color(), base = new T.Color(0x7489d6);
+  const set = (k, user) => { active = k; if (user) hold = performance.now() + 7000; hero.style.setProperty("--lc", LAMP_CSS[k]); onLamp && onLamp(k); };
+  const layout = () => {
+    const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect(), W = hr.width, H = hr.height;
+    renderer.setSize(W, H, false); el.style.width = W + "px"; el.style.height = H + "px";
+    cam.aspect = W / H; cam.updateProjectionMatrix();
+    const cx = cam.position.x; cam.position.x = 0; cam.lookAt(0, LOOK_Y, 0); cam.updateMatrixWorld();
+    const toWorld = (px, py) => { const v = new T.Vector3((px - hr.left) / W * 2 - 1, -((py - hr.top) / H) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize();
+      const d = -cam.position.z / v.z; return cam.position.clone().add(v.multiplyScalar(d)); };
+    const c = toWorld(sr.left + sr.width / 2, sr.top + sr.height * .44), top = toWorld(sr.left, sr.top + sr.height * .04), bot = toWorld(sr.left, sr.top + sr.height * .84);
+    cam.position.x = cx;
+    baseX = c.x; baseY = c.y;
+    sc = Math.min(1.2, Math.abs(top.y - bot.y) / 4.6);
+    rig.scale.setScalar(sc);
+    pool.position.set(baseX, FY + .05, .5); pool.scale.set(7 * sc + 3, 2.2, 1);
+  };
+  const ro = new ResizeObserver(layout); ro.observe(hero); ro.observe(stage);
+  const onMove = e => { const r = hero.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2;
     if (drag) { tx = drag.ry + (e.clientX - drag.x) * .008; ty = Math.max(-.4, Math.min(.4, drag.rx + (e.clientY - drag.y) * .004)); } };
-  const onDown = e => { drag = { x:e.clientX, y:e.clientY, ry:tx, rx:ty }; el.setPointerCapture?.(e.pointerId); };
+  const onDown = e => { const r = stage.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return; drag = { x:e.clientX, y:e.clientY, ry:tx, rx:ty }; };
   const onUp = () => { drag = null; };
-  box.addEventListener("pointermove", onMove); el.addEventListener("pointerdown", onDown); window.addEventListener("pointerup", onUp);
-  const ro = new ResizeObserver(() => { renderer.setSize(W(), H()); cam.aspect = W()/H(); cam.position.z = W() < 520 ? 13.5 : 11.5; cam.updateProjectionMatrix(); baseX = window.innerWidth > 900 ? -1.05 : 0; });
-  ro.observe(box);
-  let last = performance.now(), cyc = performance.now();
+  hero.addEventListener("pointermove", onMove); hero.addEventListener("pointerdown", onDown); addEventListener("pointerup", onUp);
+  let visible = true; const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(hero);
+  let last = performance.now(), cyc = last;
+  set("g");
   const loop = now => {
     if (!alive) return;
     raf = requestAnimationFrame(loop);
+    if (!visible) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!drag && now > hold && now - cyc > 2600) { cyc = now; set(order[(order.indexOf(active) + 1) % 3]); }
+    const t = reduce ? 0 : now / 1000;
+    if (!drag && now > hold && now - cyc > 2800) { cyc = now; set(order[(order.indexOf(active) + 1) % 3]); }
     if (drag || now <= hold) cyc = now;
-    for (const k of order) { const L = lamps[k], to = k === active ? 1 : 0; L.v += (to - L.v) * Math.min(1, dt * 7);
-      L.lensMat.emissiveIntensity = .03 + L.v * 1.15; L.glow.material.opacity = L.v * .75; L.pl.intensity = L.v * 1.8; }
-    const t = now / 1000, auto = drag ? 0 : (reduce ? 0 : Math.sin(t * .35) * .18);
-    const ry = tx + auto + (drag ? 0 : mx * .25), rx = ty + (drag ? 0 : my * .08);
-    rig.rotation.y += (ry - rig.rotation.y) * Math.min(1, dt * 4);
-    rig.rotation.x += (rx - rig.rotation.x) * Math.min(1, dt * 4);
-    rig.position.y = reduce ? 0 : Math.sin(t * .9) * .06; rig.position.x += (baseX - rig.position.x) * Math.min(1, dt * 6);
+    for (const k of order) { const L = lamps[k], to = k === active ? 1 : 0; L.v += (to - L.v) * Math.min(1, dt * 6);
+      L.lensMat.emissiveIntensity = .03 + L.v * 1.15; L.glow.material.opacity = L.v * .8; L.pl.intensity = L.v * 2; }
+    tint.lerp(lamps[active].col, Math.min(1, dt * 3));
+    pool.material.color.copy(tint); pool.material.opacity = .5;
+    // толқын: биіктік пен түс
+    const lx = baseX;
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) {
+      const p = (i * NZ + j) * 3, x = wpos[p], z = wpos[p+2];
+      const h = Math.sin(x * .32 + t * .9) * .32 + Math.cos(z * .38 - t * .7) * .34 + Math.sin((x + z) * .18 + t * .5) * .22;
+      wpos[p+1] = FY + h;
+      const d = Math.hypot(x - lx, z - .5), near = Math.max(0, 1 - d / 9), far = Math.max(0, 1 + (z - 8) / 40);
+      const bright = (.6 + (h + .9) * .45) * far;
+      tmp.copy(base).lerp(tint, near * .9).multiplyScalar(bright * (1 + near * 1.6));
+      wcol[p] = tmp.r; wcol[p+1] = tmp.g; wcol[p+2] = tmp.b;
+    }
+    wgeo.attributes.position.needsUpdate = true; wgeo.attributes.color.needsUpdate = true;
+    for (let i = 0; i < NP; i++) { ppos[i*3+1] += pspd[i] * dt * (reduce ? 0 : 1); if (ppos[i*3+1] > FY + 11) ppos[i*3+1] = FY; }
+    pgeo.attributes.position.needsUpdate = true;
+    const auto = drag ? 0 : Math.sin(t * .35) * .18;
+    rig.rotation.y += (tx + auto + (drag ? 0 : mx * .25) - rig.rotation.y) * Math.min(1, dt * 4);
+    rig.rotation.x += (ty + (drag ? 0 : my * .08) - rig.rotation.x) * Math.min(1, dt * 4);
+    rig.position.set(baseX, baseY + Math.sin(t * .9) * .06 * sc, 0);
+    cam.position.x += (mx * .35 - cam.position.x) * Math.min(1, dt * 2);
+    cam.lookAt(cam.position.x * .5, LOOK_Y, 0);
+    renderer.render(scene, cam);
+  };
+  layout(); raf = requestAnimationFrame(loop);
+  const stop = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("pointerup", onUp); renderer.dispose(); el.remove(); };
+  SCENE = { set:k => set(k, true), stop };
+  return SCENE;
+}
+
+/* ================= 3D: БЕТТІҢ ФОНЫ (толқынды тор + пішіндер) ================= */
+function bgScene(){
+  if (BG) { BG.stop(); BG = null; }
+  if (!hasGL()) return;
+  const T = window.THREE, small = innerWidth < 700, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const renderer = new T.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(small ? 1.5 : 2, devicePixelRatio || 1));
+  const el = renderer.domElement; el.className = "bgcv"; document.body.prepend(el);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .1, 100); cam.position.set(0, 5, 14);
+  // Толқынды сым тор
+  const NX = small ? 40 : 64, NZ = small ? 28 : 40, SX = .9, SZ = .9;
+  const pts = new Float32Array(NX * NZ * 3);
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const p = (i * NZ + j) * 3; pts[p] = (i - NX/2) * SX; pts[p+1] = 0; pts[p+2] = 6 - j * SZ; }
+  const idx = [];
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const a = i * NZ + j; if (i < NX - 1) idx.push(a, a + NZ); if (j < NZ - 1) idx.push(a, a + 1); }
+  const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(pts, 3)); g.setIndex(idx);
+  const net = new T.LineSegments(g, new T.LineBasicMaterial({ color:0x1a2240, transparent:true, opacity:.13 }));
+  net.position.y = -4; scene.add(net);
+  // Айналып тұрған шыны пішіндер (шам түстерінде)
+  const shapes = [
+    [new T.IcosahedronGeometry(1.5, 1), LAMP_HEX.g, -10.5, 2, -6],
+    [new T.TorusKnotGeometry(1.1, .32, 120, 14), LAMP_HEX.y, 11, -.5, -7],
+    [new T.OctahedronGeometry(1.4, 0), LAMP_HEX.r, -12, -4, -10],
+    [new T.TorusGeometry(1.2, .38, 18, 60), 0x5b6cff, 12, 5, -11],
+  ].map(([geo, c, x, y, z]) => {
+    const grp = new T.Group();
+    grp.add(new T.Mesh(geo, new T.MeshBasicMaterial({ color:c, transparent:true, opacity:.07 })));
+    grp.add(new T.LineSegments(new T.WireframeGeometry(geo), new T.LineBasicMaterial({ color:c, transparent:true, opacity:.45 })));
+    grp.position.set(x, y, z); grp.userData = { x, y, s:.2 + Math.random() * .3 }; scene.add(grp); return grp;
+  });
+  let sy = 0, mx = 0, raf = 0, alive = true, last = performance.now();
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); el.style.width = innerWidth + "px"; el.style.height = innerHeight + "px"; cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
+  const onScroll = () => { sy = scrollY; }, onMove = e => { mx = (e.clientX / innerWidth - .5) * 2; };
+  addEventListener("resize", resize); addEventListener("scroll", onScroll, { passive:true }); addEventListener("pointermove", onMove);
+  resize();
+  const loop = now => {
+    if (!alive) return; raf = requestAnimationFrame(loop);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const t = reduce ? 0 : now / 1000, pr = sy / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const p = (i * NZ + j) * 3, x = pts[p], z = pts[p+2];
+      pts[p+1] = Math.sin(x * .35 + t * .8 + pr * 6) * .6 + Math.cos(z * .4 - t * .6) * .5; }
+    g.attributes.position.needsUpdate = true;
+    shapes.forEach((s, i) => { s.rotation.x += dt * s.userData.s; s.rotation.y += dt * s.userData.s * 1.3;
+      s.position.y = s.userData.y + Math.sin(t * .6 + i) * .4 - (pr - .5) * (6 + i * 2); });
+    cam.position.y = 5 - pr * 3; cam.position.x += (mx * 1.2 - cam.position.x) * Math.min(1, dt * 2);
+    cam.lookAt(0, -2 - pr * 2, -4);
     renderer.render(scene, cam);
   };
   raf = requestAnimationFrame(loop);
-  const stop = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("pointerup", onUp); renderer.dispose(); };
-  SCENE = { set:k => set(k, true), stop };
-  return SCENE;
+  BG = { stop(){ alive = false; cancelAnimationFrame(raf); removeEventListener("resize", resize); removeEventListener("scroll", onScroll); removeEventListener("pointermove", onMove); renderer.dispose(); el.remove(); } };
+}
+
+/* 3D шығу: элементтер экранға қисайып кіреді */
+function reveal(root){
+  const els = $$(".rv", root);
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(e => e.classList.add("in")); return; }
+  const done = el => { if (el.classList.contains("in")) return; el.classList.add("in"); setTimeout(() => { el.classList.remove("rv","in"); el.style.transitionDelay = ""; }, 1400); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { done(e.target); io.unobserve(e.target); } }), { rootMargin:"0px 0px -8% 0px" });
+  els.forEach((e, i) => { e.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(e); });
+  setTimeout(() => els.forEach(done), 5000);
 }
 
 /* 3D қисаю: карталар тінтуірге қарай бұрылады */
@@ -699,35 +820,35 @@ function pHome(){
          ["pen","Өз сөзімен жазады","«Өз сөзім» чек-парағы жоспардан соңғы нұсқаға дейін жетелейді. Жазу уақыты мен қойылған мәтін көлемі ашық тіркеледі."],
          ["light","Бағдаршамды толтырады","Жасыл, сары немесе қызыл: ЖИ-ді не үшін, қалай қолданғанын өзі жазады. Жасырған ғана адалдықты бұзады."],
          ["scale","Өзін бағалайды, мұғалім растайды","Бес критерий бойынша алдымен өзі бағалайды, сосын мұғалімнің бағасы мен пікірін көреді. Айырма азайған сайын баға әділ бола түседі."]]
-        .map(([ic,h,p],i)=>`<div class="step tilt"><div class="ic">${ICON[ic]}</div><div><small>${i+1}-қадам</small><h3>${h}</h3><p>${p}</p></div></div>`).join("")}
+        .map(([ic,h,p],i)=>`<div class="step tilt rv"><div class="ic">${ICON[ic]}</div><div><small>${i+1}-қадам</small><h3>${h}</h3><p>${p}</p></div></div>`).join("")}
     </div>
   </div></section>
 
-  <section class="sec" style="background:var(--mist)"><div class="wrap">
+  <section class="sec"><div class="wrap">
     <span class="kicker"><i></i>Платформа</span>
-    <h2>Сабақтан статистикаға дейін бір жерде</h2>
+    <h2 class="rv">Сабақтан статистикаға дейін бір жерде</h2>
     <p class="lead">Оқушы, мұғалім және ата-ана бір критерийге қарайды. Әр әрекет жобаның нәтижесін өлшейтін нақты дерекке айналады.</p>
     <div class="bento">
-      <a href="#/mugalim" class="b-big b-dark"><div class="card tilt"><h3>Мұғалім панелі</h3><p>Тексеру кезегі, бес критерий бойынша баға, «Ауызша тексеру» белгісі, дайын тапсырмалар банкі және жобаның тиімділігін көрсететін статистика.</p>
+      <a href="#/mugalim" class="b-big b-dark rv"><div class="card tilt"><h3>Мұғалім панелі</h3><p>Тексеру кезегі, бес критерий бойынша баға, «Ауызша тексеру» белгісі, дайын тапсырмалар банкі және жобаның тиімділігін көрсететін статистика.</p>
         <div class="mini" aria-hidden="true">
           <div class="r"><span>Сауалнама: «дейін» → «кейін»</span><i style="--w:78%;--c:#fff"></i><b>↑</b></div>
           <div class="r"><span>ЖИ көмегі ашық жарияланған</span><i style="--w:64%;--c:var(--y)"></i><b>●</b></div>
           <div class="r"><span>Өзін бағалау мен мұғалім бағасы</span><i style="--w:86%;--c:var(--g)"></i><b>≈</b></div>
           <div class="r"><span>Ауызша тексеру ұсынылған</span><i style="--w:18%;--c:var(--r)"></i><b>!</b></div>
         </div><span class="more">Панельге кіру ${ICON.arrow}</span></div></a>
-      <a href="#/kabinet" class="b-sm"><div class="card tilt"><h3>Оқушы кабинеті</h3><p>Тапсырмалар, жұмыс тапсыру, декларация, мұғалім пікірі.</p><span class="more">Кіру ${ICON.arrow}</span></div></a>
-      <a href="#/keys" class="b-sm"><div class="card tilt"><h3>Әдеби кейстер</h3><p>Абай, Шәкәрім, Ыбырай, Байтұрсынұлы: кейіпкердің таңдауы және менің таңдауым.</p><span class="more">Ашу ${ICON.arrow}</span></div></a>
-      <a href="#/ata-ana" class="b-md"><div class="card tilt"><h3>Ата-аналарға</h3><p>Ашық баға қағидалары және сыныптың адалдық келісімі.</p><span class="more">Оқу ${ICON.arrow}</span></div></a>
-      <a href="#/keys" class="b-md"><div class="card tilt"><h3>«Адал азамат» жағдаяттары</h3><p>${QUIZ.length} өмірлік жағдаят: «Сен не істер едің?» Жауаптар мұғалімнің статистикасына қосылады.</p><span class="more">Шешу ${ICON.arrow}</span></div></a>
+      <a href="#/kabinet" class="b-sm rv"><div class="card tilt"><h3>Оқушы кабинеті</h3><p>Тапсырмалар, жұмыс тапсыру, декларация, мұғалім пікірі.</p><span class="more">Кіру ${ICON.arrow}</span></div></a>
+      <a href="#/keys" class="b-sm rv"><div class="card tilt"><h3>Әдеби кейстер</h3><p>Абай, Шәкәрім, Ыбырай, Байтұрсынұлы: кейіпкердің таңдауы және менің таңдауым.</p><span class="more">Ашу ${ICON.arrow}</span></div></a>
+      <a href="#/ata-ana" class="b-md rv"><div class="card tilt"><h3>Ата-аналарға</h3><p>Ашық баға қағидалары және сыныптың адалдық келісімі.</p><span class="more">Оқу ${ICON.arrow}</span></div></a>
+      <a href="#/keys" class="b-md rv"><div class="card tilt"><h3>«Адал азамат» жағдаяттары</h3><p>${QUIZ.length} өмірлік жағдаят: «Сен не істер едің?» Жауаптар мұғалімнің статистикасына қосылады.</p><span class="more">Шешу ${ICON.arrow}</span></div></a>
     </div>
   </div></section>
 
   <section class="sec verse"><div class="wrap">
-    <div><blockquote>Талап, еңбек, терең ой,<br>Қанағат, рақым ойлап қой –<br>Бес асыл іс, көнсеңіз.</blockquote><cite>Абай Құнанбайұлы, «Ғылым таппай мақтанба», 1886</cite></div>
+    <div class="rv"><blockquote>Талап, еңбек, терең ой,<br>Қанағат, рақым ойлап қой –<br>Бес асыл іс, көнсеңіз.</blockquote><cite>Абай Құнанбайұлы, «Ғылым таппай мақтанба», 1886</cite></div>
     <p>ЖИ кез келген мәтінді бір минутта жазып береді. Бірақ «талап, еңбек, терең ойды» ешбір құрал алмастыра алмайды. Платформаның мақсаты – оқушының өз еңбегіне деген құрметін қалыптастыру.</p>
   </div></section>
 
-  <section class="sec final"><div class="wrap"><div class="box">
+  <section class="sec final"><div class="wrap"><div class="box rv">
     <div><h2>Адал жұмысты бүгін бастаңыз</h2><p>Оқушы бір минутта тіркеледі. Мұғалім дайын тапсырмаларды бір батырмамен жариялайды.</p></div>
     <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинеті</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
   </div></div></section>`;
@@ -735,7 +856,8 @@ function pHome(){
   const show = k => { $$(".legend button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
     cap.innerHTML = `<b><span class="dot ${k}"></span>${LIGHT[k].n}</b>${esc(LIGHT[k].t.replace(/^[^:]+:\s*/, ""))}`; };
   show("g");
-  const s3 = stage3D($("#stage"), show);
+  const s3 = heroScene($(".hero"), $("#stage"), show);
+  bgScene(); reveal(app);
   $(".legend").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; s3.set(b.dataset.k); show(b.dataset.k); });
   tilt(app);
 }
@@ -1192,6 +1314,7 @@ const routes = { "":pHome, keys:pCases, "ata-ana":pParents, joba:pAbout, kiru:pL
 function router(){
   const [r, arg] = location.hash.replace(/^#\/?/, "").split("/");
   if (SCENE && r) { SCENE.stop(); SCENE = null; }
+  if (BG && r) { BG.stop(); BG = null; }
   const navR = ["kiru","jaz","jumys","saualnama"].includes(r) ? "kabinet" : r;
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (routes[r] ? navR : "")));
   (routes[r] || pHome)(arg ? decodeURIComponent(arg) : arg);
