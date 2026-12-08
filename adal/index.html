@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ар ілімі — адал сөз алаңы</title>
+<meta name="description" content="Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыру платформасы: ЖИ-бағдаршам, ашық баға, әдеби кейстер, оқушы және мұғалім панелі.">
+<meta name="theme-color" content="#10296b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a3f99; --deep:#10296b; --night:#0a1a47; --sky:#eaf0ff; --sky2:#d6e2ff;
+  --paper:#f6f8fd; --card:#fff; --ink:#111a33; --muted:#56627f; --line:#d8e0f0;
+  --g:#1f9d55; --y:#eea200; --r:#e0412b; --gold:#f2c14e;
+  --head:"Geologica",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  --lift:0 16px 36px -22px rgba(16,41,107,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Жоғарғы жолақ */
+.demo-bar{background:repeating-linear-gradient(135deg,#ffe08a 0 16px,#ffd35a 16px 32px);color:#3b2a00;font-size:13px;font-weight:800;text-align:center;padding:6px 12px}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,26,71,.94);backdrop-filter:blur(12px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:800;font-size:18px;white-space:nowrap}
+.logo i{display:flex;gap:3px;background:#06102e;padding:5px 6px;border-radius:9px}
+.logo i b{width:9px;height:9px;border-radius:50%}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+.nav a{flex:none;color:#c5d2f3;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.nav a:hover{color:#fff}
+.nav a.on{background:rgba(242,193,78,.16);color:var(--gold)}
+@media(max-width:760px){.nav{margin-left:0;width:100%;padding-bottom:8px}}
+
+/* Жалпы */
+.card{background:var(--card);border-radius:18px;box-shadow:var(--lift);padding:22px;border:1px solid rgba(16,41,107,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-family:var(--head);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;min-height:46px;background:var(--blue);color:#fff;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:#241a00}
+.btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.light{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.btn.sm{min-height:38px;padding:7px 13px;font-size:13.5px;border-radius:10px}
+.btn.red{background:var(--r)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--sky);color:var(--deep);white-space:nowrap}
+.pill.ok{background:#dcf5e7;color:#0d6a3a}
+.pill.wait{background:#fff1c9;color:#6d4d00}
+.pill.bad{background:#ffe3de;color:#a12d1c}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.dot.g{background:var(--g)}.dot.y{background:var(--y)}.dot.r{background:var(--r)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+label.lb{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 13px;font-size:16px;background:#fff;min-height:46px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,63,153,.14)}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+.err{color:#c4382a;font-weight:700;font-size:14px;min-height:1.3em;margin-top:8px}
+.page{padding:30px 0 70px;min-height:70vh}
+.page h1{font-size:clamp(28px,4.6vw,42px);margin-bottom:6px}
+.sec{padding:clamp(40px,6vw,76px) 0}
+.sec h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:66ch;font-size:17px;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:13px;font-weight:600;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;background:#e4ebfa;padding:5px;border-radius:14px;width:max-content;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--muted);min-height:40px}
+.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 4px 12px -6px rgba(16,41,107,.4)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;z-index:50;box-shadow:var(--lift);max-width:90vw}
+.empty{padding:28px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
+.bar{height:12px;border-radius:99px;background:var(--sky);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.kv dt{color:var(--muted);font-size:14px}.kv dd{font-weight:700}
+
+/* Hero */
+.hero{background:radial-gradient(80% 90% at 80% 20%,#2450b8 0%,var(--blue) 40%,var(--deep) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,64px)}
+.hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;line-height:1.02;letter-spacing:-.03em;max-width:15ch}
+.hero p.lead{color:#d6e1ff;margin:18px 0 22px}
+.hero .who{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:#b9c9f5;margin-bottom:24px}
+.hero .who b{color:#fff}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.lamps{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#071437;border-radius:26px;padding:18px;box-shadow:inset 0 -9px 0 #040c26,0 30px 60px -30px #000}
+.lamp{border:0;background:none;color:#fff;text-align:left;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-radius:16px}
+.lamp:hover{background:#ffffff0d}
+.bulb{width:clamp(60px,7.5vw,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffffff66,transparent 45%),var(--c);opacity:.28;box-shadow:inset 0 -8px 0 #0004;transition:opacity .3s,box-shadow .3s}
+.lamp.on .bulb{opacity:1;box-shadow:inset 0 -8px 0 #0003,0 0 40px var(--c)}
+.lamp b{display:block;font-family:var(--head);font-size:18px}
+.lamp small{display:block;color:#b9c7ee;font-size:14px;line-height:1.4}
+.lampnote{margin-top:14px;background:#ffffff14;border-radius:12px;padding:14px 16px;min-height:3.2em}
+@media(max-width:760px){.lamps{grid-template-columns:minmax(0,1fr);padding:10px}}
+.ornament{height:16px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 16C7 16 7 5 13 5c4 0 4 6 0 6-2 0-2-3 0-3M40 16c-7 0-7-11-13-11-4 0-4 6 0 6 2 0 2-3 0-3M13 5q7-9 14 0' stroke='black' stroke-width='3' fill='none'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 16C7 16 7 5 13 5c4 0 4 6 0 6-2 0-2-3 0-3M40 16c-7 0-7-11-13-11-4 0-4 6 0 6 2 0 2-3 0-3M13 5q7-9 14 0' stroke='black' stroke-width='3' fill='none'/%3E%3C/svg%3E") repeat-x}
+
+.steps4{counter-reset:s}
+.steps4 .card{position:relative;padding-top:56px}
+.steps4 .card::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 15px/30px var(--head);text-align:center}
+.steps4 h3{font-size:18px;margin-bottom:6px}
+.feat a{text-decoration:none;color:inherit;display:block;height:100%}
+.feat .card{height:100%;transition:transform .2s}
+.feat .card:hover{transform:translateY(-3px)}
+.feat h3{font-size:19px;margin-bottom:6px;color:var(--deep)}
+.band-deep{background:var(--deep);color:#fff}
+.band-deep .lead{color:#c9d6fb}
+.band-sky{background:var(--sky)}
+
+/* Кейстер */
+.kase{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+.kase blockquote{margin:0 0 14px;padding:12px 16px;border-left:4px solid var(--blue);background:var(--sky);border-radius:0 10px 10px 0;font-weight:700;white-space:pre-line}
+.kase ol{padding-left:20px}.kase li{margin-bottom:6px}
+.linkbox{background:var(--deep);color:#fff;border-radius:16px;padding:20px}
+.linkbox h3{font-size:17px;margin:0 0 6px}
+.linkbox p{color:#d6e1ff;margin-bottom:12px}
+@media(max-width:820px){.kase{grid-template-columns:minmax(0,1fr)}}
+.q h3{font-size:17px;font-family:var(--body);font-weight:800;margin-bottom:10px;line-height:1.4}
+.q .opt{display:block;width:100%;text-align:left;min-height:44px;margin-bottom:8px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.q .opt:hover{border-color:var(--blue)}
+.q .opt.ok{border-color:var(--g);background:#e5f7ed}
+.q .opt.no{border-color:var(--r);background:#ffece8}
+.q .fb{font-size:15px;min-height:1.4em}
+
+/* Жазу беті */
+.write{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.write .side{position:sticky;top:80px}
+.stepT{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.stepT span{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/28px var(--head);text-align:center;flex:none}
+.stepT h3{font-size:19px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.pick label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick b{font-family:var(--head)}
+.pick small{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.35}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}}
+.chk label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.chk input{width:20px;height:20px;accent-color:var(--g);margin-top:3px}
+.chk small{display:block;color:var(--muted);font-size:13.5px}
+.crit{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff}
+.crit .top2{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.crit output{font:700 17px var(--head);white-space:nowrap}
+.crit input[type=range]{width:100%;accent-color:var(--blue);height:30px}
+.crit .d{font-size:13.5px;color:var(--muted)}
+.sum{font:800 clamp(44px,7vw,64px)/1 var(--head);color:var(--deep)}
+@media(max-width:860px){.write{grid-template-columns:minmax(0,1fr)}.write .side{position:static}}
+
+/* Кабинет */
+.hello{background:var(--deep);color:#fff;border-radius:20px;padding:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hello h1{font-size:clamp(24px,4vw,34px)}
+.hello .muted{color:#c3d1f5}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task h3{font-size:16.5px;font-family:var(--body);font-weight:800}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.likert label{border:2px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px;cursor:pointer;font-size:13px;font-weight:700;background:#fff}
+.likert label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.likert input{position:absolute;opacity:0}
+.likert b{display:block;font:700 18px var(--head)}
+
+/* Мұғалім */
+.wk{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:14px;overflow:hidden}
+.wk header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 18px;background:var(--sky)}
+.wk header h3{font-size:17px;margin-right:auto}
+.wk .body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;padding:18px}
+.wk .txt{white-space:pre-wrap;max-height:300px;overflow:auto;background:var(--paper);border-radius:12px;padding:14px;font-size:15.5px}
+.gradeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px}
+.gradeRow select{width:auto;min-width:76px;min-height:40px;padding:6px 10px}
+@media(max-width:820px){.wk .body{grid-template-columns:minmax(0,1fr)}}
+.stat{padding:18px}
+.stat .n{font:800 clamp(30px,4vw,40px)/1 var(--head);color:var(--deep)}
+.hrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.hrow .tr{position:relative;height:22px;background:var(--sky);border-radius:6px}
+.hrow .tr i{position:absolute;top:0;bottom:0;left:0;border-radius:6px}
+.hrow .tr i.pre{background:#9bb0e3}
+.hrow .tr i.post{background:var(--blue);top:6px;bottom:6px}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr) auto}.hrow .tr{grid-column:1/-1;grid-row:2}}
+footer{background:var(--night);color:#b9c7ee;font-size:14.5px;margin-top:40px}
+footer .wrap{padding-top:26px;padding-bottom:30px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo-bar" hidden>Демо режим: деректер тек осы құрылғыда сақталады, кестедегі сандар үлгі ғана. Оқушы: Аружан С., 7А, PIN 2026 · Мұғалім PIN: 2026</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#/"><i><b style="background:var(--g)"></b><b style="background:var(--y)"></b><b style="background:var(--r)"></b></i>Ар ілімі</a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-r="">Басты</a>
+      <a href="#/keys" data-r="keys">Әдеби кейстер</a>
+      <a href="#/ata-ana" data-r="ata-ana">Ата-аналарға</a>
+      <a href="#/joba" data-r="joba">Жоба туралы</a>
+      <a href="#/kabinet" data-r="kabinet">Оқушы кабинеті</a>
+      <a href="#/mugalim" data-r="mugalim">Мұғалім</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="ornament" style="transform:translateY(-100%)"></div>
+  <div class="wrap">
+    <b>Ар ілімі: адал сөз алаңы</b> · Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыру жобасы<br>
+    Авторы: Алсай Мәулен Нұрқатұлы, қазақ тілі мен әдебиеті пәнінің мұғалімі · <span id="fSchool"></span>«Адал ұстаз – 2026»
+  </div>
+</footer>
+
+<script>
+/* ================= БАПТАУ ================= */
+const CONFIG = {
+  endpoint: "",   // Apps Script /exec сілтемесі (api.gs). Бос болса — демо режим.
+  school: "",     // Мектептің атауы (футерде көрінеді)
+};
+/* ========================================== */
+{
+const DEMO = !CONFIG.endpoint || /[?&]demo=1\b/.test(location.search);
+const K = DEMO ? "adal_demo_" : "adal_";
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app = $("#app");
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(_) { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} },
+  del(k){ try { localStorage.removeItem(k); } catch(_) {} },
+};
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2800); }
+const fmtD = ms => { if(!ms) return ""; const d=new Date(ms); return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear(); };
+const words = t => (String(t).match(/[^\s]+/g)||[]).length;
+if (DEMO) $("#demoBar").hidden = false;
+if (CONFIG.school) $("#fSchool").textContent = CONFIG.school + " · ";
+
+/* ================= МАЗМҰН ================= */
+const LIGHT = {
+  g:{ n:"Жасыл", s:"ЖИ қолданылмады", t:"Жасыл: жұмысты толық өзім жаздым, ЖИ қолданылмады. Мұғалім ауызша бір-екі сұрақ қоюы мүмкін." },
+  y:{ n:"Сары", s:"ЖИ идея не тексеру үшін", t:"Сары: ЖИ-ді идея іздеу, сұрақ қою немесе емлені тексеру үшін қолдандым. Мәтін өзімдікі, не үшін қолданғанымды жазамын." },
+  r:{ n:"Қызыл", s:"Мәтіннің бір бөлігін ЖИ жазды", t:"Қызыл: мәтіннің бір бөлігін ЖИ жазды, сол бөлікті белгілеймін. Ол бөлікке балл қойылмайды, бірақ ашық айтқаным үшін жазаланбаймын." },
+};
+const CRIT = [
+  ["Тақырыпты ашу",3,"Негізгі ой айқын, тақырыптан ауытқымайды.",["Ашылмаған","Ішінара ашылған","Негізінен ашылған","Толық, терең ашылған"]],
+  ["Құрылым",2,"Кіріспе, негізгі бөлім, қорытынды байланысты.",["Құрылым жоқ","Байланысы әлсіз","Айқын, логикалы"]],
+  ["Тіл сауаттылығы",2,"Емле, тыныс белгісі, сөз қолданысы.",["Қате көп","Қатесі аз","Сауатты, бай тілмен"]],
+  ["Дәйек пен дереккөз",2,"Шығармадан мысал, дәйексөз тырнақшада, авторы көрсетілген.",["Дәйек жоқ","Дереккөзі көрсетілмеген","Нақты, дереккөз дұрыс"]],
+  ["Адалдық декларациясы",1,"ЖИ-бағдаршам шын толтырылған.",["Толтырылмаған","Толтырылған, ашық"]],
+];
+const CHECKS = [
+  ["Жоспарды өзім құрдым","Негізгі ойым мен дәлелдерімді алдымен өзім жаздым."],
+  ["Черновигім сақталды","Алғашқы нұсқам бар, мұғалім сұраса көрсете аламын."],
+  ["Дәйексөз тырнақшада","Біреудің сөзін алсам, тырнақшаға алып, авторын көрсеттім."],
+  ["ЖИ көмегін белгіледім","Бағдаршам түсін шын таңдадым."],
+  ["Ауызша түсіндіре аламын","Әр абзацтың не туралы екенін өз сөзіммен айта аламын."],
+  ["Соңғы нұсқа – өз тілім","Мәтінде маған түсініксіз сөз немесе сөйлем қалған жоқ."],
+];
+const SURVEY = [
+  "Басқаның мәтінін өз атымнан тапсыру – ұят іс.",
+  "ЖИ-ді қолдансам, мұны мұғалімге ашық айтуым керек.",
+  "Бақылау жұмысында көшірмеу маған маңызды.",
+  "Мен эссені өз сөзіммен жаза аламын.",
+  "Бағалау критерийлері маған түсінікті.",
+  "Мұғалім бағаны әділ қояды.",
+  "Досым көшірсе, оған айтуға батылым барады.",
+  "Адал еңбекпен алған баға маған қуаныш береді.",
+];
+const LIKERT = ["Мүлде келіспеймін","Келіспеймін","Білмеймін","Келісемін","Толық келісемін"];
+const CASES = [
+  {g:"5",t:"Қарға мен түлкі",a:"Ахмет Байтұрсынұлы, «Қырық мысал» (1909)",s:"Түлкі қарғаны мақтап, ән салдырады. Қарға аузын ашқанда ірімшігі түсіп, түлкіге олжа болады.",q:["Түлкі ірімшікті адал жолмен алды ма? Неге?","Қарға неге алданып қалды?","Мақтау мен жағымпаздықтың айырмасы неде?"],l:"Мұғалімге жағынып баға сұрау немесе досыңды мақтап, оның жұмысын көшіріп алу да – түлкінің әдісі. Баға еңбекпен алынады."},
+  {g:"6",t:"Өрмекші, құмырсқа, қарлығаш",a:"Ыбырай Алтынсарин",s:"Жалқауланып жатқан бала өрмекшінің, құмырсқаның, қарлығаштың тынымсыз еңбегін көріп, ой түйеді.",q:["Бала неге ұялды?","Табиғаттағы әр тіршілік иесі өз ісін кімге тапсырады?","Өз еңбегінің жемісін көру неге қуанышты?"],l:"Біреудің жазғанын көшіріп алған оқушы – ұясын өзі салмаған қарлығаш секілді. Өз қолыңмен жасалған жұмыс қана саған қуаныш береді."},
+  {g:"7",t:"Ғылым таппай мақтанба",a:"Абай Құнанбайұлы (1886)",quote:"Өсек, өтірік, мақтаншақ,\nЕріншек, бекер мал шашпақ –\nБес дұшпаның білсеңіз.\nТалап, еңбек, терең ой,\nҚанағат, рақым ойлап қой –\nБес асыл іс, көнсеңіз.",q:["Көшіріп алу Абай атаған қай «дұшпанға» жатады?","«Талап, еңбек, терең ой» эссе жазуда қалай көрінеді?","Өзіңнің бір «дұшпаныңды» атап, оны қалай жеңуге болатынын жаз."],l:"ЖИ жазған мәтінді өзімдікі деу – өтірік пен еріншектің қосындысы. Ал ЖИ-ден сұрап, ойланып, өзің жазу – талап пен терең ой."},
+  {g:"8",t:"Үш анық: ар ілімі",a:"Шәкәрім Құдайбердіұлы (1925)",s:"Шәкәрім адамгершіліктің негізі – ұждан деп біледі және оны мейірім, әділет, ынсап деп түсіндіреді.",q:["Ұждан, яғни ар-ождан, адамды не нәрседен сақтайды?","Әділет пен ынсап оқушы өмірінде қалай көрінеді?","Ешкім көрмей тұрғанда адал болу неге маңызды?"],l:"Бақылау жұмысында мұғалім бұрылып тұрғанда да көшірмеу – Шәкәрім айтқан ар ілімі. Адалдықтың өлшемі – ешкім көрмей тұрғандағы әрекетің."},
+  {g:"9",t:"Он жетінші қара сөз",a:"Абай Құнанбайұлы",s:"Қайрат, Ақыл және Жүрек қайсысы артық деп таласады. Ғылым үшеуі бірлессе ғана толық адам болатынын, ал басшылықты жүрекке беру керектігін айтады.",q:["Неге Ғылым жүректі басшы етеді?","Ақыл мен қайрат жүректен бөлек кетсе, не болады?","Толық адам ЖИ-ді қалай пайдаланар еді?"],l:"ЖИ – ақылға көмекші құрал ғана. Оны жүрек, яғни адалдық басқармаса, ақыл айлаға айналады. Толық адам құралды ашық әрі адал қолданады."},
+];
+const QUIZ = [
+  {id:"q1",q:"Досың ЖИ жазған эссені өзінікі деп тапсырып, «бес» алды. Сен не істейсің?",o:["Үндемеймін, бұл менің ісім емес","Досыма жеке айтып, декларация толтыруды ұсынамын","Келесі жолы мен де солай істеймін"],ok:1,f:"Досыңды жария түрде масқараламай, жеке сөйлесу – адалдыққа да, достыққа да адал болу."},
+  {id:"q2",q:"Бақылау жұмысы кезінде көршің жауабын көрсетіп тұр.",o:["Қарап, жазып аламын","Қарамаймын, білгенімді өзім жазамын","Тек бір сұраққа ғана қараймын"],ok:1,f:"Шәкәрім айтқандай, адалдық ешкім көрмей тұрғанда тексеріледі. Бір сұрақ та көшіру болып саналады."},
+  {id:"q3",q:"Ата-анаң «бағаң жақсы болсын» деп мұғалімге сыйлық апармақ.",o:["Келісемін, бәрі солай істейді","Бағаның еңбекпен алынатынын түсіндіріп, бас тартуды сұраймын","Сыйлықты өзім апарамын"],ok:1,f:"Баға үшін берілген сыйлық – әділетсіздік. Мұғалім де, оқушы да мұндай жағдайда «жоқ» деуге құқылы."},
+  {id:"q4",q:"Топтық жобада бір ғана оқушы жұмыс істеді, қалғаны тек атын жазды.",o:["Бәрімізге бірдей баға қойылсын","Әркімнің үлесін ашық жазып, мұғалімге айтамыз","Мен де келесі жолы жұмыс істемеймін"],ok:1,f:"Ашықтық – әр адамның еңбегін әділ бағалаудың шарты."},
+  {id:"q5",q:"ЖИ эссеңнің жоспарын құрып берді, мәтінді өзің жаздың. Бағдаршамның қай түсін таңдайсың?",o:["Жасыл, өйткені мәтінді өзім жаздым","Сары, өйткені ЖИ идея беруге көмектесті","Ештеңе жазбаймын"],ok:1,f:"Идея мен жоспарға көмек те – көмек. Сары түс оны ашық көрсетеді, ал балл кемімейді."},
+  {id:"q6",q:"Интернеттен тапқан әдемі сөйлемді эссеңе қосқың келеді.",o:["Өз сөзімдей етіп қоса саламын","Тырнақшаға алып, авторын көрсетемін","Бірнеше сөзін өзгертіп қосамын"],ok:1,f:"Дәйексөз – ұят емес, оны ашық белгілеу – мәдениет. Сөзін өзгерту оны сенікі етпейді."},
+];
+
+/* ================= ДЕМО СЕРВЕР (localStorage) ================= */
+const MAX = CRIT.map(c=>c[1]);
+const sum = a => (a||[]).reduce((x,y)=>x+(+y||0),0);
+const Mock = {
+  db(){ let db = LS.get(K+"db", null); if (!db){ db = seed(); LS.set(K+"db", db); } return db; },
+  save(db){ LS.set(K+"db", db); },
+  async call(action, d){
+    const db = this.db();
+    const me = () => db.students.find(s => s.token === d.token);
+    const tOk = () => d.tkey === "demo";
+    switch(action){
+      case "register": {
+        const cls = d.grade + String(d.letter).toUpperCase();
+        if (db.students.some(s => s.name.toLowerCase() === d.name.toLowerCase() && s.cls === cls)) return { ok:false, error:"Бұл сыныпта осындай есім бар. Тегіңнің бірінші әрпін қос (мысалы: Аружан С.)." };
+        const st = { id:"s"+Date.now(), token:"t"+Math.random().toString(36).slice(2), name:d.name, cls, grade:+d.grade, pin:d.pin };
+        db.students.push(st); this.save(db); return { ok:true, token:st.token };
+      }
+      case "login": {
+        const st = db.students.find(s => s.name.toLowerCase() === String(d.name).trim().toLowerCase() && s.cls === String(d.cls).trim().toUpperCase() && s.pin === d.pin);
+        return st ? { ok:true, token:st.token } : { ok:false, error:"Аты, сыныбы немесе PIN қате." };
+      }
+      case "me": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        const letter = st.cls.replace(/^\d+/,"");
+        const quiz = {}; db.quiz.filter(q=>q.sid===st.id).forEach(q=>quiz[q.qid]=q.choice);
+        return { ok:true, me:{ name:st.name, cls:st.cls, grade:st.grade },
+          tasks: db.tasks.filter(t => (!t.grade || t.grade === st.grade) && (!t.letter || t.letter === letter)),
+          works: db.works.filter(w => w.sid === st.id), phase: db.phase,
+          surveyDone: db.survey.filter(s=>s.sid===st.id).map(s=>s.phase), quiz };
+      }
+      case "submit": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        if (String(d.text||"").trim().length < 20) return { ok:false, error:"Мәтін тым қысқа." };
+        if (!/^[gyr]$/.test(d.light)) return { ok:false, error:"Бағдаршам түсін таңдаңыз." };
+        const old = d.id ? db.works.find(w => w.id === d.id && w.sid === st.id) : null;
+        if (old && old.status === "graded") return { ok:false, error:"Мұғалім бағалап қойған, өзгертуге болмайды." };
+        const w = { id: old ? old.id : "w"+Date.now(), sid:st.id, name:st.name, cls:st.cls, taskId:d.taskId, title:d.title, text:d.text, light:d.light,
+          aiHow: d.light==="g" ? "" : d.aiHow, checks:(d.checks||[]).map(x=>x?"1":"0").join(""), oral:!!d.oral, self:d.self, crit:null, score:null, comment:"", oralCall:false, status:"new", at:Date.now(), gradedAt:0 };
+        if (old) Object.assign(old, w); else db.works.push(w);
+        this.save(db); return { ok:true, id:w.id };
+      }
+      case "survey": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        if (db.phase === "off") return { ok:false, error:"Сауалнама қазір жабық." };
+        if (db.survey.some(s=>s.sid===st.id && s.phase===db.phase)) return { ok:false, error:"Бұл кезеңде сауалнаманы толтырып қойдың." };
+        db.survey.push({ sid:st.id, cls:st.cls, phase:db.phase, answers:d.answers }); this.save(db); return { ok:true };
+      }
+      case "quiz": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        if (!db.quiz.some(q=>q.sid===st.id && q.qid===d.qid)) { db.quiz.push({ sid:st.id, cls:st.cls, qid:d.qid, choice:d.choice, ok:!!d.ok }); this.save(db); }
+        return { ok:true };
+      }
+      case "t_login": return d.pin === "2026" ? { ok:true, tkey:"demo" } : { ok:false, error:"PIN қате (демо: 2026)" };
+      case "t_data": if (!tOk()) return { ok:false, error:"AUTH" };
+        return { ok:true, phase:db.phase, students:db.students.map(({token,pin,...s})=>s), tasks:db.tasks, works:db.works, survey:db.survey, quiz:db.quiz };
+      case "t_grade": {
+        if (!tOk()) return { ok:false, error:"AUTH" };
+        const w = db.works.find(x=>x.id===d.id); if (!w) return { ok:false, error:"Жұмыс табылмады." };
+        w.crit = d.crit.map((v,i)=>Math.max(0,Math.min(MAX[i],+v||0))); w.score = sum(w.crit); w.comment = d.comment||""; w.oralCall = !!d.oralCall; w.status="graded"; w.gradedAt=Date.now();
+        this.save(db); return { ok:true };
+      }
+      case "t_task": {
+        if (!tOk()) return { ok:false, error:"AUTH" };
+        const t = d.task; if (!t.title || t.title.length < 3) return { ok:false, error:"Тапсырма атауын жазыңыз." };
+        const row = { id:t.id||"t"+Date.now(), title:t.title, kind:t.kind, grade:+t.grade||0, letter:String(t.letter||"").toUpperCase(), due:t.due||"", note:t.note||"" };
+        const i = db.tasks.findIndex(x=>x.id===row.id); if (i>=0) db.tasks[i]=row; else db.tasks.push(row);
+        this.save(db); return { ok:true, id:row.id };
+      }
+      case "t_task_del": if (!tOk()) return { ok:false }; db.tasks = db.tasks.filter(t=>t.id!==d.id); this.save(db); return { ok:true };
+      case "t_phase": if (!tOk()) return { ok:false }; db.phase = d.phase; this.save(db); return { ok:true };
+    }
+    return { ok:false, error:"UNKNOWN" };
+  }
+};
+function seed(){
+  let s = 11; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const db = { phase:"post", students:[], tasks:[], works:[], survey:[], quiz:[] };
+  db.tasks = [
+    { id:"t5", title:"«Қарға мен түлкі»: мақтау мен жағымпаздық", kind:"Шағын жазба", grade:5, letter:"", due:"2026-12-15", note:"5–6 сөйлем. Өз өміріңнен мысал келтір." },
+    { id:"t6", title:"Өз еңбегімнің жемісі (Ыбырай әңгімесі бойынша)", kind:"Шағын жазба", grade:6, letter:"", due:"2026-12-15", note:"Өрмекші, құмырсқа, қарлығаш еңбегін өз еңбегіңмен салыстыр." },
+    { id:"t7", title:"«Ғылым таппай мақтанба»: менің бес дұшпаным", kind:"Эссе", grade:7, letter:"", due:"2026-12-16", note:"Абай атаған дұшпандардың бірін таңдап, оны қалай жеңетініңді жаз. Көлемі: 150–250 сөз." },
+    { id:"t8", title:"Шәкәрім: ар ілімі деген не?", kind:"Эссе", grade:8, letter:"", due:"2026-12-17", note:"Ұждан ұғымын мектеп өміріндегі мысалмен аш." },
+    { id:"t9", title:"17-қара сөз: толық адам және ЖИ", kind:"Эссе", grade:9, letter:"", due:"2026-12-18", note:"Ақыл, қайрат, жүрек және ЖИ: толық адам құралды қалай қолданады?" },
+  ];
+  const names = ["Нұрислам","Айару","Ерасыл","Дана","Әлихан","Томирис","Санжар","Мадина","Бекзат","Аяулым","Інжу","Алинұр","Жансая","Димаш","Ақбота","Нұрдәулет"];
+  const cls = ["5А","6Б","7А","7А","8Ә","9А"];
+  const sample = "Абай атаған бес дұшпанның ішінде маған ең жақыны – еріншектік. Кейде үй тапсырмасын соңғы сағатқа қалдырып, дайын жауап іздеймін. Бірақ көшіріп алған жауап маған қуаныш бермейді, өйткені ол менің еңбегім емес. Енді жоспар құрып, күн сайын аз-аздан жазуды үйрендім.";
+  names.forEach((n,i) => {
+    const c = cls[i % cls.length], g = parseInt(c), id = "d"+i;
+    db.students.push({ id, token:"tok_"+id, name:n, cls:c, grade:g, pin:"-" });
+    const t = db.tasks.find(x=>x.grade===g);
+    const base = 2.6 + rnd()*1.2;
+    db.survey.push({ sid:id, cls:c, phase:"pre", answers:SURVEY.map(()=>Math.max(1,Math.min(5,Math.round(base + rnd()*1.4 - .7)))) });
+    if (rnd() < .75) db.survey.push({ sid:id, cls:c, phase:"post", answers:SURVEY.map(()=>Math.max(1,Math.min(5,Math.round(base + .7 + rnd()*1.2 - .4)))) });
+    QUIZ.forEach(q => { if (rnd() < .8){ const ok = rnd() < .78; db.quiz.push({ sid:id, cls:c, qid:q.id, choice: ok ? q.ok : (q.ok+1)%3, ok }); } });
+    if (t && rnd() < .85){
+      const r = rnd(), light = r < .45 ? "g" : r < .85 ? "y" : "r";
+      const self = MAX.map(m => Math.min(m, Math.round(m*(.55+rnd()*.5))));
+      const graded = rnd() < .7, crit = graded ? self.map((v,k)=>Math.max(0,Math.min(MAX[k], v + (rnd()<.3?-1:0)))) : null;
+      db.works.push({ id:"dw"+i, sid:id, name:n, cls:c, taskId:t.id, title:t.title, text:sample, light, aiHow: light==="g"?"": light==="y" ? "ЖИ-ден тақырыпқа сұрақтар сұрадым, емлені тексердім." : "Қорытынды абзацты ЖИ жазды, оны курсивпен белгіледім.",
+        checks: CHECKS.map(()=> rnd()<.8?"1":"0").join(""), oral: rnd()<.8, self, crit, score: crit?sum(crit):null, comment: graded ? "Ойың айқын. Дәйексөздің авторын көрсетуді ұмытпа." : "", oralCall:false, status: graded?"graded":"new", at:Date.now()-864e5*(1+i%5), gradedAt: graded?Date.now()-864e5:0 });
+    }
+  });
+  // Қорғауда көрсетуге арналған оқушы: Аружан С., 7А, PIN 2026
+  db.students.push({ id:"show", token:"tok_show", name:"Аружан С.", cls:"7А", grade:7, pin:"2026" });
+  db.survey.push({ sid:"show", cls:"7А", phase:"pre", answers:[4,3,4,3,3,4,2,4] });
+  db.works.push({ id:"show_w1", sid:"show", name:"Аружан С.", cls:"7А", taskId:"t7", title:db.tasks[2].title,
+    text:"Абай «Ғылым таппай мақтанба» өлеңінде адамның бес дұшпанын атайды: өсек, өтірік, мақтаншақ, еріншек, бекер мал шашпақ. Менің ойымша, оқушының ең қауіпті дұшпаны – еріншектік.\n\nЕріншек адам дайын жауапты іздейді. Бүгін ЖИ кез келген эссені бір минутта жазып береді. Бірақ ол мәтін менікі емес. Абай «талап, еңбек, терең ой» деп бекер айтпаған.\n\nСондықтан мен ЖИ-ді тек сұрақ қоюға қолдандым, ал жауабын өзім іздедім. Өз еңбегіммен жазылған жұмыс маған шын қуаныш береді.",
+    light:"y", aiHow:"Эссенің жоспарын өзім құрдым. ЖИ-ден «еріншектік оқушыға қалай зиян келтіреді?» деп сұрап, жауабын оқыдым, бірақ мәтінді өз сөзіммен жаздым.", checks:"111111", oral:true, self:[3,2,1,1,1], crit:[3,2,2,1,1], score:9, comment:"Жарайсың! Абайдың сөзін орынды келтірдің. Келесі жолы дәйексөзді тырнақшаға алып, өлеңнің жылын көрсет.", oralCall:false, status:"graded", at:Date.now()-3*864e5, gradedAt:Date.now()-864e5 });
+  return db;
+}
+
+/* ================= API ================= */
+async function api(action, d = {}){
+  if (DEMO) return Mock.call(action, d);
+  try {
+    const r = await fetch(CONFIG.endpoint, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...d }) });
+    return await r.json();
+  } catch(e){ return { ok:false, error:"Байланыс жоқ. Интернетті тексеріп, қайталаңыз." }; }
+}
+const token = () => LS.get(K+"token", null);
+const tkey = () => { try { return sessionStorage.getItem(K+"tkey"); } catch(_) { return null; } };
+const setTkey = v => { try { v ? sessionStorage.setItem(K+"tkey", v) : sessionStorage.removeItem(K+"tkey"); } catch(_) {} };
+
+/* ================= ОРТАҚ КОМПОНЕНТТЕР ================= */
+function lampsHTML(){
+  return `<div class="lamps" role="group" aria-label="ЖИ-бағдаршам">${["g","y","r"].map(k=>`
+    <button class="lamp${k==="g"?" on":""}" data-k="${k}" style="--c:var(--${k})"><i class="bulb"></i><span><b>${LIGHT[k].n}</b><small>${LIGHT[k].s}</small></span></button>`).join("")}
+  </div><p class="lampnote" id="lampnote" aria-live="polite">${LIGHT.g.t}</p>`;
+}
+function bindLamps(root){
+  $$(".lamp", root).forEach(b => b.addEventListener("click", () => {
+    $$(".lamp", root).forEach(x => x.classList.toggle("on", x === b));
+    $("#lampnote", root).textContent = LIGHT[b.dataset.k].t;
+  }));
+}
+function quizHTML(answered = {}){
+  return QUIZ.map(x => {
+    const a = answered[x.id];
+    return `<div class="card q" data-q="${x.id}"><h3>${esc(x.q)}</h3>${x.o.map((o,j)=>`<button class="opt${a===j?(j===x.ok?" ok":" no"):""}" data-j="${j}">${esc(o)}</button>`).join("")}
+    <p class="fb" aria-live="polite">${a!=null ? (a===x.ok?"Дұрыс. ":"Ойланып көр. ")+esc(x.f) : ""}</p></div>`;
+  }).join("");
+}
+function bindQuiz(root, save){
+  root.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    const card = b.closest(".q"), x = QUIZ.find(q=>q.id===card.dataset.q), j = +b.dataset.j, ok = j === x.ok;
+    $$(".opt", card).forEach(o=>o.classList.remove("ok","no")); b.classList.add(ok?"ok":"no");
+    $(".fb", card).textContent = (ok?"Дұрыс. ":"Ойланып көр. ") + x.f;
+    if (save) save(x.id, j, ok);
+  });
+}
+function critBars(self, crit){
+  return `<table><thead><tr><th>Критерий</th><th class="n">Өзім</th><th class="n">Мұғалім</th></tr></thead><tbody>${CRIT.map((c,i)=>`<tr><td>${c[0]}</td><td class="n">${self?.[i]??"–"} / ${c[1]}</td><td class="n">${crit?crit[i]:"–"} / ${c[1]}</td></tr>`).join("")}
+  <tr><td><b>Барлығы</b></td><td class="n"><b>${sum(self)}</b> / 10</td><td class="n"><b>${crit?sum(crit):"–"}</b> / 10</td></tr></tbody></table>`;
+}
+const statusPill = w => w.status === "graded" ? `<span class="pill ok">Бағаланды: ${w.score}/10</span>` : `<span class="pill wait">Тексеруде</span>`;
+
+/* ================= БЕТТЕР ================= */
+function pHome(){
+  app.innerHTML = `
+  <section class="hero"><div class="wrap">
+    <h1>Ар ілімі: адал сөз алаңы</h1>
+    <p class="lead">Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыратын платформа. Оқушы жұмысына ЖИ-ді қалай қолданғанын ашық жазады, бағалау критерийлерін алдын ала біледі, ар мен ұжданды әдебиет арқылы талқылайды.</p>
+    <div class="who"><span>Авторы: <b>Алсай Мәулен Нұрқатұлы</b></span><span>Қазақ тілі мен әдебиеті пәнінің мұғалімі</span><span>5–9 сыныптар</span></div>
+    <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинетіне кіру</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
+    <div id="lampBox">${lampsHTML()}</div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>Жұмыс қалай тапсырылады</h2>
+    <p class="lead">Әр жазба жұмысы төрт қадамнан өтеді. Мұғалім мен оқушы бір критерийге қарайды, сондықтан баға ашық әрі түсінікті болады.</p>
+    <div class="grid g4 steps4">
+      <div class="card"><h3>Тапсырманы алады</h3><p class="muted">Мұғалім тапсырманы критерийлерімен бірге кабинетке жариялайды.</p></div>
+      <div class="card"><h3>Өз сөзімен жазады</h3><p class="muted">«Өз сөзім» чек-парағы жоспардан соңғы нұсқаға дейін жетелейді.</p></div>
+      <div class="card"><h3>Бағдаршамды толтырады</h3><p class="muted">ЖИ-ді қолданса, қалай қолданғанын ашық жазады. Ашықтық үшін балл кемімейді.</p></div>
+      <div class="card"><h3>Өзін бағалайды</h3><p class="muted">Алдымен өзі бағалайды, сосын мұғалімнің бағасы мен пікірін көреді.</p></div>
+    </div>
+  </div></section>
+  <section class="sec band-sky"><div class="wrap">
+    <h2>Платформа бөлімдері</h2>
+    <div class="grid g3 feat">
+      <a href="#/keys"><div class="card"><h3>Әдеби кейстер</h3><p class="muted">Абай, Шәкәрім, Ыбырай, Ахмет Байтұрсынұлы шығармаларындағы адамгершілік таңдау және «Сен не істер едің?» жағдаяттары.</p></div></a>
+      <a href="#/kabinet"><div class="card"><h3>Оқушы кабинеті</h3><p class="muted">Тапсырмалар, жұмыс тапсыру, ЖИ-декларация, өзін өзі бағалау, мұғалім пікірі, сауалнама.</p></div></a>
+      <a href="#/mugalim"><div class="card"><h3>Мұғалім панелі</h3><p class="muted">Тексеру кезегі, критерий бойынша баға, тапсырмалар, оқушылар және жобаның нәтижесін өлшейтін статистика.</p></div></a>
+      <a href="#/ata-ana"><div class="card"><h3>Ата-аналарға</h3><p class="muted">Ашық баға қағидалары және сыныптың адалдық келісімі.</p></div></a>
+      <a href="#/joba"><div class="card"><h3>Жоба туралы</h3><p class="muted">Мақсаты, кезеңдері, өлшенетін көрсеткіштері.</p></div></a>
+      <a href="#/keys"><div class="card"><h3>Ашық критерийлер</h3><p class="muted">Эссе 10 балдық 5 критериймен бағаланады. Әр деңгейдің сипаттамасы жарияланған.</p></div></a>
+    </div>
+  </div></section>`;
+  bindLamps($("#lampBox"));
+}
+
+function pCases(){
+  let g = LS.get(K+"case","7");
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <h1>Әдеби кейстер</h1>
+    <p class="lead">Әр сыныпқа бір шығарма. Кейіпкердің адамгершілік таңдауын талдап, оны бүгінгі сабақтағы жағдаймен байланыстырамыз.</p>
+    <div class="tabs" id="cTabs"></div><div id="cBody"></div>
+    <h2 style="margin:48px 0 6px;font-size:clamp(24px,3.6vw,32px)">Адал азамат: сен не істер едің?</h2>
+    <p class="lead">«Адал азамат» жобасы аясындағы жағдаяттар. ${token()?"Жауаптарың мұғалімнің статистикасына анонимді түрде қосылады.":"Кабинетке кірсең, жауаптарың мұғалімнің статистикасына қосылады."}</p>
+    <div class="grid g2" id="quiz"></div>
+  </div></div>`;
+  const render = () => {
+    $("#cTabs").innerHTML = CASES.map(c=>`<button class="${c.g===g?"on":""}" data-g="${c.g}">${c.g}-сынып</button>`).join("");
+    const c = CASES.find(x=>x.g===g) || CASES[2];
+    $("#cBody").innerHTML = `<div class="card kase"><div><h2 style="font-size:26px;margin-bottom:4px">${c.t}</h2><p class="muted" style="margin-bottom:12px">${c.a}</p>
+      ${c.quote?`<blockquote>${c.quote}</blockquote>`:`<p style="margin-bottom:14px">${c.s}</p>`}<b>Талқылауға сұрақтар</b><ol>${c.q.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+      <div class="linkbox"><h3>Бүгінгі сабақпен байланысы</h3><p>${c.l}</p><h3>Шағын жазба</h3><p>«Мен кейіпкердің орнында болсам...» деп 5–6 сөйлем жаз да, кабинетте ЖИ-бағдаршаммен тапсыр.</p><a class="btn gold sm" href="#/jaz/free">Жазба жазу</a></div></div>`;
+  };
+  $("#cTabs").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; g=b.dataset.g; LS.set(K+"case",g); render(); });
+  render();
+  const answered = LS.get(K+"quizLocal", {});
+  $("#quiz").innerHTML = quizHTML(answered);
+  bindQuiz($("#quiz"), (qid, j, ok) => { answered[qid] = j; LS.set(K+"quizLocal", answered); if (token()) api("quiz", { token:token(), qid, choice:j, ok }); });
+}
+
+function pParents(){
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <h1>Ата-аналарға: ашық әрі әділ сынып</h1>
+    <p class="lead">Адалдық тек сыныпта емес, үйде де қалыптасады. Біз төмендегі төрт қағида бойынша жұмыс істейміз.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Критерийлер алдын ала белгілі</h3><p class="muted">Әр эссе мен шығарманың бағалау критерийлері жарияланады. Баланың бағасы неге осындай екенін кабинеттен көре аласыз.</p></div>
+      <div class="card"><h3>Баға сұралмайды, сыйлықпен шешілмейді</h3><p class="muted">Бағаны өзгерту туралы өтініш тек жұмыстың мазмұнына сүйенеді. Баға үшін сыйлық беру баланың адалдық түсінігіне зиян келтіреді.</p></div>
+      <div class="card"><h3>ЖИ-ге тыйым жоқ, жасыру жоқ</h3><p class="muted">Бала үйде ЖИ-ді қолданса, оны декларацияда ашық жазады. Баладан «Мұны өзің түсіндіріп бере аласың ба?» деп сұрау жеткілікті.</p></div>
+      <div class="card"><h3>Сұрақ болса, ашық сөйлесеміз</h3><p class="muted">Кез келген түсінбеушілікті мұғаліммен тікелей талқылаймыз. Мақсатымыз – баланың өз еңбегіне сенуі.</p></div>
+    </div>
+    <div class="card" style="margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start">
+      <div><h2 style="font-size:26px">Сынып адалдық келісімі</h2><p class="muted">Оқушылар сынып сағатында талқылап, өздері толықтырады және қол қояды. Төмендегі – бастапқы нұсқа.</p>
+      <ol id="pact" style="padding-left:22px;margin-top:10px"><li>Мен өз ойымды өз сөзіммен жазамын.</li><li>Біреудің сөзін алсам, тырнақшаға аламын және авторын көрсетемін.</li><li>ЖИ-ді қолдансам, бағдаршам арқылы ашық айтамын.</li><li>Бақылау жұмысында көшірмеймін және көшіртпеймін.</li><li>Баға сұрамаймын, бағаны еңбегіммен аламын.</li><li>Досымның қатесін мазақ етпеймін, көмектесемін.</li></ol></div>
+      <button class="btn" id="pactCopy">Көшіру</button>
+    </div>
+  </div></div>`;
+  $("#pactCopy").addEventListener("click", () => copyText("СЫНЫП АДАЛДЫҚ КЕЛІСІМІ\n" + $$("#pact li").map((l,i)=>(i+1)+". "+l.textContent).join("\n")));
+}
+
+function pAbout(){
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <h1>Жоба туралы</h1>
+    <p class="lead">Мақсаты – қазақ тілі мен әдебиеті сабағында оқушылардың өз еңбегін бағалауын, ЖИ-ді ашық пайдалануын және ар мен әділдікті әдебиет арқылы түсінуін қалыптастыру. Жоба 2026 жылғы желтоқсанда 5–9 сыныптарда пилоттық түрде басталды.</p>
+    <div class="grid g3">
+      <div class="card"><h3>1. Таныстыру</h3><ul style="padding-left:18px" class="muted"><li>Сынып адалдық келісімін бірге жазу</li><li>Ата-аналарға критерийлер мен ережені жеткізу</li><li>Бастапқы сауалнама («дейін»)</li></ul></div>
+      <div class="card"><h3>2. Тәжірибе</h3><ul style="padding-left:18px" class="muted"><li>Әр жазба жұмысына ЖИ-бағдаршам декларациясы</li><li>«Өз сөзім» чек-парағы және ашық баға</li><li>Айына бір әдеби кейс пен «Адал азамат» жағдаяты</li></ul></div>
+      <div class="card"><h3>3. Өлшеу және тарату</h3><ul style="padding-left:18px" class="muted"><li>Қорытынды сауалнама («кейін»)</li><li>Өзін бағалау мен мұғалім бағасының айырмасы</li><li>Әдістемелік бірлестікте әріптестерге ұсыну</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:22px"><h3>Өлшенетін көрсеткіштер</h3>
+      <p class="muted">Барлық көрсеткіш мұғалім панеліндегі «Статистика» бөлімінде нақты деректен автоматты есептеледі.</p>
+      <div class="tscroll"><table style="margin-top:10px"><thead><tr><th>Көрсеткіш</th><th>Не көрсетеді</th></tr></thead><tbody>
+      <tr><td>Сауалнама индексі «дейін» және «кейін»</td><td>Оқушылардың адалдыққа көзқарасының өзгеруі (1–5 шкала, 8 сұрақ)</td></tr>
+      <tr><td>Бағдаршам түстерінің үлесі</td><td>ЖИ қолданысын ашық айтатын оқушылар саны</td></tr>
+      <tr><td>Өзін бағалау мен мұғалім бағасының айырмасы</td><td>Критерийлердің түсініктілігі және бағалаудың әділдігі</td></tr>
+      <tr><td>«Өз сөзім» чек-парағының орындалуы</td><td>Жазу мәдениетінің қалыптасуы</td></tr>
+      <tr><td>Жағдаяттарға дұрыс жауап үлесі</td><td>Этикалық шешім қабылдау дағдысы</td></tr>
+      </tbody></table></div></div>
+  </div></div>`;
+}
+
+/* ---------- Оқушы ---------- */
+function pLogin(){
+  if (token()) { location.hash = "#/kabinet"; return; }
+  let mode = "in";
+  app.innerHTML = `<div class="page"><div class="wrap" style="max-width:560px">
+    <h1>Оқушы кабинеті</h1><p class="muted">Тіркелу бір рет қана. Аты-жөнің, сыныбың және 4 санды PIN арқылы кіресің.</p>
+    <div class="tabs" id="lt"><button class="on" data-m="in">Кіру</button><button data-m="up">Тіркелу</button></div>
+    <form class="card" id="lf"></form></div></div>`;
+  const draw = () => {
+    $$("#lt button").forEach(b=>b.classList.toggle("on", b.dataset.m===mode));
+    $("#lf").innerHTML = mode === "in" ? `
+      <label class="lb" for="ln">Аты-жөнің</label><input type="text" id="ln" required placeholder="Мысалы: Аружан С.">
+      <label class="lb" for="lc">Сыныбың</label><input type="text" id="lc" required placeholder="Мысалы: 7А" maxlength="4">
+      <label class="lb" for="lp">PIN (4 сан)</label><input type="password" id="lp" inputmode="numeric" maxlength="4" required>
+      <p class="err" id="le"></p><button class="btn" style="width:100%">Кіру</button>` : `
+      <label class="lb" for="rn">Аты-жөнің</label><input type="text" id="rn" required maxlength="40" placeholder="Аты және тегінің бірінші әрпі: Аружан С.">
+      <div class="grid g2"><div><label class="lb" for="rg">Сынып</label><select id="rg">${[5,6,7,8,9,10,11].map(g=>`<option ${g===7?"selected":""}>${g}</option>`).join("")}</select></div>
+      <div><label class="lb" for="rl">Әрпі</label><input type="text" id="rl" maxlength="2" required placeholder="А"></div></div>
+      <label class="lb" for="rp">PIN ойлап тап (4 сан)</label><input type="password" id="rp" inputmode="numeric" maxlength="4" required>
+      <p class="small muted" style="margin-top:6px">PIN-ді ешкімге айтпа. Ұмытсаң, мұғалімге айт.</p>
+      <p class="err" id="le"></p><button class="btn" style="width:100%">Тіркелу</button>`;
+  };
+  $("#lt").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; mode=b.dataset.m; draw(); });
+  $("#lf").addEventListener("submit", async e => {
+    e.preventDefault(); const btn = $("#lf button"); btn.disabled = true;
+    let r;
+    if (mode === "in") r = await api("login", { name:$("#ln").value.trim(), cls:$("#lc").value.trim().toUpperCase(), pin:$("#lp").value.trim() });
+    else {
+      const pin = $("#rp").value.trim();
+      if (!/^\d{4}$/.test(pin)) { $("#le").textContent = "PIN 4 саннан тұруы керек."; btn.disabled=false; return; }
+      r = await api("register", { name:$("#rn").value.trim(), grade:$("#rg").value, letter:$("#rl").value.trim(), pin });
+    }
+    btn.disabled = false;
+    if (!r.ok) { $("#le").textContent = r.error || "Қате"; return; }
+    LS.set(K+"token", r.token); location.hash = "#/kabinet";
+  });
+  draw();
+}
+
+let ME = null;
+async function loadMe(){
+  const r = await api("me", { token:token() });
+  if (!r.ok) { if (r.error === "AUTH") { LS.del(K+"token"); location.hash = "#/kiru"; } else app.innerHTML = `<div class="page"><div class="wrap"><p class="err">${esc(r.error)}</p></div></div>`; return null; }
+  ME = r; return r;
+}
+function loading(){ app.innerHTML = `<div class="page"><div class="wrap"><p class="muted">Жүктелуде…</p></div></div>`; }
+
+async function pCabinet(){
+  if (!token()) { location.hash = "#/kiru"; return; }
+  loading(); const r = await loadMe(); if (!r) return;
+  const byTask = {}; r.works.forEach(w => byTask[w.taskId] = w);
+  const surveyOpen = r.phase !== "off" && !r.surveyDone.includes(r.phase);
+  const qDone = Object.keys(r.quiz).length, qOk = QUIZ.filter(q=>r.quiz[q.id]===q.ok).length;
+  const graded = r.works.filter(w=>w.status==="graded");
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <div class="hello"><div><h1>Сәлем, ${esc(r.me.name)}!</h1><p class="muted">${esc(r.me.cls)}-сынып · тапсырылған жұмыс: ${r.works.length} · бағаланған: ${graded.length}</p></div>
+      <div class="cta"><a class="btn gold" href="#/jaz/free">Еркін жазба тапсыру</a><button class="btn light" id="out">Шығу</button></div></div>
+    ${surveyOpen ? `<div class="card" style="margin-top:18px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;border:2px solid var(--gold)"><div><h3>Сауалнама: ${r.phase==="pre"?"бастапқы":"қорытынды"}</h3><p class="muted">8 сұрақ, 2 минут. Дұрыс не бұрыс жауап жоқ, шын ойыңды белгіле.</p></div><a class="btn gold" href="#/saualnama">Толтыру</a></div>` : ""}
+    <div class="grid g2" style="margin-top:18px;align-items:start">
+      <div class="card"><h2 style="font-size:22px">Тапсырмалар</h2>
+        ${r.tasks.length ? r.tasks.map(t => { const w = byTask[t.id]; return `<div class="task"><div><h3>${esc(t.title)}</h3><p class="small muted">${esc(t.kind||"Жазба")}${t.due?` · мерзімі: ${fmtD(new Date(t.due+"T00:00:00").getTime())}`:""}</p>${t.note?`<p class="small">${esc(t.note)}</p>`:""}</div>
+          <div>${w ? `<a href="#/jumys/${esc(w.id)}" style="text-decoration:none">${statusPill(w)}</a>` : `<a class="btn sm" href="#/jaz/${esc(t.id)}">Жазу</a>`}</div></div>`; }).join("") : `<div class="empty">Әзірге тапсырма жоқ.</div>`}
+      </div>
+      <div class="grid">
+        <div class="card"><h2 style="font-size:22px">Менің жұмыстарым</h2>
+          ${r.works.length ? r.works.slice().sort((a,b)=>b.at-a.at).map(w=>`<div class="task"><div><h3><span class="dot ${w.light}"></span> ${esc(w.title||"Еркін жазба")}</h3><p class="small muted">${fmtD(w.at)} · ${words(w.text)} сөз</p></div><a href="#/jumys/${esc(w.id)}" style="text-decoration:none">${statusPill(w)}</a></div>`).join("") : `<div class="empty">Әлі жұмыс тапсырмадың.</div>`}
+        </div>
+        <div class="card"><h2 style="font-size:22px">Адал азамат жағдаяттары</h2><p class="muted">Шешілгені: ${qDone} / ${QUIZ.length}${qDone?` · дұрысы: ${qOk}`:""}</p>
+          <div class="bar" style="margin:10px 0 14px"><i style="width:${qDone/QUIZ.length*100}%;background:var(--g)"></i></div><a class="btn ghost sm" href="#/keys">Жағдаяттарды шешу</a></div>
+      </div>
+    </div></div></div>`;
+  $("#out").addEventListener("click", () => { LS.del(K+"token"); LS.del(K+"quizLocal"); location.hash = "#/"; });
+  const local = {}; Object.assign(local, r.quiz); LS.set(K+"quizLocal", local);
+}
+
+async function pWrite(arg){
+  if (!token()) { location.hash = "#/kiru"; return; }
+  loading(); const r = await loadMe(); if (!r) return;
+  let task = null, old = null;
+  if (arg && arg.startsWith("edit-")) { old = r.works.find(w => w.id === arg.slice(5)); if (old) task = r.tasks.find(t=>t.id===old.taskId) || null; }
+  else if (arg && arg !== "free") task = r.tasks.find(t => t.id === arg) || null;
+  const draftKey = K+"draft_"+(old?old.id:arg||"free");
+  const dr = LS.get(draftKey, null);
+  const st = { title: old?.title ?? dr?.title ?? task?.title ?? "", text: old?.text ?? dr?.text ?? "", light: old?.light ?? dr?.light ?? "", aiHow: old?.aiHow ?? dr?.aiHow ?? "",
+    checks: old ? old.checks.split("").map(x=>x==="1") : dr?.checks ?? CHECKS.map(()=>false), oral: old?.oral ?? dr?.oral ?? false, self: old?.self ?? dr?.self ?? MAX.map(()=>0) };
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <p><a href="#/kabinet">← Кабинетке оралу</a></p>
+    <h1>${old?"Жұмысты өзгерту":task?esc(task.title):"Еркін жазба"}</h1>
+    ${task?.note?`<p class="lead">${esc(task.note)}</p>`:`<p class="lead">Төрт қадамды толтырып, жұмысыңды тапсыр. Жазғаның осы құрылғыда өздігінен сақталып тұрады.</p>`}
+    <form class="write" id="wf">
+      <div class="grid">
+        <div class="card"><div class="stepT"><span>1</span><h3>Мәтін</h3></div>
+          ${task?"":`<label class="lb" for="wt">Тақырыбы</label><input type="text" id="wt" maxlength="160" value="${esc(st.title)}" placeholder="Мысалы: Кейіпкердің орнында болсам">`}
+          <label class="lb" for="wx">Жұмысың</label><textarea id="wx" style="min-height:260px" placeholder="Өз сөзіңмен жаз...">${esc(st.text)}</textarea>
+          <p class="small muted" id="wc"></p></div>
+        <div class="card"><div class="stepT"><span>2</span><h3>ЖИ-бағдаршам</h3></div>
+          <div class="pick" id="wl">${["g","y","r"].map(k=>`<label><input type="radio" name="lv" value="${k}" ${st.light===k?"checked":""}><span class="dot ${k}" style="width:18px;height:18px"></span><b>${LIGHT[k].n}</b><small>${LIGHT[k].s}</small></label>`).join("")}</div>
+          <div id="howBox"><label class="lb" for="wh">ЖИ-ді не үшін, қалай қолдандың? Қай бөлігін ЖИ жазды?</label><textarea id="wh" style="min-height:90px">${esc(st.aiHow)}</textarea></div></div>
+        <div class="card chk"><div class="stepT"><span>3</span><h3>«Өз сөзім» чек-парағы</h3></div>
+          ${CHECKS.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${st.checks[i]?"checked":""}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join("")}
+          <label><input type="checkbox" id="wo" ${st.oral?"checked":""}><span><b>Мұғалім сұраса, жұмысымды ауызша қорғауға дайынмын</b></span></label></div>
+        <div class="card"><div class="stepT"><span>4</span><h3>Өзімді бағалаймын</h3></div><p class="small muted" style="margin-bottom:10px">Мұғалім де осы критерийлермен бағалайды.</p>
+          ${CRIT.map((c,i)=>`<div class="crit"><div class="top2"><b>${c[0]}</b><output id="so${i}"></output></div><div class="d">${c[2]}</div><input type="range" min="0" max="${c[1]}" step="1" value="${st.self[i]||0}" data-s="${i}" aria-label="${c[0]}"><div class="d" id="sd${i}"></div></div>`).join("")}</div>
+      </div>
+      <aside class="side card">
+        <p class="muted small">Өзіңе қойған баға</p><div><span class="sum" id="wsum">0</span><span class="muted"> / 10</span></div>
+        <dl class="kv" style="margin:16px 0"><dt>Сөз саны</dt><dd id="sw">0</dd><dt>Бағдаршам</dt><dd id="sl">таңдалмаған</dd><dt>Чек-парақ</dt><dd id="sc">0 / 6</dd></dl>
+        <p class="err" id="we"></p>
+        <button class="btn gold" style="width:100%" id="wsend">${old?"Сақтау":"Тапсыру"}</button>
+        <p class="small muted" style="margin-top:10px">Тапсыру арқылы жұмыстың адал орындалғанын растайсың.</p>
+      </aside>
+    </form></div></div>`;
+  const collect = () => {
+    st.title = task ? task.title : ($("#wt")?.value || "");
+    st.text = $("#wx").value; st.light = $("input[name=lv]:checked")?.value || ""; st.aiHow = $("#wh").value;
+    st.checks = CHECKS.map((_,i)=>$(`[data-c="${i}"]`).checked); st.oral = $("#wo").checked;
+    st.self = CRIT.map((_,i)=>+$(`[data-s="${i}"]`).value);
+  };
+  const upd = () => {
+    collect();
+    const n = words(st.text); $("#wc").textContent = n + " сөз"; $("#sw").textContent = n;
+    $("#howBox").style.display = st.light && st.light !== "g" ? "" : "none";
+    $("#sl").innerHTML = st.light ? `<span class="dot ${st.light}"></span> ${LIGHT[st.light].n}` : "таңдалмаған";
+    $("#sc").textContent = st.checks.filter(Boolean).length + " / 6";
+    CRIT.forEach((c,i)=>{ $("#so"+i).textContent = st.self[i]+" / "+c[1]; $("#sd"+i).textContent = c[3][st.self[i]]; });
+    $("#wsum").textContent = sum(st.self);
+    if (!old) LS.set(draftKey, st);
+  };
+  $("#wf").addEventListener("input", upd); $("#wf").addEventListener("change", upd); upd();
+  $("#wf").addEventListener("submit", async e => {
+    e.preventDefault(); collect();
+    const err = !st.text.trim() || st.text.trim().length < 20 ? "Мәтін тым қысқа." : !st.light ? "Бағдаршам түсін таңда." : (st.light !== "g" && st.aiHow.trim().length < 10) ? "ЖИ-ді қалай қолданғаныңды жаз." : !task && st.title.trim().length < 3 ? "Тақырыбын жаз." : "";
+    if (err) { $("#we").textContent = err; return; }
+    $("#wsend").disabled = true;
+    const r2 = await api("submit", { token:token(), id: old?.id, taskId: task?.id || "free", title: st.title.trim(), text: st.text, light: st.light, aiHow: st.aiHow, checks: st.checks, oral: st.oral, self: st.self });
+    $("#wsend").disabled = false;
+    if (!r2.ok) { $("#we").textContent = r2.error || "Қате"; return; }
+    LS.del(draftKey); toast("Жұмыс тапсырылды. Рақмет, адал еңбек үшін!"); location.hash = "#/jumys/" + r2.id;
+  });
+}
+
+async function pWork(id){
+  if (!token()) { location.hash = "#/kiru"; return; }
+  loading(); const r = await loadMe(); if (!r) return;
+  const w = r.works.find(x => x.id === id);
+  if (!w) { app.innerHTML = `<div class="page"><div class="wrap"><div class="empty">Жұмыс табылмады. <a href="#/kabinet">Кабинетке оралу</a></div></div></div>`; return; }
+  const chk = w.checks.split("").filter(x=>x==="1").length;
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <p><a href="#/kabinet">← Кабинетке оралу</a></p>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><h1 style="margin:0">${esc(w.title||"Еркін жазба")}</h1>${statusPill(w)}</div>
+    <p class="muted">${fmtD(w.at)} · ${words(w.text)} сөз</p>
+    <div class="grid g2" style="margin-top:18px;align-items:start">
+      <div class="card"><h3 style="margin-bottom:10px">Мәтін</h3><div style="white-space:pre-wrap">${esc(w.text)}</div>
+        ${w.status!=="graded"?`<a class="btn ghost sm" style="margin-top:14px" href="#/jaz/edit-${esc(w.id)}">Өзгерту</a>`:""}</div>
+      <div class="grid">
+        <div class="card"><h3 style="margin-bottom:10px">Адалдық декларациясы</h3>
+          <dl class="kv"><dt>Бағдаршам</dt><dd><span class="dot ${w.light}"></span> ${LIGHT[w.light].n}: ${LIGHT[w.light].s}</dd>${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${chk} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайынмын":"Әзірге жоқ"}</dd></dl></div>
+        <div class="card"><h3 style="margin-bottom:10px">Бағалау</h3>${critBars(w.self, w.crit)}
+          ${w.status==="graded" ? `${w.comment?`<div style="margin-top:14px;background:var(--sky);border-radius:12px;padding:14px"><b>Мұғалімнің пікірі</b><p>${esc(w.comment)}</p></div>`:""}${w.oralCall?`<p class="pill wait" style="margin-top:12px">Мұғалім жұмысыңды ауызша қорғауға шақырады</p>`:""}
+          ${Math.abs(sum(w.self)-w.score)<=1?`<p class="small muted" style="margin-top:10px">Өзіңді дәл бағаладың: айырмасы 1 балдан аспайды.</p>`:""}` : `<p class="muted" style="margin-top:10px">Мұғалім әлі тексерген жоқ.</p>`}</div>
+      </div></div></div></div>`;
+}
+
+async function pSurvey(){
+  if (!token()) { location.hash = "#/kiru"; return; }
+  loading(); const r = await loadMe(); if (!r) return;
+  if (r.phase === "off" || r.surveyDone.includes(r.phase)) { app.innerHTML = `<div class="page"><div class="wrap"><div class="empty">Сауалнама қазір жабық немесе толтырып қойдың. <a href="#/kabinet">Кабинетке оралу</a></div></div></div>`; return; }
+  app.innerHTML = `<div class="page"><div class="wrap" style="max-width:820px">
+    <p><a href="#/kabinet">← Кабинетке оралу</a></p>
+    <h1>Сауалнама: ${r.phase==="pre"?"бастапқы":"қорытынды"}</h1><p class="lead">Әр пікірмен қаншалық келісетініңді белгіле. Жауаптарың мұғалімге тек жалпы сан түрінде көрінеді.</p>
+    <form id="sf">${SURVEY.map((q,i)=>`<fieldset class="card" style="margin-bottom:12px;border:0"><legend style="font-weight:800;padding:0">${i+1}. ${esc(q)}</legend>
+      <div class="likert">${LIKERT.map((l,j)=>`<label><input type="radio" name="s${i}" value="${j+1}"><b>${j+1}</b>${l}</label>`).join("")}</div></fieldset>`).join("")}
+      <p class="err" id="se"></p><button class="btn gold">Жіберу</button></form></div></div>`;
+  $("#sf").addEventListener("submit", async e => {
+    e.preventDefault();
+    const ans = SURVEY.map((_,i)=>+($(`input[name=s${i}]:checked`)?.value||0));
+    if (ans.some(a=>!a)) { $("#se").textContent = "Барлық сұраққа жауап бер."; return; }
+    const r2 = await api("survey", { token:token(), answers:ans });
+    if (!r2.ok) { $("#se").textContent = r2.error; return; }
+    toast("Рақмет! Жауабың сақталды."); location.hash = "#/kabinet";
+  });
+}
+
+/* ---------- Мұғалім ---------- */
+let TD = null, tTab = "queue";
+async function pTeacher(){
+  if (!tkey()) {
+    app.innerHTML = `<div class="page"><div class="wrap" style="max-width:460px"><h1>Мұғалім панелі</h1><p class="muted">Кіру үшін мұғалімнің PIN-ін енгізіңіз.</p>
+      <form class="card" id="tf"><label class="lb" for="tp">PIN</label><input type="password" id="tp" inputmode="numeric" maxlength="8" required><p class="err" id="te"></p><button class="btn" style="width:100%">Кіру</button></form></div></div>`;
+    $("#tf").addEventListener("submit", async e => { e.preventDefault(); const r = await api("t_login", { pin:$("#tp").value.trim() }); if (!r.ok) { $("#te").textContent = r.error; return; } setTkey(r.tkey); pTeacher(); });
+    return;
+  }
+  loading();
+  const r = await api("t_data", { tkey:tkey() });
+  if (!r.ok) { setTkey(null); pTeacher(); return; }
+  TD = r; drawTeacher();
+}
+function drawTeacher(){
+  const wait = TD.works.filter(w=>w.status!=="graded").length;
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Мұғалім панелі</h1><div class="cta"><button class="btn ghost sm" id="tRe">Жаңарту</button><button class="btn ghost sm" id="tOut">Шығу</button></div></div>
+    <div class="tabs" id="tt">${[["queue",`Тексеру (${wait})`],["tasks","Тапсырмалар"],["students","Оқушылар"],["stats","Статистика"],["settings","Баптау"]].map(([k,l])=>`<button data-t="${k}" class="${tTab===k?"on":""}">${l}</button>`).join("")}</div>
+    <div id="tb"></div></div></div>`;
+  $("#tt").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; tTab=b.dataset.t; drawTeacher(); });
+  $("#tRe").addEventListener("click", pTeacher);
+  $("#tOut").addEventListener("click", () => { setTkey(null); location.hash="#/"; });
+  ({ queue:tQueue, tasks:tTasks, students:tStudents, stats:tStats, settings:tSettings })[tTab]($("#tb"));
+}
+const classes = () => [...new Set(TD.students.map(s=>s.cls))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+
+function tQueue(box){
+  const f = LS.get(K+"tq", { st:"new", cls:"", light:"" });
+  const list = TD.works.filter(w => (f.st==="all" || (f.st==="new" ? w.status!=="graded" : w.status==="graded")) && (!f.cls || w.cls===f.cls) && (!f.light || w.light===f.light)).sort((a,b)=>b.at-a.at);
+  box.innerHTML = `<div class="grid g3" style="margin-bottom:16px">
+    <select id="fs" aria-label="Күйі"><option value="new">Тексерілмеген</option><option value="graded">Бағаланған</option><option value="all">Барлығы</option></select>
+    <select id="fc" aria-label="Сынып"><option value="">Барлық сынып</option>${classes().map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+    <select id="fl" aria-label="Бағдаршам"><option value="">Барлық түс</option>${["g","y","r"].map(k=>`<option value="${k}">${LIGHT[k].n}</option>`).join("")}</select></div>
+    ${list.length ? list.map(w => { const crit = w.crit || w.self; return `<article class="wk" data-id="${esc(w.id)}"><header><h3>${esc(w.title||"Еркін жазба")}</h3><span class="pill">${esc(w.name)} · ${esc(w.cls)}</span><span class="pill"><span class="dot ${w.light}"></span>${LIGHT[w.light].n}</span>${statusPill(w)}<span class="small muted">${fmtD(w.at)}</span></header>
+      <div class="body"><div><div class="txt">${esc(w.text)}</div>
+        <dl class="kv" style="margin-top:12px">${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${w.checks.split("").filter(x=>x==="1").length} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайын":"Жоқ"}</dd><dt>Өзін бағалауы</dt><dd>${sum(w.self)} / 10</dd><dt>Сөз саны</dt><dd>${words(w.text)}</dd></dl></div>
+      <div><h3 style="font-size:16px;margin-bottom:8px">Баға ${w.crit?"":"<span class='small muted'>(оқушының өз бағасы қойылған, өзгертіңіз)</span>"}</h3>
+        ${CRIT.map((c,i)=>`<div class="gradeRow"><span>${c[0]} <span class="small muted">(өзі: ${w.self[i]})</span></span><select data-g="${i}" aria-label="${c[0]}">${Array.from({length:c[1]+1},(_,v)=>`<option ${v===+crit[i]?"selected":""}>${v}</option>`).join("")}</select></div>`).join("")}
+        <p style="margin:8px 0"><b>Барлығы: <span class="gsum">${sum(crit)}</span> / 10</b></p>
+        <label class="lb" for="cm_${esc(w.id)}" style="margin-top:4px">Пікір</label><textarea id="cm_${esc(w.id)}" class="gc" style="min-height:80px">${esc(w.comment||"")}</textarea>
+        <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:700"><input type="checkbox" class="go" ${w.oralCall?"checked":""} style="width:20px;height:20px"> Ауызша қорғауға шақыру</label>
+        <button class="btn sm gsave">${w.crit?"Бағаны жаңарту":"Бағалау"}</button></div></div></article>`; }).join("") : `<div class="empty">Бұл сүзгі бойынша жұмыс жоқ.</div>`}`;
+  $("#fs").value = f.st; $("#fc").value = f.cls; $("#fl").value = f.light;
+  ["fs","fc","fl"].forEach(id => $("#"+id).addEventListener("change", () => { LS.set(K+"tq", { st:$("#fs").value, cls:$("#fc").value, light:$("#fl").value }); tQueue(box); }));
+  box.addEventListener("change", e => { const a = e.target.closest(".wk"); if (a && e.target.matches("select[data-g]")) $(".gsum", a).textContent = sum($$("select[data-g]", a).map(s=>+s.value)); });
+  $$(".gsave", box).forEach(b => b.addEventListener("click", async () => {
+    const a = b.closest(".wk"); b.disabled = true;
+    const r = await api("t_grade", { tkey:tkey(), id:a.dataset.id, crit:$$("select[data-g]", a).map(s=>+s.value), comment:$(".gc", a).value, oralCall:$(".go", a).checked });
+    b.disabled = false; if (!r.ok) { toast(r.error||"Қате"); return; }
+    const w = TD.works.find(x=>x.id===a.dataset.id); w.crit = $$("select[data-g]", a).map(s=>+s.value); w.score = sum(w.crit); w.comment = $(".gc", a).value; w.oralCall = $(".go", a).checked; w.status = "graded";
+    toast("Баға сақталды"); drawTeacher();
+  }));
+}
+
+function tTasks(box){
+  box.innerHTML = `<div class="grid g2" style="align-items:start">
+    <form class="card" id="tkf"><h2 style="font-size:22px">Жаңа тапсырма</h2>
+      <input type="hidden" id="kid">
+      <label class="lb" for="ktt">Атауы</label><input type="text" id="ktt" maxlength="160" required placeholder="Мысалы: «Ғылым таппай мақтанба»: менің бес дұшпаным">
+      <div class="grid g3"><div><label class="lb" for="kk">Түрі</label><select id="kk"><option>Эссе</option><option>Шығарма</option><option>Шағын жазба</option><option>Мазмұндама</option><option>Кейс жауабы</option></select></div>
+      <div><label class="lb" for="kg">Сынып</label><select id="kg"><option value="0">Барлығы</option>${[5,6,7,8,9,10,11].map(g=>`<option>${g}</option>`).join("")}</select></div>
+      <div><label class="lb" for="kl">Әрпі</label><input type="text" id="kl" maxlength="2" placeholder="бәрі"></div></div>
+      <label class="lb" for="kd">Мерзімі</label><input type="date" id="kd">
+      <label class="lb" for="kn">Нұсқау</label><textarea id="kn" style="min-height:90px" placeholder="Көлемі, талаптары, кеңес"></textarea>
+      <p class="err" id="ke"></p><div class="cta"><button class="btn">Сақтау</button><button type="reset" class="btn ghost" id="kr">Тазарту</button></div></form>
+    <div class="card"><h2 style="font-size:22px">Тапсырмалар (${TD.tasks.length})</h2>
+      ${TD.tasks.length ? TD.tasks.map(t=>{ const n = TD.works.filter(w=>w.taskId===t.id).length; return `<div class="task"><div><h3>${esc(t.title)}</h3><p class="small muted">${esc(t.kind)} · ${t.grade?esc(t.grade+(t.letter||""))+"-сынып":"барлық сынып"}${t.due?" · "+fmtD(new Date(t.due+"T00:00:00").getTime()):""} · тапсырған: ${n}</p></div>
+        <div class="cta"><button class="btn ghost sm" data-ed="${esc(t.id)}">Өзгерту</button><button class="btn red sm" data-del="${esc(t.id)}">Жою</button></div></div>`; }).join("") : `<div class="empty">Тапсырма жоқ.</div>`}</div></div>`;
+  $("#tkf").addEventListener("submit", async e => {
+    e.preventDefault();
+    const r = await api("t_task", { tkey:tkey(), task:{ id:$("#kid").value||undefined, title:$("#ktt").value.trim(), kind:$("#kk").value, grade:+$("#kg").value, letter:$("#kl").value.trim(), due:$("#kd").value, note:$("#kn").value.trim() } });
+    if (!r.ok) { $("#ke").textContent = r.error; return; }
+    toast("Тапсырма сақталды"); pTeacher();
+  });
+  $("#kr").addEventListener("click", () => $("#kid").value = "");
+  box.addEventListener("click", async e => {
+    const ed = e.target.closest("[data-ed]"), del = e.target.closest("[data-del]");
+    if (ed){ const t = TD.tasks.find(x=>x.id===ed.dataset.ed); $("#kid").value=t.id; $("#ktt").value=t.title; $("#kk").value=t.kind||"Эссе"; $("#kg").value=String(t.grade||0); $("#kl").value=t.letter||""; $("#kd").value=t.due||""; $("#kn").value=t.note||""; $("#ktt").focus(); }
+    if (del){
+      if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Растау"; setTimeout(()=>{ if (del.isConnected){ del.dataset.sure=""; del.textContent="Жою"; } }, 3000); return; }
+      const r = await api("t_task_del", { tkey:tkey(), id:del.dataset.del }); if (r.ok) { toast("Жойылды"); pTeacher(); }
+    }
+  });
+}
+
+function tStudents(box){
+  const rows = TD.students.map(s => {
+    const ws = TD.works.filter(w=>w.sid===s.id), gr = ws.filter(w=>w.status==="graded");
+    return { ...s, n:ws.length, avg: gr.length ? (gr.reduce((a,w)=>a+w.score,0)/gr.length) : null, open: ws.filter(w=>w.light!=="g").length,
+      sv: TD.survey.filter(x=>x.sid===s.id).map(x=>x.phase==="pre"?"дейін":"кейін").join(", "), q: TD.quiz.filter(x=>x.sid===s.id).length };
+  }).sort((a,b)=>a.cls.localeCompare(b.cls,"kk")||a.name.localeCompare(b.name,"kk"));
+  box.innerHTML = `<div class="card"><div class="tscroll"><table><thead><tr><th>Оқушы</th><th>Сынып</th><th class="n">Жұмыс</th><th class="n">Орташа баға</th><th class="n">ЖИ ашық айтқаны</th><th>Сауалнама</th><th class="n">Жағдаят</th></tr></thead><tbody>
+    ${rows.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td class="n">${s.n}</td><td class="n">${s.avg==null?"–":s.avg.toFixed(1)}</td><td class="n">${s.open}</td><td>${s.sv||"–"}</td><td class="n">${s.q}/${QUIZ.length}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">Әзірге оқушы тіркелмеген.</td></tr>`}
+  </tbody></table></div></div>`;
+}
+
+function tStats(box){
+  const W = TD.works, G = W.filter(w=>w.status==="graded"), n = W.length || 1;
+  const L = { g:W.filter(w=>w.light==="g").length, y:W.filter(w=>w.light==="y").length, r:W.filter(w=>w.light==="r").length };
+  const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+  const gap = avg(G.map(w=>Math.abs(sum(w.self)-w.score)));
+  const near = G.length ? Math.round(G.filter(w=>Math.abs(sum(w.self)-w.score)<=1).length/G.length*100) : null;
+  const chk = avg(W.map(w=>w.checks.split("").filter(x=>x==="1").length));
+  const pre = TD.survey.filter(s=>s.phase==="pre"), post = TD.survey.filter(s=>s.phase==="post");
+  const qm = (arr,i) => avg(arr.map(s=>s.answers[i]).filter(Boolean));
+  const idx = arr => avg(arr.flatMap(s=>s.answers));
+  const iPre = idx(pre), iPost = idx(post);
+  const f1 = v => v==null ? "–" : v.toFixed(1);
+  box.innerHTML = `
+    <div class="grid g4">
+      <div class="card stat"><div class="n">${TD.students.length}</div><div class="muted">тіркелген оқушы</div></div>
+      <div class="card stat"><div class="n">${W.length}</div><div class="muted">тапсырылған жұмыс (${G.length} бағаланған)</div></div>
+      <div class="card stat"><div class="n">${W.length?Math.round((L.y+L.r)/n*100):0}%</div><div class="muted">жұмыста ЖИ көмегі ашық жарияланған</div></div>
+      <div class="card stat"><div class="n">${near==null?"–":near+"%"}</div><div class="muted">өзін-өзі бағалауы мұғалім бағасынан 1 балдан аспайды</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="card"><h3>ЖИ-бағдаршам: түстердің үлесі</h3>
+        <div class="bar" style="height:30px;margin:14px 0 10px">${["g","y","r"].map(k=>`<i style="width:${L[k]/n*100}%;background:var(--${k})" title="${LIGHT[k].n}"></i>`).join("")}</div>
+        ${["g","y","r"].map(k=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="dot ${k}"></span> ${LIGHT[k].n}: ${LIGHT[k].s}</span><b>${L[k]} (${Math.round(L[k]/n*100)}%)</b></div>`).join("")}
+        <p class="small muted" style="margin-top:10px">Сары мен қызыл түс – бұзушылық емес, ашықтық. Олардың үлесі оқушылардың ЖИ-ді жасырмай қолданатынын көрсетеді.</p></div>
+      <div class="card"><h3>Бағалаудың әділдігі</h3>
+        <dl class="kv" style="margin-top:12px"><dt>Өзін бағалау (орташа)</dt><dd>${f1(avg(G.map(w=>sum(w.self))))} / 10</dd><dt>Мұғалім бағасы (орташа)</dt><dd>${f1(avg(G.map(w=>w.score)))} / 10</dd><dt>Орташа айырма</dt><dd>${f1(gap)} балл</dd><dt>«Өз сөзім» чек-парағы</dt><dd>${f1(chk)} / 6</dd><dt>Ауызша қорғауға дайын</dt><dd>${W.length?Math.round(W.filter(w=>w.oral).length/n*100):0}%</dd></dl>
+        <p class="small muted" style="margin-top:10px">Айырма азайған сайын оқушы критерийлерді жақсы түсінеді, ал баға ашық әрі болжамды болады.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Сауалнама: «дейін» және «кейін»</h3><span class="muted small">дейін: ${pre.length} оқушы · кейін: ${post.length} оқушы · шкала 1–5</span></div>
+      <div class="grid g3" style="margin:14px 0"><div class="stat" style="padding:0"><div class="n">${f1(iPre)}</div><div class="muted">бастапқы индекс</div></div><div class="stat" style="padding:0"><div class="n">${f1(iPost)}</div><div class="muted">қорытынды индекс</div></div><div class="stat" style="padding:0"><div class="n">${iPre!=null&&iPost!=null?(iPost-iPre>=0?"+":"")+(iPost-iPre).toFixed(1):"–"}</div><div class="muted">өзгеріс</div></div></div>
+      <p class="small muted"><span class="dot" style="background:#9bb0e3"></span> дейін <span class="dot" style="background:var(--blue);margin-left:12px"></span> кейін</p>
+      ${SURVEY.map((q,i)=>{ const a=qm(pre,i), b=qm(post,i); return `<div class="hrow"><span>${i+1}. ${esc(q)}</span><div class="tr">${a!=null?`<i class="pre" style="width:${(a-1)/4*100}%"></i>`:""}${b!=null?`<i class="post" style="width:${(b-1)/4*100}%"></i>`:""}</div><b class="n" style="white-space:nowrap">${f1(a)} → ${f1(b)}</b></div>`; }).join("")}</div>
+    <div class="card" style="margin-top:16px"><h3>«Адал азамат» жағдаяттары: дұрыс шешім үлесі</h3>
+      ${QUIZ.map(x=>{ const a=TD.quiz.filter(z=>z.qid===x.id), p=a.length?Math.round(a.filter(z=>z.ok).length/a.length*100):null; return `<div class="hrow"><span>${esc(x.q)}</span><div class="tr"><i style="width:${p||0}%;background:var(--g)"></i></div><b class="n">${p==null?"–":p+"%"} <span class="small muted">(${a.length})</span></b></div>`; }).join("")}</div>
+    <div class="card" style="margin-top:16px"><h3>Сыныптар бойынша</h3><div class="tscroll"><table style="margin-top:8px"><thead><tr><th>Сынып</th><th class="n">Оқушы</th><th class="n">Жұмыс</th><th class="n">Орташа баға</th><th class="n">ЖИ ашық</th><th class="n">Сауалнама өзгерісі</th></tr></thead><tbody>
+      ${classes().map(c=>{ const ws=W.filter(w=>w.cls===c), gs=ws.filter(w=>w.status==="graded"), a=idx(pre.filter(s=>s.cls===c)), b=idx(post.filter(s=>s.cls===c));
+        return `<tr><td>${esc(c)}</td><td class="n">${TD.students.filter(s=>s.cls===c).length}</td><td class="n">${ws.length}</td><td class="n">${f1(avg(gs.map(w=>w.score)))}</td><td class="n">${ws.length?Math.round(ws.filter(w=>w.light!=="g").length/ws.length*100)+"%":"–"}</td><td class="n">${a!=null&&b!=null?(b-a>=0?"+":"")+(b-a).toFixed(1):"–"}</td></tr>`; }).join("")}
+    </tbody></table></div></div>`;
+}
+
+function tSettings(box){
+  box.innerHTML = `<div class="grid g2" style="align-items:start">
+    <div class="card"><h3>Сауалнама кезеңі</h3><p class="muted">Жоба басында «Бастапқы», соңында «Қорытынды» кезеңін ашыңыз. Оқушы әр кезеңде бір рет толтырады.</p>
+      <div class="tabs" id="ph">${[["pre","Бастапқы (дейін)"],["post","Қорытынды (кейін)"],["off","Жабық"]].map(([k,l])=>`<button data-p="${k}" class="${TD.phase===k?"on":""}">${l}</button>`).join("")}</div></div>
+    <div class="card"><h3>Деректерді жүктеу</h3><p class="muted">Барлық жұмыстың кестесі (Excel-де ашылады). ${DEMO?"":"Толық деректер сіздің Google кестеңізде де сақталады."}</p>
+      <div class="cta" style="margin-top:12px"><button class="btn" id="csv">CSV жүктеу</button><button class="btn ghost" id="csvc">Кестені көшіру</button></div></div>
+    ${DEMO?`<div class="card"><h3>Демо деректерді тазарту</h3><p class="muted">Үлгі оқушылар мен жұмыстарды өшіріп, демоны басынан бастайды.</p><button class="btn red" id="reset" style="margin-top:12px">Тазарту</button></div>`:""}
+  </div>`;
+  $("#ph").addEventListener("click", async e => { const b=e.target.closest("button"); if(!b) return; const r = await api("t_phase", { tkey:tkey(), phase:b.dataset.p }); if (r.ok){ TD.phase=b.dataset.p; toast("Кезең өзгерді"); drawTeacher(); } });
+  const table = () => { const h = ["Оқушы","Сынып","Тапсырма","Бағдаршам","ЖИ қолдануы","Чек-парақ","Өзін бағалау","Мұғалім бағасы","Пікір","Күні","Сөз саны"];
+    return [h, ...TD.works.map(w=>[w.name,w.cls,w.title,LIGHT[w.light].n,w.aiHow,w.checks.split("").filter(x=>x==="1").length,sum(w.self),w.score??"",w.comment,fmtD(w.at),words(w.text)])]; };
+  $("#csv").addEventListener("click", () => {
+    const csv = "﻿" + table().map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\n");
+    try { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="ar-ilimi-jumystar.csv"; document.body.appendChild(a); a.click(); a.remove(); } catch(_) { toast("Жүктеу мүмкін болмады, «Кестені көшіру» батырмасын басыңыз"); }
+  });
+  $("#csvc").addEventListener("click", () => copyText(table().map(r=>r.map(v=>String(v??"").replace(/[\t\n]/g," ")).join("\t")).join("\n")));
+  $("#reset")?.addEventListener("click", e => { const b=e.currentTarget; if (b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Растау"; return; } LS.set(K+"db", { phase:"pre", students:[], tasks:[], works:[], survey:[], quiz:[] }); LS.del(K+"token"); toast("Тазартылды"); pTeacher(); });
+}
+
+function copyText(t){ try { navigator.clipboard.writeText(t).then(()=>toast("Көшірілді"), ()=>toast("Көшіру мүмкін болмады")); } catch(_) { toast("Көшіру мүмкін болмады"); } }
+
+/* ================= МАРШРУТ ================= */
+const routes = { "":pHome, keys:pCases, "ata-ana":pParents, joba:pAbout, kiru:pLogin, kabinet:pCabinet, jaz:pWrite, jumys:pWork, saualnama:pSurvey, mugalim:pTeacher };
+function router(){
+  const [r, arg] = location.hash.replace(/^#\/?/, "").split("/");
+  const navR = ["kiru","jaz","jumys","saualnama"].includes(r) ? "kabinet" : r;
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (routes[r] ? navR : "")));
+  (routes[r] || pHome)(arg ? decodeURIComponent(arg) : arg);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", router);
+router();
+}
+</script>
+</body>
+</html>
