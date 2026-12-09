@@ -155,6 +155,20 @@ main,footer{position:relative;z-index:1}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:36px}.stage{height:440px;min-height:0;order:2}.caption{display:none}.hstats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:nth-child(2){border-right:0}.hstats div:nth-child(3){padding-left:0}.hstats div{border-bottom:1px solid rgba(255,255,255,.08)}}
 @media(max-width:520px){.legend button{padding:8px 9px;font-size:13px}.stage{height:400px}}
 
+/* Гимназия бөлімі */
+.gym .gymg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.photo{position:relative;border-radius:22px}
+.photo picture,.photo img{display:block;width:100%;height:auto;border-radius:22px}
+.photo img{aspect-ratio:4/3;object-fit:cover;box-shadow:0 0 0 1px rgba(11,13,18,.06),0 30px 60px -26px rgba(11,13,18,.55)}
+.photo .emb{position:absolute;right:-22px;bottom:-36px;width:120px;filter:drop-shadow(0 16px 22px rgba(11,13,18,.38));transform:translateZ(56px)}
+.emb svg,.emb-sm svg,.femb svg{display:block;width:100%;height:auto}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;box-shadow:var(--sh)}
+.hero .who .emb-sm{width:40px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+footer #fSchool{display:flex;align-items:center;gap:10px}
+footer .femb{width:30px;flex:none}
+@media(max-width:900px){.gym .gymg{grid-template-columns:minmax(0,1fr);gap:56px}.photo .emb{width:90px;right:10px;bottom:-30px}}
+
 /* Әдістеме: 3D қадамдар */
 .how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
 .how .sticky{position:sticky;top:110px}
@@ -353,9 +367,10 @@ const LS = {
 function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2800); }
 const fmtD = ms => { if(!ms) return ""; const d=new Date(ms); return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear(); };
 const words = t => (String(t).match(/[^\s]+/g)||[]).length;
+const EMBLEM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236" role="img" aria-label="«Жаңа ғасыр» №175 гимназия эмблемасы"> <defs> <linearGradient id="emG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c068"/><stop offset="1" stop-color="#d99a35"/></linearGradient> <linearGradient id="emM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1426"/><stop offset="1" stop-color="#5a0717"/></linearGradient> </defs> <path d="M22 6 Q22 2 27 2 H173 Q178 2 178 6 V176 L100 230 L22 176 Z" fill="url(#emM)"/> <path d="M32 15 H168 V170 L100 217 L32 170 Z" fill="#fff"/> <path d="M39 22 H161 V166 L100 208 L39 166 Z" fill="none" stroke="#6b0d1f" stroke-width="1.6"/> <path d="M52 54 V86 Q76 79 100 88 Q124 79 148 86 V54" fill="none" stroke="#6b0d1f" stroke-width="3.4" stroke-linejoin="round"/> <path d="M58 82 Q80 76 100 84 Q120 76 142 82" fill="none" stroke="#6b0d1f" stroke-width="2"/> <rect x="62" y="34" width="76" height="44" rx="3" fill="url(#emM)"/> <text x="100" y="70" text-anchor="middle" fill="#fff" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="40" textLength="62" lengthAdjust="spacingAndGlyphs">175</text> <path d="M20 106 L3 108 L11 121 L3 135 L24 133 Z" fill="#b97b22"/> <path d="M180 106 L197 108 L189 121 L197 135 L176 133 Z" fill="#b97b22"/> <path d="M15 98 Q100 89 185 98 V127 Q100 118 15 127 Z" fill="url(#emG)"/> <text x="100" y="119" text-anchor="middle" fill="#fff" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="23" textLength="136" lengthAdjust="spacingAndGlyphs">ГИМНАЗИЯ</text> <text x="100" y="157" text-anchor="middle" fill="#6b0d1f" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="21" textLength="58" lengthAdjust="spacingAndGlyphs">ЖАҢА</text> <text x="100" y="180" text-anchor="middle" fill="#6b0d1f" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="21" textLength="66" lengthAdjust="spacingAndGlyphs">ҒАСЫР</text> </svg>`;
 if (DEMO) { $("#demoBar").hidden = false; $("#demoBar").textContent = "Ішкі сынақ режимі: деректер тек осы құрылғыда сақталады."; }
 else if (!LIVE) { $("#demoBar").hidden = false; $("#demoBar").textContent = "Оқушы кабинеті мен мұғалім панелі серверге қосылғаннан кейін ашылады."; }
-if (CONFIG.school) $("#fSchool").textContent = CONFIG.school;
+if (CONFIG.school) { $("#fSchool").textContent = CONFIG.school; $("#fSchool").insertAdjacentHTML("afterbegin", `<span class="femb" aria-hidden="true">${EMBLEM}</span>`); }
 
 /* ================= МАЗМҰН ================= */
 const LIGHT = {
@@ -792,7 +807,7 @@ function pHome(){
         <h1>Ар ілімі<span>адал сөз алаңы</span></h1>
         <p class="lead">Қазақ тілі мен әдебиеті сабағындағы академиялық адалдық платформасы. Оқушы ЖИ-ді қалай қолданғанын ашық жариялайды, жұмысын ашық критериймен бағалайды, ал мұғалім әр жұмыстың жазылу процесін көреді.</p>
         <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинеті ${ICON.arrow}</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
-        <div class="who"><span class="av">АМ</span><span><b>Алсай Мәулен Нұрқатұлы</b>Қазақ тілі мен әдебиеті пәнінің мұғалімі${CONFIG.school?" · "+esc(CONFIG.school):""}</span></div>
+        <div class="who"><span class="emb-sm">${EMBLEM}</span><span><b>Алсай Мәулен Нұрқатұлы</b>Қазақ тілі мен әдебиеті пәнінің мұғалімі${CONFIG.school?" · "+esc(CONFIG.school):""}</span></div>
       </div>
       <div class="stage" id="stage">
         <div class="lamps" aria-hidden="true"><i data-k="r" style="--c:var(--r)"></i><i data-k="y" style="--c:var(--y)"></i><i data-k="g" class="on" style="--c:var(--g)"></i></div>
@@ -807,6 +822,16 @@ function pHome(){
       <div><b>${QUIZ.length}</b><span>«Адал азамат» жағдаяты</span></div>
     </div></div>
   </section>
+
+  <section class="sec gym"><div class="wrap gymg">
+    <div class="photo tilt rv"><picture><source srcset="assets/school.webp" type="image/webp"><img src="assets/school.jpg" alt="«Жаңа ғасыр» №175 гимназиясының ғимараты" width="1333" height="1000" loading="lazy"></picture><div class="emb" aria-hidden="true">${EMBLEM}</div></div>
+    <div class="rv">
+      <span class="kicker"><i></i>Жоба алаңы</span>
+      <h2>«Жаңа ғасыр» №175 гимназия</h2>
+      <p class="lead">«Ар ілімі» жобасы гимназияның 5–9 сыныптарында қазақ тілі мен әдебиеті сабағында пилоттық түрде жүзеге асырылуда. Жоба «Адал азамат» біртұтас тәрбие бағдарламасының құндылықтарын күнделікті сабаққа, әр бағаға және әр жазба жұмысына енгізеді.</p>
+      <div class="gchips"><span>5–9 сыныптар</span><span>Қазақ тілі мен әдебиеті</span><span>Пилот: 2026 жылғы желтоқсан</span></div>
+    </div>
+  </div></section>
 
   <section class="sec"><div class="wrap how">
     <div class="sticky">
