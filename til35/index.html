@@ -350,8 +350,8 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 /* ================= БАПТАУ ================= */
 const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzmuwxOgZRCc4SRCK66a-qI2A8kTjPUbfF6hmVdH-b65xyg0wunZ0gk6N7YZyrEEN-uDA/exec", // Apps Script сілтемесі (api.gs). Бос болса — демо режим.
-  start: "2026-12-05",       // Жарыстың басталу күні (экранда көрсету үшін; ашық күндерді сервер айтады)
-  end: "2027-01-08",         // аяқталу күні
+  start: "2026-12-16",       // Жарыстың басталу күні (экранда көрсету үшін; ашық күндерді сервер айтады)
+  end: "2027-01-19",         // аяқталу күні
   school: "А.Байтұрсынұлы атындағы №139 мектеп-гимназия",
   activeShare: 0.5,          // «белсенді» оқушы: ашылған күндердің кемінде 50%-ын орындаған
   winShare: 0.8,             // жеңу шарты: сыныптың 80%-ы белсенді
@@ -720,7 +720,7 @@ function pHome(){
           ${token ? `<a class="btn sun" href="#/kabinet">Кабинетке өту</a>` : `<a class="btn sun" href="#/kiru">Жарысқа тіркелу</a>`}
           <a class="btn ghost" style="color:#fff" href="#trainer">Сөзіңді тексеріп көр</a>
         </div>
-        <div class="dates">${esc(CONFIG.school)}<br><b>5 желтоқсан 2026 — 8 қаңтар 2027</b> · <b id="hsStud">—</b> қатысушы</div>
+        <div class="dates">${esc(CONFIG.school)}<br><b>16 желтоқсан 2026 — 19 қаңтар 2027</b> · <b id="hsStud">—</b> қатысушы</div>
       </div>
       <div class="scene"><div class="rig" id="rig">
         <div class="glow"></div>
@@ -911,7 +911,7 @@ async function pCabinet(){
         ${next ? `<div class="card today"><span class="pill sun">Бүгінгі тапсырма · ${next.d}-күн</span>
           <h2>${esc(next.title)}</h2><p class="muted">${next.t === "speak" ? "🎤 Сөйлеу тапсырмасы · 25 ұпай" : "📝 Күнделікті тапсырма · 20 ұпай"}</p>
           <a class="btn sun" style="margin-top:12px" href="#/day/${next.d}">Тапсырманы бастау</a></div>`
-          : open === 0 ? `<div class="card today"><span class="pill sun">Тіркелдің ✓</span><h2>Жарыс 5 желтоқсанда басталады</h2><p class="muted">${startsIn()}1-күннің тапсырмасы сол күні осы жерде ашылады. Сыныптастарыңды да тіркелуге шақыр — сыныптың ұпайы орташа есептеледі!</p></div>`
+          : open === 0 ? `<div class="card today"><span class="pill sun">Тіркелдің ✓</span><h2>Жарыс 16 желтоқсанда басталады</h2><p class="muted">${startsIn()}1-күннің тапсырмасы сол күні осы жерде ашылады. Сыныптастарыңды да тіркелуге шақыр — сыныптың ұпайы орташа есептеледі!</p></div>`
           : `<div class="card today"><h2>${done.length >= 35 ? "Барлық 35 сәуле жанды! ☀️" : "Бүгінгі тапсырма орындалды ✓"}</h2><p class="muted">${done.length >= 35 ? "Сен — нағыз тіл чемпионысың." : "Келесі тапсырма ертең ашылады."}</p></div>`}
         ${pending ? `<div class="card"><span class="pill sun">${pending} тапсырма мұғалімнің тексеруінде</span></div>` : ""}
         <div class="card"><h3 style="font-size:16px;margin-bottom:6px">35 күн</h3>
