@@ -355,6 +355,7 @@ const CONFIG = {
   school: "А.Байтұрсынұлы атындағы №139 мектеп-гимназия",
   activeShare: 0.5,          // «белсенді» оқушы: ашылған күндердің кемінде 50%-ын орындаған
   winShare: 0.8,             // жеңу шарты: сыныптың 80%-ы белсенді
+  demoOpen: 6,               // демо режимде ашық күндер саны (?demo=1)
 };
 /* ========================================== */
 
@@ -382,7 +383,7 @@ function startsIn(){
   return n > 0 ? `Басталуына ${n} күн қалды. ` : "";
 }
 function openDays(){
-  if (DEMO) return 35;
+  if (DEMO) return CONFIG.demoOpen || 35;
   if (SERVER_OPEN != null) return SERVER_OPEN;
   if (!CONFIG.start) return 35;
   const s = new Date(CONFIG.start + "T00:00:00");
@@ -504,11 +505,11 @@ function computeRating(db){
 /* ========== API: Google Apps Script немесе демо (localStorage) ========== */
 const Mock = {
   db(){
-    let db = LS.get(K+"db2", null);
-    if (!db){ db = { students: [], subs: [], team: [] }; seedDemo(db); LS.set(K+"db2", db); }
+    let db = LS.get(K+"db3", null);
+    if (!db){ db = { students: [], subs: [], team: [] }; seedDemo(db); LS.set(K+"db3", db); }
     return db;
   },
-  save(db){ LS.set(K+"db2", db); },
+  save(db){ LS.set(K+"db3", db); },
   async call(action, d){
     const db = this.db();
     const me = () => db.students.find(s => s.token === d.token);
@@ -568,32 +569,40 @@ const Mock = {
   }
 };
 function seedDemo(db){
-  // Рейтинг бос болмасын деп үлгі сыныптар (тек демо режимде, «demo» белгісімен).
-  const names = ["Аружан","Нұрислам","Айару","Ерасыл","Дана","Әлихан","Томирис","Санжар","Мадина","Бекзат","Аяулым","Димаш","Жансая","Алинұр","Інжу"];
-  const classes = [["5А",9],["6Ә",8],["7Б",10],["8А",9],["9Ә",8],["9Б",7]];
-  const tsFor = (max, skill, d) => Math.round(max * Math.min(1, .45 + rnd() * .35 * skill + (d / 35) * .25 * skill));
-  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  classes.forEach(([cls, n], ci) => {
-    const grade = parseInt(cls), lg = league(grade), skill = .55 + rnd() * .4;
+  // Демо деректер (тек ?demo=1 режимінде, серверге жіберілмейді): ~100 оқушы, 1–6 күндер орындалған.
+  let seed = 35; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const boys  = ["Нұрислам","Ерасыл","Әлихан","Санжар","Бекзат","Димаш","Алинұр","Ернұр","Арсен","Нұрсұлтан","Ақжол","Темірлан","Інкар","Расул","Әділет","Мирас","Ансар","Бауыржан","Ислам","Айдос","Нұрдәулет","Еламан","Абылай","Жанибек","Олжас","Дәулет","Алдияр","Мейіржан","Асылжан","Ғалымжан"];
+  const girls = ["Аружан","Айару","Дана","Томирис","Мадина","Аяулым","Жансая","Інжу","Айым","Ақбота","Камила","Әсем","Назерке","Аиша","Балнұр","Гүлнұр","Жания","Ләйлә","Медина","Сымбат","Аделя","Зере","Ақерке","Нұрай","Дильназ","Айзере","Ұлжан","Әйгерім","Самал","Еркежан"];
+  const sur = ["Ахметов","Серікбаев","Жұмабеков","Қасымов","Төлеуов","Оспанов","Сәрсенбаев","Нұрланов","Бейсенов","Мұратов","Әбенов","Құдайбергенов","Есенов","Сағынтаев","Жақсылықов","Байжанов","Омаров","Тұрсынов","Ермеков","Ғабдуллин","Исаев","Мұқанов","Шәкенов","Әлімжанов","Қайратов","Темірбеков","Рахымжанов","Нұрпейісов","Өмірзақов","Бекболатов"];
+  const used = new Set();
+  const fullName = () => { for(;;){ const g = rnd() < .52; const n = `${pick(sur)}${g ? "а" : ""} ${pick(g ? girls : boys)}`; if (!used.has(n)){ used.add(n); return n; } } };
+  const classes = [["5А",9],["5Ә",8],["5Б",8],["6А",9],["6Б",8],["7А",9],["7Б",8],["8А",9],["8Ә",8],["9А",8],["9Б",8],["9В",7]];
+  const days = Math.min(6, openDays());
+  classes.forEach(([cls, n]) => {
+    const grade = parseInt(cls), lg = league(grade), skill = .6 + rnd() * .35;
     for (let i = 0; i < n; i++){
-      const id = `demo_${cls}_${i}`;
-      db.students.push({ id, token: id, name: names[(i + ci*3) % names.length], cls, grade, league: lg, pin: "-", demo: true });
-      for (let d = 1; d <= 35; d++){
-        if (rnd() > skill + .1) continue;
+      const id = `demo_${cls}_${i}`, me = Math.min(1, skill + (rnd() - .5) * .4);
+      db.students.push({ id, token: id, name: fullName(), cls, grade, league: lg, pin: "-", demo: true });
+      // Көпшілігі 5–6 күнді орындаған, кейбірі 1–2 күн қалдырған
+      const skip = rnd() < .7 ? 0 : (rnd() < .7 ? 1 : 2);
+      const missed = new Set(); while (missed.size < skip) missed.add(2 + Math.floor(rnd() * (days - 1)));
+      for (let d = 1; d <= days; d++){
+        if (missed.has(d)) continue;
         const sp = DAY(d).t === "speak", max = sp ? 25 : 10;
-        db.subs.push({ id: `${id}_${d}`, sid: id, day: d, demo: true, a: sp ? 0 : Math.round((.5 + rnd() * .5 * skill) * 10),
-                       ts: tsFor(max, skill, d), purity: 80 + Math.round(rnd()*20) });
+        const ts = (d === days && rnd() < .5) ? null : Math.round(max * Math.min(1, .5 + rnd() * .3 + me * .25));
+        db.subs.push({ id: `${id}_${d}`, sid: id, day: d, demo: true, a: sp ? 0 : [10,10,10,7,7,3][Math.floor(rnd() * (3 + me * 3))],
+                       ts, purity: 75 + Math.round(rnd() * 25) });
       }
     }
-    WEEKS.forEach(w => db.team.push({ cls, week: w.n, score: 25 + Math.round(rnd() * 25 * skill) }));
   });
   // Қорғауда көрсетуге арналған оқушы: Аружан С., 7Б, PIN 2026 (тек демо режимде)
   const sh = { id: "show_1", token: "show_1_tok", name: "Аружан С.", cls: "7Б", grade: 7, league: "junior", pin: "2026" };
   db.students.push(sh);
-  const shText = { 1: "Қысқасы, жалпы алғанда бұл тапсырма маған ұнады. Жауабын бірден таптым.", 2: "1) Қысқасы, біз ертең киноға барамыз. 2) Сен міндетті түрде кел. 3) Жалпы, мен бұл фильмді көрмедім.", 3: "Маған бәрібір. Айырмашылығы жоқ. Қайсысын таңдасаң да, келісемін.", 4: "Бұл орындық өте ыңғайлы. Мен оны кездейсоқ таптым. Ертең міндетті түрде келемін.", 6: "Біздің мектепте бәрі қазақша сөйлейді. Үзілісте де, сабақта да таза сөйлейміз." };
-  [[1,10,9],[2,10,8],[3,7,9],[4,10,10],[5,0,21],[6,10,9],[7,0,22],[8,10,9],[9,7,8]].forEach(([d, a, ts]) =>
+  const shText = { 1: "Қысқасы, жалпы алғанда бұл тапсырма маған ұнады. Жауабын бірден таптым.", 2: "1) Қысқасы, біз ертең киноға барамыз. 2) Сен міндетті түрде кел. 3) Жалпы, мен бұл фильмді көрмедім.", 3: "Маған бәрібір. Айырмашылығы жоқ. Қайсысын таңдасаң да, келісемін.", 4: "Бұл орындық өте ыңғайлы. Мен оны кездейсоқ таптым. Ертең міндетті түрде келемін." };
+  [[1,10,9],[2,10,8],[3,7,9],[4,10,10],[5,0,21]].forEach(([d, a, ts]) =>
     db.subs.push({ id: "show_" + d, sid: sh.id, name: sh.name, cls: sh.cls, day: d, a, ts, text: shText[d] || "", purity: 100, at: Date.now() }));
-  db.subs.push({ id: "show_10", sid: sh.id, name: sh.name, cls: sh.cls, day: 10, a: 10, ts: null, text: "«Ит өлген жер» — өте алыс жер деген сөз. Мысалы: Короче, атамның ауылы ит өлген жерде, вообще жету қиын.", purity: 88, at: Date.now() });
+  db.subs.push({ id: "show_6", sid: sh.id, name: sh.name, cls: sh.cls, day: 6, a: 10, ts: null, text: "Біздің мектепте бәрі қазақша сөйлейді. Үзілісте де, сабақта да таза сөйлейміз. Короче, бізде тіл тазалығы — бірінші орында.", purity: 92, at: Date.now() });
 }
 
 async function api(action, d = {}){
