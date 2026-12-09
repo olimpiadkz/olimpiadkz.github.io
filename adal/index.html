@@ -314,6 +314,24 @@ footer .femb{width:30px;flex:none}
 .bank .bi h4{font-size:15.5px;font-weight:600}
 .bank .bi p{font-size:13.5px;color:var(--muted)}
 
+/* Карточкаларды басып шығару */
+#printArea{display:none}
+@media print{
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block}
+  @page{size:A4;margin:10mm}
+}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pcard{border:1px dashed #9aa3b2;padding:7mm 8mm;height:68mm;break-inside:avoid;font-family:var(--body);color:#0b0d12;display:flex;flex-direction:column;gap:2mm}
+.pcard .t{display:flex;align-items:center;gap:3mm;font:700 13pt var(--head)}
+.pcard .t i{display:inline-flex;gap:1mm;background:#0b0d12;padding:1.2mm 1.5mm;border-radius:2mm}
+.pcard .t i b{width:2.2mm;height:2.2mm;border-radius:50%}
+.pcard .u{font-size:10pt;color:#555}
+.pcard dl{display:grid;grid-template-columns:auto 1fr;gap:1.5mm 4mm;margin-top:2mm;font-size:12pt}
+.pcard dt{color:#555}.pcard dd{font-weight:700}
+.pcard dd.pin{font:800 18pt var(--head);letter-spacing:2px}
+.pcard small{margin-top:auto;font-size:8.5pt;color:#555;line-height:1.35}
+
 /* Футер */
 footer{background:var(--night);color:#8d95a6;font-size:14.5px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:56px;padding-bottom:28px}
@@ -371,6 +389,8 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app = $("#app");
+const normName = v => String(v||"").replace(/\s+/g," ").trim();
+const normCls = v => String(v||"").replace(/[\s"«»\-]/g,"").toUpperCase();
 const LS = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(_) { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} },
@@ -1002,11 +1022,11 @@ function pLogin(){
   $("#lf").addEventListener("submit", async e => {
     e.preventDefault(); const btn = $("#lf button"); btn.disabled = true;
     let r;
-    if (mode === "in") r = await api("login", { name:$("#ln").value.trim(), cls:$("#lc").value.trim().toUpperCase(), pin:$("#lp").value.trim() });
+    if (mode === "in") r = await api("login", { name:normName($("#ln").value), cls:normCls($("#lc").value), pin:$("#lp").value.trim() });
     else {
       const pin = $("#rp").value.trim();
       if (!/^\d{4}$/.test(pin)) { $("#le").textContent = "PIN 4 саннан тұруы керек."; btn.disabled=false; return; }
-      r = await api("register", { name:$("#rn").value.trim(), grade:$("#rg").value, letter:$("#rl").value.trim(), pin });
+      r = await api("register", { name:normName($("#rn").value), grade:$("#rg").value, letter:normCls($("#rl").value), pin });
     }
     btn.disabled = false;
     if (!r.ok) { $("#le").textContent = r.error || "Қате"; return; }
@@ -1286,9 +1306,65 @@ function tStudents(box){
     return { ...s, n:ws.length, avg: gr.length ? (gr.reduce((a,w)=>a+w.score,0)/gr.length) : null, open: ws.filter(w=>w.light!=="g").length,
       sv: TD.survey.filter(x=>x.sid===s.id).map(x=>x.phase==="pre"?"дейін":"кейін").join(", "), q: TD.quiz.filter(x=>x.sid===s.id).length };
   }).sort((a,b)=>a.cls.localeCompare(b.cls,"kk")||a.name.localeCompare(b.name,"kk"));
-  box.innerHTML = `<div class="card"><div class="tscroll"><table><thead><tr><th>Оқушы</th><th>Сынып</th><th class="n">Жұмыс</th><th class="n">Орташа баға</th><th class="n">ЖИ ашық айтқаны</th><th>Сауалнама</th><th class="n">Жағдаят</th></tr></thead><tbody>
+  box.innerHTML = `<div class="card" style="margin-bottom:16px"><h2 style="font-size:22px">Сыныпты тіркеу</h2>
+    <p class="muted" style="margin:4px 0 10px">Әр жолға бір оқушы: <b>Тегі Аты</b> немесе <b>Тегі Аты;PIN</b>. PIN жазылмаса, автоматты түрде жасалады. Оқушы кабинетке осы аты-жөнімен, сыныбымен және PIN-мен кіреді.</p>
+    <textarea id="bkList" style="min-height:160px" placeholder="Абишева Зара;4821&#10;Айткали Айбек;7305"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:10px">
+      <div><label class="lb" for="bkG" style="margin-top:0">Сынып</label><select id="bkG" style="width:auto">${[5,6,7,8,9,10,11].map(g=>`<option ${g===7?"selected":""}>${g}</option>`).join("")}</select></div>
+      <div><label class="lb" for="bkL" style="margin-top:0">Әрпі</label><input type="text" id="bkL" maxlength="2" style="width:80px" placeholder="Ә"></div>
+      <button class="btn" id="bkGo">Тіркеу</button>
+    </div>
+    <p class="muted small" id="bkProg" style="margin-top:10px"></p><div id="bkRes"></div></div>
+  <div class="card"><div class="tscroll"><table><thead><tr><th>Оқушы</th><th>Сынып</th><th class="n">Жұмыс</th><th class="n">Орташа баға</th><th class="n">ЖИ ашық айтқаны</th><th>Сауалнама</th><th class="n">Жағдаят</th></tr></thead><tbody>
     ${rows.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td class="n">${s.n}</td><td class="n">${s.avg==null?"–":s.avg.toFixed(1)}</td><td class="n">${s.open}</td><td>${s.sv||"–"}</td><td class="n">${s.q}/${QUIZ.length}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">Әзірге оқушы тіркелмеген.</td></tr>`}
   </tbody></table></div></div>`;
+  if (BULK) drawBulk();
+  $("#bkGo").addEventListener("click", async () => {
+    const grade = +$("#bkG").value, letter = normCls($("#bkL").value);
+    if (!letter) { $("#bkProg").textContent = "Сынып әрпін жазыңыз."; return; }
+    const lines = $("#bkList").value.split(/\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) { $("#bkProg").textContent = "Тізім бос."; return; }
+    const btn = $("#bkGo"); btn.disabled = true; BULK = [];
+    for (let i = 0; i < lines.length; i++) {
+      const [rawName, rawPin] = lines[i].split(/[;\t]/);
+      const name = normName(rawName), pin = /^\d{4}$/.test((rawPin||"").trim()) ? rawPin.trim() : genPin();
+      $("#bkProg").textContent = `Тіркелуде: ${i+1} / ${lines.length} — ${name}`;
+      if (name.length < 2) { BULK.push({ name, cls:grade+letter, pin, ok:false, err:"Аты жазылмаған" }); continue; }
+      const r = await api("register", { name, grade, letter, pin });
+      BULK.push({ name, cls:grade+letter, pin, ok:!!r.ok, err:r.ok ? "" : (r.error||"Қате") });
+    }
+    btn.disabled = false;
+    const okN = BULK.filter(b=>b.ok).length;
+    $("#bkProg").textContent = `Дайын: ${okN} оқушы тіркелді${BULK.length-okN ? `, ${BULK.length-okN} қате` : ""}. Кестені сақтап алыңыз: PIN-дер қайта көрсетілмейді.`;
+    drawBulk();
+  });
+}
+let BULK = null;
+const genPin = () => { const a = new Uint32Array(1); let p;
+  do { crypto.getRandomValues(a); p = String(1000 + a[0] % 9000); } while (/^(\d)\1{3}$/.test(p) || "0123456789".includes(p) || "9876543210".includes(p)); return p; };
+function drawBulk(){
+  const box = $("#bkRes"); if (!box || !BULK) return;
+  box.innerHTML = `<div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Аты-жөні (логин)</th><th>Сынып</th><th class="n">PIN</th><th>Күйі</th></tr></thead><tbody>
+    ${BULK.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.cls)}</td><td class="n"><b>${esc(b.pin)}</b></td><td>${b.ok?'<span class="pill ok">Тіркелді</span>':`<span class="pill bad">${esc(b.err)}</span>`}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="cta" style="margin-top:12px"><button class="btn sm" id="bkPrint">Карточкаларды басып шығару</button><button class="btn ghost sm" id="bkCsv">CSV жүктеу</button><button class="btn ghost sm" id="bkCopy">Кестені көшіру</button></div>`;
+  const ok = BULK.filter(b=>b.ok);
+  const tbl = () => [["Аты-жөні (логин)","Сынып","PIN"], ...ok.map(b=>[b.name,b.cls,b.pin])];
+  $("#bkCopy").addEventListener("click", () => copyText(tbl().map(r=>r.join("\t")).join("\n")));
+  $("#bkCsv").addEventListener("click", () => {
+    const csv = "\ufeff" + tbl().map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = `logins-${(ok[0]||{}).cls||"synyp"}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("#bkPrint").addEventListener("click", () => {
+    let pa = $("#printArea"); if (!pa) { pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
+    const url = location.origin + location.pathname;
+    pa.innerHTML = `<div class="pcards">${ok.map(b=>`<div class="pcard"><div class="t"><i><b style="background:#1fb45a"></b><b style="background:#f5a524"></b><b style="background:#ec4436"></b></i>Ар ілімі · оқушы кабинеті</div>
+      <div class="u">${esc(url)}</div>
+      <dl><dt>Аты-жөні</dt><dd>${esc(b.name)}</dd><dt>Сынып</dt><dd>${esc(b.cls)}</dd><dt>PIN</dt><dd class="pin">${esc(b.pin)}</dd></dl>
+      <small>Сайтқа кіріп, «Оқушы кабинеті» → «Кіру» бетінде осы деректерді жазыңыз. PIN-ді ешкімге айтпаңыз.</small></div>`).join("")}</div>`;
+    document.body.classList.add("printing");
+    setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("printing"), 500); }, 100);
+  });
 }
 
 function tStats(box){
