@@ -6,6 +6,7 @@
 <title>Ар ілімі — адал сөз алаңы</title>
 <meta name="description" content="Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыру платформасы: ЖИ-бағдаршам, ашық баға, әдеби кейстер, оқушы және мұғалім панелі.">
 <meta name="theme-color" content="#07090d">
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -119,7 +120,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hero .wrap,.hero .hstats{position:relative;z-index:1}
 .hero .wrap{pointer-events:none}
 .hero .wrap>div:first-child,.legend,.caption{pointer-events:auto}
-.hero h1 span{background:linear-gradient(90deg,#3ee08a 0%,#ffc04a 50%,#ff6a55 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{color:#e8b75a}
 .bgcv{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
 main,footer{position:relative;z-index:1}
 .rv{opacity:0;transform:perspective(1000px) rotateX(16deg) translateY(44px) scale(.97);transform-origin:50% 100%;transition:opacity .8s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
@@ -168,6 +169,16 @@ main,footer{position:relative;z-index:1}
 footer #fSchool{display:flex;align-items:center;gap:10px}
 footer .femb{width:30px;flex:none}
 @media(max-width:900px){.gym .gymg{grid-template-columns:minmax(0,1fr);gap:56px}.photo .emb{width:90px;right:10px;bottom:-30px}}
+
+/* Автордан */
+.author-note{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px;margin:0 auto;text-align:left}
+.author-note blockquote{font-family:var(--serif);font-size:clamp(21px,2.4vw,28px);line-height:1.5;color:var(--ink);font-weight:500;border-left:3px solid var(--y);padding-left:28px}
+.author-note .sign{display:flex;align-items:center;gap:14px;margin-top:26px;padding-left:31px}
+.author-note .sign .femb{width:44px;flex:none}
+.author-note .sign b{display:block;font-family:var(--head);font-size:17px}
+.author-note .sign span{color:var(--muted);font-size:14.5px}
+.author-note .sign .sig{font-family:var(--serif);font-style:italic;font-size:30px;color:#8a6d12;margin-left:auto;transform:rotate(-4deg)}
+@media(max-width:620px){.author-note blockquote{padding-left:18px}.author-note .sign{padding-left:21px;flex-wrap:wrap}.author-note .sig{margin-left:0}}
 
 /* Әдістеме: 3D қадамдар */
 .how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
@@ -832,6 +843,12 @@ function pHome(){
       <div class="gchips"><span>5–9 сыныптар</span><span>Қазақ тілі мен әдебиеті</span><span>2026–2027 оқу жылы</span></div>
     </div>
   </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="author-note rv">
+    <span class="kicker"><i></i>Автордан</span>
+    <blockquote>Мен оқушыларыма тыйым салудан гөрі сенім артуды таңдадым. Жасанды интеллект кез келген мәтінді жазып береді, бірақ өз ойыңды айтуға батылдық пен адалдықты ешбір құрал бермейді. Бұл платформа сол батылдықты әр сабақта, әр жазба жұмысында қалыптастыруға арналған.</blockquote>
+    <div class="sign"><span class="femb" aria-hidden="true">${EMBLEM}</span><div><b>Алсай Мәулен Нұрқатұлы</b><span>Қазақ тілі мен әдебиеті пәнінің мұғалімі, «Жаңа ғасыр» №175 гимназия</span></div><span class="sig" aria-hidden="true">М. Алсай</span></div>
+  </div></div></section>
 
   <section class="sec"><div class="wrap how">
     <div class="sticky">
