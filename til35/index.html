@@ -355,7 +355,7 @@ const CONFIG = {
   school: "А.Байтұрсынұлы атындағы №139 мектеп-гимназия",
   activeShare: 0.5,          // «белсенді» оқушы: ашылған күндердің кемінде 50%-ын орындаған
   winShare: 0.8,             // жеңу шарты: сыныптың 80%-ы белсенді
-  demoOpen: 6,               // демо режимде ашық күндер саны (?demo=1)
+  demoOpen: 35,              // демо режимде ашық күндер саны (?demo=1)
 };
 /* ========================================== */
 
@@ -578,7 +578,7 @@ function seedDemo(db){
   const used = new Set();
   const fullName = () => { for(;;){ const g = rnd() < .52; const n = `${pick(sur)}${g ? "а" : ""} ${pick(g ? girls : boys)}`; if (!used.has(n)){ used.add(n); return n; } } };
   const classes = [["5А",9],["5Ә",8],["5Б",8],["6А",9],["6Б",8],["7А",9],["7Б",8],["8А",9],["8Ә",8],["9А",8],["9Б",8],["9В",7]];
-  const days = Math.min(6, openDays());
+  const days = 6; // үлгі оқушылар 1–6 күндерді орындаған
   classes.forEach(([cls, n]) => {
     const grade = parseInt(cls), lg = league(grade), skill = .6 + rnd() * .35;
     for (let i = 0; i < n; i++){
@@ -1142,7 +1142,7 @@ async function pTeacher(){
   }
   let tab = "queue";
   const shell = inner => `<div class="page"><div class="wrap" style="max-width:900px"><h1>Мұғалім кабинеті</h1>
-    <div class="tabs"><button data-t="queue" class="${tab==="queue"?"on":""}">Тексеру кезегі</button><button data-t="team" class="${tab==="team"?"on":""}">Командалық ұпай</button><button id="tOut">Шығу</button></div>${inner}</div></div>`;
+    <div class="tabs"><button data-t="queue" class="${tab==="queue"?"on":""}">Тексеру кезегі</button><button data-t="team" class="${tab==="team"?"on":""}">Командалық ұпай</button><button data-t="all" class="${tab==="all"?"on":""}">Барлық тапсырма</button><button id="tOut">Шығу</button></div>${inner}</div></div>`;
   const bind = () => { $$(".tabs [data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); }); $("#tOut").onclick = () => { sessionStorage.removeItem(K+"t"); pTeacher(); }; };
   async function draw(){
     if (tab === "queue"){
@@ -1172,6 +1172,22 @@ async function pTeacher(){
           const r = await api("t_grade", { tkey, id, crit }); if (r.ok){ toast(`Сақталды: ${crit.reduce((a,b)=>a+b,0)} ұпай`); card.remove(); } else toast("Қате");
         };
       });
+    } else if (tab === "all"){
+      // Мұғалімге: 35 күннің бәрі, тест жауаптарымен (оқушыларға көрінбейді, күндердің ашылуына әсер етпейді)
+      app.innerHTML = shell(`<p class="muted">35 күннің барлық тапсырмасы. Тесттің дұрыс жауабы жасылмен белгіленген.</p>` + WEEKS.map(w => `
+        <div class="wk" style="--c:${w.color};margin-top:22px"><h2 style="color:${w.color}">${w.n}-апта. ${esc(w.title)}</h2>
+        <div class="card" style="margin:10px 0;border:2px dashed ${w.color};box-shadow:none"><b>🤝 Командалық тапсырма (50 ұпай):</b> ${esc(w.team)}</div>
+        ${DAYS.filter(T => weekOf(T.d) === w.n).map(T => {
+          const sp = T.t === "speak", audio = sp || T.mode === "audio";
+          return `<details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:800">
+            <span class="pill" style="background:${w.color};color:#fff">${T.d}-күн</span> ${esc(T.title)}
+            <span class="muted" style="font-size:13px">· ${dayDate(T.d)} · ${sp ? "🎤 Сөйлеу · 25 ұпай" : "📝 Күнделікті · 20 ұпай"}${audio ? " · аудио" : ""}${T.sec ? ` · ${T.sec} сек` : ""}</span></summary>
+            ${T.quiz ? `<div style="margin-top:10px"><b>1-бөлім · Тест (10 ұпай)</b>${T.quiz.map((qq, qi) => `<div class="quiz-q">${qi+1}. ${esc(qq.q)}</div>
+              <div class="opts">${qq.o.map((o, oi) => `<div class="opt${oi === 0 ? " right" : ""}" style="cursor:default;animation:none">${esc(o)}${oi === 0 ? " ✓" : ""}</div>`).join("")}</div>`).join("")}</div>` : ""}
+            <div style="margin-top:12px"><b>${sp ? "Сөйлеу тапсырмасы (25 ұпай)" : "2-бөлім · " + (audio ? "Аудио" : "Жазба") + " (10 ұпай, мұғалім)"}</b>
+            <div class="taskbox">${esc(T.task)}</div></div></details>`;
+        }).join("")}</div>`).join(""));
+      bind();
     } else {
       const r = await api("t_classes", { tkey });
       app.innerHTML = shell(`<div class="card"><p class="muted">Аптасына бір командалық тапсырма — 50 ұпайға дейін (баламаны табу 20, сөйлем 10, шығармашылық 10, белсенділік 10). Ұпай сыныптың әр оқушысына қосылады.</p>
