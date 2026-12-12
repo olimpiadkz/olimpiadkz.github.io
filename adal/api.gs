@@ -92,31 +92,136 @@ function workOut_(w) {
 
 /* ---------- БЖБ / ТЖБ ---------- */
 function json_(v, d) { try { return v === '' || v == null ? d : JSON.parse(v); } catch (e) { return d; } }
-// Мұғалім құрастырған сұрақтарды тазалау: mc — таңдау (o нұсқалар, c дұрыс индекс), open — ашық жауап
-function cleanItems_(items) {
-  return (Array.isArray(items) ? items : []).slice(0, 40).map(it => {
-    const t = it && it.t === 'open' ? 'open' : 'mc';
-    const o = { t: t, q: String(it.q || '').trim().slice(0, 1500), p: Math.max(1, Math.min(20, Math.round(+it.p || 1))) };
-    if (t === 'mc') { o.o = (Array.isArray(it.o) ? it.o : []).slice(0, 6).map(x => String(x || '').trim().slice(0, 400)); o.c = Math.max(0, Math.min(o.o.length - 1, Math.round(+it.c || 0))); }
-    else o.d = String(it.d || '').trim().slice(0, 800); // дескриптор (тек мұғалімге)
-    return o;
-  }).filter(o => o.q && (o.t === 'open' || o.o.filter(Boolean).length >= 2));
+/* XCORE:BEGIN — БЖБ/ТЖБ тапсырмаларының ядросы. Бұл блок index.html пен api.gs-те бірдей болуы керек. */
+// Тапсырма түрлері: mc — бір дұрыс жауап; multi — бірнеше дұрыс жауап; tf — дұрыс/бұрыс; match — сәйкестендіру;
+// order — ретке келтіру; fill — бос орынды толтыру; short — қысқа жауап; open — ашық жауап/эссе (мұғалім бағалайды); info — мәтін (балсыз)
+var XTYPES = { mc: 'Тест: бір дұрыс жауап', multi: 'Тест: бірнеше дұрыс жауап', tf: 'Дұрыс / бұрыс', match: 'Сәйкестендіру', order: 'Ретке келтіру',
+  fill: 'Бос орынды толтыру', short: 'Қысқа жауап', open: 'Ашық жауап / эссе', info: 'Мәтін (оқуға, балсыз)' };
+function xStr_(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+function xArr_(v, n) { return Array.isArray(v) ? v.slice(0, n) : []; }
+function xNorm(s) { return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/[«»"'`.,!?;:()\[\]–—-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+// «Абай [Құнанбайұлы|Құнанбаев] 1845 жылы туған» → мәтін бөліктері мен әр бос орынның дұрыс нұсқалары
+function xGaps(g) {
+  var s = String(g || ''), parts = [], ans = [], last = 0, re = /\[([^\]]*)\]/g, m;
+  while ((m = re.exec(s))) { parts.push(s.slice(last, m.index)); ans.push(m[1].split('|').map(function (x) { return x.trim(); }).filter(Boolean)); last = m.index + m[0].length; }
+  parts.push(s.slice(last));
+  return { parts: parts, ans: ans };
 }
+function xIsAuto(it) { return !!it && it.t !== 'open' && it.t !== 'info'; }
+function xUnits(it) {
+  switch (it.t) {
+    case 'multi': return (it.c || []).length || 1;
+    case 'tf': return (it.s || []).length || 1;
+    case 'match': return (it.l || []).length || 1;
+    case 'order': return (it.o || []).length || 1;
+    case 'fill': return xGaps(it.g).ans.length || 1;
+    default: return 1;
+  }
+}
+// Мұғалім жіберген тапсырманы тазалау
+function xClean(it) {
+  it = it || {};
+  var t = XTYPES[it.t] ? it.t : 'mc', o = { t: t, q: xStr_(it.q, 2000) };
+  o.p = t === 'info' ? 0 : Math.max(1, Math.min(30, Math.round(+it.p || 1)));
+  if (t === 'mc' || t === 'multi') {
+    o.o = xArr_(it.o, 8).map(function (x) { return xStr_(x, 400); });
+    if (t === 'mc') o.c = Math.max(0, Math.min(o.o.length - 1, Math.round(+it.c || 0)));
+    else o.c = xArr_(it.c, 8).map(Number).filter(function (j, k, a) { return j >= 0 && j < o.o.length && a.indexOf(j) === k; }).sort();
+  } else if (t === 'tf') o.s = xArr_(it.s, 15).map(function (x) { return { x: xStr_(x && x.x, 400), v: !!(x && x.v) }; }).filter(function (x) { return x.x; });
+  else if (t === 'match') { o.l = xArr_(it.l, 12).map(function (x) { return xStr_(x, 300); }); var rr = xArr_(it.r, 15).map(function (x) { return xStr_(x, 300); }); o.r = rr.slice(0, o.l.length).concat(rr.slice(o.l.length).filter(Boolean)); }
+  else if (t === 'order') o.o = xArr_(it.o, 12).map(function (x) { return xStr_(x, 300); }).filter(Boolean);
+  else if (t === 'fill') o.g = xStr_(it.g, 3000);
+  else if (t === 'short') o.a = xArr_(it.a, 10).map(function (x) { return xStr_(x, 200); }).filter(Boolean);
+  else if (t === 'open') o.d = xStr_(it.d, 1500);
+  else if (t === 'info') o.x = xStr_(it.x, 8000);
+  return o;
+}
+// Тапсырма толық па (сақтау алдында тексеру). Қате болса — мәтін, болмаса — ''
+function xBad(it) {
+  if (it.t === 'info') return it.x ? '' : 'мәтінді жазыңыз';
+  if (!it.q) return 'тапсырманың мәтінін жазыңыз';
+  if (it.t === 'mc') return it.o.filter(Boolean).length >= 2 && it.o[it.c] ? '' : 'кемінде екі нұсқа жазып, дұрыс жауапты белгілеңіз';
+  if (it.t === 'multi') return it.o.filter(Boolean).length >= 3 && it.c.length >= 1 && it.c.every(function (j) { return it.o[j]; }) ? '' : 'кемінде үш нұсқа жазып, дұрыс жауаптарды белгілеңіз';
+  if (it.t === 'tf') return it.s.length >= 2 ? '' : 'кемінде екі тұжырым жазыңыз';
+  if (it.t === 'match') return it.l.length >= 2 && it.l.every(Boolean) && it.r.length >= it.l.length && it.r.slice(0, it.l.length).every(Boolean) ? '' : 'кемінде екі жұп толтырыңыз';
+  if (it.t === 'order') return it.o.length >= 3 ? '' : 'кемінде үш бөлік жазыңыз';
+  if (it.t === 'fill') return xGaps(it.g).ans.filter(function (a) { return a.length; }).length === xGaps(it.g).ans.length && xGaps(it.g).ans.length ? '' : 'мәтінге [жауап] түрінде кемінде бір бос орын қойыңыз';
+  if (it.t === 'short') return it.a.length ? '' : 'дұрыс жауапты жазыңыз';
+  return '';
+}
+// Тұрақты араластыру (бір жұмыс үшін барлық оқушыда бірдей)
+function xShuffle(n, seed) {
+  var h = 2166136261, s = String(seed), i, k = [];
+  for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  for (i = 0; i < n; i++) k.push(i);
+  for (i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; var j = h % (i + 1), t = k[i]; k[i] = k[j]; k[j] = t; }
+  if (n > 1 && k.every(function (v, idx) { return v === idx; })) k.push(k.shift());
+  return k;
+}
+// Оқушыға жіберілетін нұсқа: дұрыс жауаптар, дескриптор жасырылады
+function xPubItem(it, i) {
+  var o = { t: it.t, q: it.q, p: it.p };
+  if (it.t === 'mc') o.o = it.o;
+  else if (it.t === 'multi') { o.o = it.o; o.n = it.c.length; }
+  else if (it.t === 'tf') o.s = it.s.map(function (x) { return x.x; });
+  else if (it.t === 'match') { o.l = it.l; o.r = xShuffle(it.r.length, it.q + i + it.r.join('|')).map(function (k) { return { k: k, x: it.r[k] }; }); }
+  else if (it.t === 'order') o.o = xShuffle(it.o.length, it.q + i + it.o.join('|')).map(function (k) { return { k: k, x: it.o[k] }; });
+  else if (it.t === 'fill') o.g = xGaps(it.g).parts;
+  else if (it.t === 'info') o.x = it.x;
+  return o;
+}
+function xR(v) { return Math.round(v * 2) / 2; }
+// Бір тапсырманың автоматты балы (open/info үшін 0)
+function xScore(it, a) {
+  if (!xIsAuto(it) || a === null || a === undefined || a === '') return 0;
+  var p = +it.p || 0, n = xUnits(it), k = 0, i;
+  switch (it.t) {
+    case 'mc': return +a === +it.c ? p : 0;
+    case 'short': return it.a.some(function (v) { return xNorm(v) === xNorm(a); }) ? p : 0;
+    case 'multi':
+      if (!Array.isArray(a)) return 0;
+      var right = a.filter(function (j) { return it.c.indexOf(+j) >= 0; }).length, wrong = a.length - right;
+      return xR(p * Math.max(0, right - wrong) / n);
+    case 'tf': if (!Array.isArray(a)) return 0; for (i = 0; i < it.s.length; i++) if (a[i] !== null && a[i] !== undefined && !!a[i] === it.s[i].v) k++; return xR(p * k / n);
+    case 'match': if (!Array.isArray(a)) return 0; for (i = 0; i < it.l.length; i++) if (a[i] !== null && a[i] !== undefined && +a[i] === i) k++; return xR(p * k / n);
+    case 'order': if (!Array.isArray(a)) return 0; for (i = 0; i < it.o.length; i++) if (+a[i] === i) k++; return xR(p * k / n);
+    case 'fill':
+      if (!Array.isArray(a)) return 0;
+      var g = xGaps(it.g).ans;
+      for (i = 0; i < g.length; i++) if (g[i].some(function (v) { return xNorm(v) === xNorm(a[i]); })) k++;
+      return xR(p * k / n);
+  }
+  return 0;
+}
+function xMaxOf(items) { return (items || []).reduce(function (s, it) { return s + (it.t === 'info' ? 0 : +it.p || 0); }, 0); }
+function xAutoMaxOf(items) { return (items || []).reduce(function (s, it) { return s + (xIsAuto(it) ? +it.p || 0 : 0); }, 0); }
+function xAutoOf(items, ans) { return xR((items || []).reduce(function (s, it, i) { return s + xScore(it, (ans || [])[i]); }, 0)); }
+function xHasOpen(items) { return (items || []).some(function (it) { return it.t === 'open'; }); }
+// Оқушы жауабын тазалау (сан, мәтін немесе тізім)
+function xAnsClean(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'number' || typeof v === 'boolean') return v;
+  if (Array.isArray(v)) return v.slice(0, 30).map(function (x) { return x === null || x === undefined ? null : typeof x === 'number' || typeof x === 'boolean' ? x : String(x).slice(0, 300); });
+  return String(v).slice(0, 6000);
+}
+function xAnswered(v) { return v !== null && v !== undefined && v !== '' && !(Array.isArray(v) && !v.some(function (x) { return x !== null && x !== undefined && x !== ''; })); }
+/* XCORE:END */
+function cleanItems_(items) { return (Array.isArray(items) ? items : []).slice(0, 60).map(xClean); }
 function examFull_(x) {
   return { id: x.id, kind: x.kind, title: x.title, subject: x.subject, grade: +x.grade || 0, letter: x.letter, minutes: +x.minutes || 40, open: !!+x.open, items: json_(x.items, []), created: ts_(x.created) };
 }
 // Оқушыға дұрыс жауаптар мен дескрипторлар берілмейді
 function examPub_(x) {
   const e = examFull_(x);
-  e.items = e.items.map(it => it.t === 'mc' ? { t: 'mc', q: it.q, o: it.o, p: it.p } : { t: 'open', q: it.q, p: it.p });
+  e.items = e.items.map(function (it, i) { return xPubItem(xClean(it), i); });
   return e;
 }
-function maxPts_(items) { return items.reduce((a, it) => a + (+it.p || 0), 0); }
-function autoPts_(items, ans) { return items.reduce((a, it, i) => a + (it.t === 'mc' && ans[i] !== null && ans[i] !== undefined && ans[i] !== '' && +ans[i] === +it.c ? +it.p : 0), 0); }
+function maxPts_(items) { return xMaxOf(items); }
+function autoPts_(items, ans) { return xAutoOf(items.map(xClean), ans); }
 function attOut_(a, full) {
   const o = { id: a.id, eid: a.eid, sid: a.sid, name: a.name, cls: a.cls, auto: +a.auto || 0, score: a.score === '' ? null : +a.score, max: +a.max || 0, status: a.status,
     leaves: +a.leaves || 0, away: !!+a.away, start: ts_(a.start), last: ts_(a.last), end: ts_(a.end), ev: json_(a.ev, []) };
-  const ans = json_(a.ans, []); o.answered = ans.filter(x => x !== null && x !== '' && x !== undefined).length;
+  const ans = json_(a.ans, []); o.answered = ans.filter(xAnswered).length;
   if (full) { o.ans = ans; o.man = json_(a.man, []); }
   return o;
 }
@@ -163,7 +268,7 @@ function handle_(d) {
       const atts = rows_('attempts').filter(a => a.sid === st.id);
       const exams = rows_('exams').filter(x => classOk_(x, st) && (+x.open || atts.some(a => a.eid === x.id))).map(x => {
         const e = examPub_(x), a = atts.find(y => y.eid === x.id);
-        return { id: e.id, kind: e.kind, title: e.title, subject: e.subject, minutes: e.minutes, open: e.open, n: e.items.length, max: maxPts_(e.items),
+        return { id: e.id, kind: e.kind, title: e.title, subject: e.subject, minutes: e.minutes, open: e.open, n: e.items.filter(it => it.t !== 'info').length, max: maxPts_(e.items), amax: xAutoMaxOf(e.items),
           att: a ? { id: a.id, status: a.status, auto: +a.auto || 0, score: a.score === '' ? null : +a.score, leaves: +a.leaves || 0 } : null };
       });
       return { ok: true, me: { name: st.name, cls: st.cls, grade: +st.grade }, tasks: tasks, works: works, phase: ph, surveyDone: surveyDone, quiz: quiz, exams: exams };
@@ -220,7 +325,7 @@ function handle_(d) {
       const x = rows_('exams').find(e => e.id === a.eid);
       if (a.status !== 'active') return { ok: true, done: true };
       const n = json_(x && x.items, []).length;
-      const ans = (Array.isArray(d.ans) ? d.ans : []).slice(0, n).map(v => v === null || v === undefined ? null : typeof v === 'number' ? v : clean(v, 3000));
+      const ans = (Array.isArray(d.ans) ? d.ans : []).slice(0, n).map(xAnsClean);
       setAtt_(a, { ans: JSON.stringify(ans), last: new Date() });
       return { ok: true, open: !!(x && +x.open), now: Date.now() };
     }
@@ -244,10 +349,10 @@ function handle_(d) {
       const a = myAtt_(st, d.aid); if (!a) return { ok: false, error: 'Жұмыс табылмады.' };
       if (a.status !== 'active') return { ok: true, auto: +a.auto || 0, max: +a.max || 0 };
       const x = rows_('exams').find(e => e.id === a.eid), items = json_(x && x.items, []);
-      const ans = (Array.isArray(d.ans) ? d.ans : json_(a.ans, [])).slice(0, items.length).map(v => v === null || v === undefined ? null : typeof v === 'number' ? v : clean(v, 3000));
-      const auto = autoPts_(items, ans), hasOpen = items.some(it => it.t === 'open');
+      const ans = (Array.isArray(d.ans) ? d.ans : json_(a.ans, [])).slice(0, items.length).map(xAnsClean);
+      const auto = autoPts_(items, ans), hasOpen = xHasOpen(items);
       setAtt_(a, { ans: JSON.stringify(ans), auto: auto, score: hasOpen ? '' : auto, status: hasOpen ? 'done' : 'graded', away: 0, last: new Date(), end: new Date() });
-      return { ok: true, auto: auto, max: maxPts_(items), hasOpen: hasOpen };
+      return { ok: true, auto: auto, max: maxPts_(items), amax: xAutoMaxOf(items), hasOpen: hasOpen };
     }
     case 't_login': {
       const pin = P().getProperty('TEACHER_PIN');
@@ -275,6 +380,9 @@ function handle_(d) {
       const x = d.exam || {}, title = clean(x.title, 160), items = cleanItems_(x.items);
       if (title.length < 3) return { ok: false, error: 'Жұмыстың атауын жазыңыз.' };
       if (!items.length) return { ok: false, error: 'Кемінде бір сұрақ қосыңыз.' };
+      const bad = items.findIndex(it => xBad(it));
+      if (bad >= 0) return { ok: false, error: (bad + 1) + '-тапсырма: ' + xBad(items[bad]) + '.' };
+      if (!xMaxOf(items)) return { ok: false, error: 'Балды тапсырмаларға бөліңіз.' };
       const old = x.id ? rows_('exams').find(e => e.id === x.id) : null;
       const row = [old ? old.id : 'x' + Date.now(), x.kind === 'ТЖБ' ? 'ТЖБ' : 'БЖБ', title, clean(x.subject, 60), Math.max(0, Math.min(11, +x.grade || 0)), clean(x.letter, 2).toUpperCase(),
         Math.max(5, Math.min(180, Math.round(+x.minutes || 40))), old ? +old.open || 0 : 0, JSON.stringify(items), old ? old.created : new Date()];
@@ -297,9 +405,9 @@ function handle_(d) {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
       const a = rows_('attempts').find(y => y.id === d.aid); if (!a) return { ok: false, error: 'Жұмыс табылмады.' };
       const x = rows_('exams').find(e => e.id === a.eid), items = json_(x && x.items, []);
-      const man = items.map((it, i) => it.t === 'open' ? Math.max(0, Math.min(+it.p, Math.round(+((d.man || [])[i]) || 0))) : 0);
+      const man = items.map((it, i) => it.t === 'open' ? Math.max(0, Math.min(+it.p, xR(+((d.man || [])[i]) || 0))) : 0);
       const auto = autoPts_(items, json_(a.ans, []));
-      setAtt_(a, { man: JSON.stringify(man), auto: auto, score: auto + man.reduce((s, v) => s + v, 0), status: 'graded', max: maxPts_(items) });
+      setAtt_(a, { man: JSON.stringify(man), auto: auto, score: xR(auto + man.reduce((s, v) => s + v, 0)), status: 'graded', max: maxPts_(items) });
       return { ok: true };
     }
     case 't_x_reset': {

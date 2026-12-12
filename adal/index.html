@@ -373,6 +373,32 @@ body.t-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 @keyframes tflash{from{opacity:1}to{opacity:.15}}
 .xra{border-top:1px solid var(--line);padding:10px 0}
 .xres summary{cursor:pointer}
+.xkind{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:-6px 0 10px}
+.xhint{font-size:14px;color:var(--muted);margin-bottom:8px}.xhint.ok{color:#14753a;margin-top:6px}
+.xo.xm i{border-radius:6px}
+.xinfo{background:var(--mist);border-left:4px solid var(--gold)}.xinfo h3{font-size:18px;margin-bottom:8px}.xtext{white-space:pre-wrap;font-family:var(--serif);font-size:18px;line-height:1.6}
+.xtf{display:grid;gap:8px}.xtfr{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}
+.xtfr>span:first-child{flex:1 1 260px}.xtfb{display:flex;gap:6px}
+.xtfb button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:600 14px var(--body);cursor:pointer}
+.xtfb button.yes{background:#e7f7ec;border-color:var(--g);color:#14753a}.xtfb button.no{background:#fde9e7;border-color:var(--r);color:#9e2418}
+.xmt{display:grid;gap:12px}.xmr{background:var(--mist);border-radius:12px;padding:10px 12px}.xmr p{display:flex;gap:10px;margin:4px 0}
+.xmr i,.xn{font-style:normal;flex:none;font-weight:700;min-width:22px}
+.xmls{display:grid;gap:8px}.xml{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:600px){.xml{grid-template-columns:minmax(0,1fr)}}
+.xord{list-style:decimal;padding-left:26px;display:grid;gap:6px;margin-bottom:8px}.xord li{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.xord li{display:list-item}.xord li>span:first-child{display:inline}.xob{float:right;display:inline-flex;gap:4px;margin-left:8px}
+.xob button{width:36px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:700}.xob button:disabled{opacity:.3;cursor:default}
+.xfill{line-height:2.4;font-size:17px}.xfill input.xgap{display:inline-block;width:150px;max-width:60vw;min-height:36px;padding:4px 8px;margin:0 4px;border:0;border-bottom:2px solid var(--ink);border-radius:6px 6px 0 0;background:var(--mist);font:inherit;box-shadow:none;vertical-align:baseline}
+.xsh{max-width:420px}
+.xii{background:#fbf6ea}.xpair input[type=text]{flex:1;min-width:0}.xop input[type=text]{flex:1;min-width:0}
+.xbal{margin-top:14px}.xbalr{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:14.5px}
+.xbalr.ok{border-color:var(--g);background:#f2fbf5}.xbalr.bad{border-color:var(--y);background:#fff8ea}
+.xadd .btn{min-height:38px;padding:7px 14px;font-size:14px}
+.xbank{display:grid;gap:10px;margin-top:16px}.xbk{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.xbk h3{font-size:17px;margin:2px 0}
+.xrh{font-size:16px;margin:14px 0 4px}.xauto{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.xauto summary{cursor:pointer}
+.xok{color:#14753a;font-weight:800}.xno{color:var(--r);font-weight:800}
+.xdone{margin-top:10px;display:grid;gap:6px}
 .xra .txt{white-space:pre-wrap;background:var(--mist);border-radius:10px;padding:12px;font-size:15.5px;font-family:var(--serif)}
 @media print{
   body.printing>*:not(#printArea){display:none!important}
@@ -552,6 +578,120 @@ const BANK = [
 
 /* ================= ДЕМО СЕРВЕР (localStorage) ================= */
 const MAX = CRIT.map(c=>c[1]);
+/* XCORE:BEGIN — БЖБ/ТЖБ тапсырмаларының ядросы. Бұл блок index.html пен api.gs-те бірдей болуы керек. */
+// Тапсырма түрлері: mc — бір дұрыс жауап; multi — бірнеше дұрыс жауап; tf — дұрыс/бұрыс; match — сәйкестендіру;
+// order — ретке келтіру; fill — бос орынды толтыру; short — қысқа жауап; open — ашық жауап/эссе (мұғалім бағалайды); info — мәтін (балсыз)
+var XTYPES = { mc: 'Тест: бір дұрыс жауап', multi: 'Тест: бірнеше дұрыс жауап', tf: 'Дұрыс / бұрыс', match: 'Сәйкестендіру', order: 'Ретке келтіру',
+  fill: 'Бос орынды толтыру', short: 'Қысқа жауап', open: 'Ашық жауап / эссе', info: 'Мәтін (оқуға, балсыз)' };
+function xStr_(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+function xArr_(v, n) { return Array.isArray(v) ? v.slice(0, n) : []; }
+function xNorm(s) { return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/[«»"'`.,!?;:()\[\]–—-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+// «Абай [Құнанбайұлы|Құнанбаев] 1845 жылы туған» → мәтін бөліктері мен әр бос орынның дұрыс нұсқалары
+function xGaps(g) {
+  var s = String(g || ''), parts = [], ans = [], last = 0, re = /\[([^\]]*)\]/g, m;
+  while ((m = re.exec(s))) { parts.push(s.slice(last, m.index)); ans.push(m[1].split('|').map(function (x) { return x.trim(); }).filter(Boolean)); last = m.index + m[0].length; }
+  parts.push(s.slice(last));
+  return { parts: parts, ans: ans };
+}
+function xIsAuto(it) { return !!it && it.t !== 'open' && it.t !== 'info'; }
+function xUnits(it) {
+  switch (it.t) {
+    case 'multi': return (it.c || []).length || 1;
+    case 'tf': return (it.s || []).length || 1;
+    case 'match': return (it.l || []).length || 1;
+    case 'order': return (it.o || []).length || 1;
+    case 'fill': return xGaps(it.g).ans.length || 1;
+    default: return 1;
+  }
+}
+// Мұғалім жіберген тапсырманы тазалау
+function xClean(it) {
+  it = it || {};
+  var t = XTYPES[it.t] ? it.t : 'mc', o = { t: t, q: xStr_(it.q, 2000) };
+  o.p = t === 'info' ? 0 : Math.max(1, Math.min(30, Math.round(+it.p || 1)));
+  if (t === 'mc' || t === 'multi') {
+    o.o = xArr_(it.o, 8).map(function (x) { return xStr_(x, 400); });
+    if (t === 'mc') o.c = Math.max(0, Math.min(o.o.length - 1, Math.round(+it.c || 0)));
+    else o.c = xArr_(it.c, 8).map(Number).filter(function (j, k, a) { return j >= 0 && j < o.o.length && a.indexOf(j) === k; }).sort();
+  } else if (t === 'tf') o.s = xArr_(it.s, 15).map(function (x) { return { x: xStr_(x && x.x, 400), v: !!(x && x.v) }; }).filter(function (x) { return x.x; });
+  else if (t === 'match') { o.l = xArr_(it.l, 12).map(function (x) { return xStr_(x, 300); }); var rr = xArr_(it.r, 15).map(function (x) { return xStr_(x, 300); }); o.r = rr.slice(0, o.l.length).concat(rr.slice(o.l.length).filter(Boolean)); }
+  else if (t === 'order') o.o = xArr_(it.o, 12).map(function (x) { return xStr_(x, 300); }).filter(Boolean);
+  else if (t === 'fill') o.g = xStr_(it.g, 3000);
+  else if (t === 'short') o.a = xArr_(it.a, 10).map(function (x) { return xStr_(x, 200); }).filter(Boolean);
+  else if (t === 'open') o.d = xStr_(it.d, 1500);
+  else if (t === 'info') o.x = xStr_(it.x, 8000);
+  return o;
+}
+// Тапсырма толық па (сақтау алдында тексеру). Қате болса — мәтін, болмаса — ''
+function xBad(it) {
+  if (it.t === 'info') return it.x ? '' : 'мәтінді жазыңыз';
+  if (!it.q) return 'тапсырманың мәтінін жазыңыз';
+  if (it.t === 'mc') return it.o.filter(Boolean).length >= 2 && it.o[it.c] ? '' : 'кемінде екі нұсқа жазып, дұрыс жауапты белгілеңіз';
+  if (it.t === 'multi') return it.o.filter(Boolean).length >= 3 && it.c.length >= 1 && it.c.every(function (j) { return it.o[j]; }) ? '' : 'кемінде үш нұсқа жазып, дұрыс жауаптарды белгілеңіз';
+  if (it.t === 'tf') return it.s.length >= 2 ? '' : 'кемінде екі тұжырым жазыңыз';
+  if (it.t === 'match') return it.l.length >= 2 && it.l.every(Boolean) && it.r.length >= it.l.length && it.r.slice(0, it.l.length).every(Boolean) ? '' : 'кемінде екі жұп толтырыңыз';
+  if (it.t === 'order') return it.o.length >= 3 ? '' : 'кемінде үш бөлік жазыңыз';
+  if (it.t === 'fill') return xGaps(it.g).ans.filter(function (a) { return a.length; }).length === xGaps(it.g).ans.length && xGaps(it.g).ans.length ? '' : 'мәтінге [жауап] түрінде кемінде бір бос орын қойыңыз';
+  if (it.t === 'short') return it.a.length ? '' : 'дұрыс жауапты жазыңыз';
+  return '';
+}
+// Тұрақты араластыру (бір жұмыс үшін барлық оқушыда бірдей)
+function xShuffle(n, seed) {
+  var h = 2166136261, s = String(seed), i, k = [];
+  for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  for (i = 0; i < n; i++) k.push(i);
+  for (i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; var j = h % (i + 1), t = k[i]; k[i] = k[j]; k[j] = t; }
+  if (n > 1 && k.every(function (v, idx) { return v === idx; })) k.push(k.shift());
+  return k;
+}
+// Оқушыға жіберілетін нұсқа: дұрыс жауаптар, дескриптор жасырылады
+function xPubItem(it, i) {
+  var o = { t: it.t, q: it.q, p: it.p };
+  if (it.t === 'mc') o.o = it.o;
+  else if (it.t === 'multi') { o.o = it.o; o.n = it.c.length; }
+  else if (it.t === 'tf') o.s = it.s.map(function (x) { return x.x; });
+  else if (it.t === 'match') { o.l = it.l; o.r = xShuffle(it.r.length, it.q + i + it.r.join('|')).map(function (k) { return { k: k, x: it.r[k] }; }); }
+  else if (it.t === 'order') o.o = xShuffle(it.o.length, it.q + i + it.o.join('|')).map(function (k) { return { k: k, x: it.o[k] }; });
+  else if (it.t === 'fill') o.g = xGaps(it.g).parts;
+  else if (it.t === 'info') o.x = it.x;
+  return o;
+}
+function xR(v) { return Math.round(v * 2) / 2; }
+// Бір тапсырманың автоматты балы (open/info үшін 0)
+function xScore(it, a) {
+  if (!xIsAuto(it) || a === null || a === undefined || a === '') return 0;
+  var p = +it.p || 0, n = xUnits(it), k = 0, i;
+  switch (it.t) {
+    case 'mc': return +a === +it.c ? p : 0;
+    case 'short': return it.a.some(function (v) { return xNorm(v) === xNorm(a); }) ? p : 0;
+    case 'multi':
+      if (!Array.isArray(a)) return 0;
+      var right = a.filter(function (j) { return it.c.indexOf(+j) >= 0; }).length, wrong = a.length - right;
+      return xR(p * Math.max(0, right - wrong) / n);
+    case 'tf': if (!Array.isArray(a)) return 0; for (i = 0; i < it.s.length; i++) if (a[i] !== null && a[i] !== undefined && !!a[i] === it.s[i].v) k++; return xR(p * k / n);
+    case 'match': if (!Array.isArray(a)) return 0; for (i = 0; i < it.l.length; i++) if (a[i] !== null && a[i] !== undefined && +a[i] === i) k++; return xR(p * k / n);
+    case 'order': if (!Array.isArray(a)) return 0; for (i = 0; i < it.o.length; i++) if (+a[i] === i) k++; return xR(p * k / n);
+    case 'fill':
+      if (!Array.isArray(a)) return 0;
+      var g = xGaps(it.g).ans;
+      for (i = 0; i < g.length; i++) if (g[i].some(function (v) { return xNorm(v) === xNorm(a[i]); })) k++;
+      return xR(p * k / n);
+  }
+  return 0;
+}
+function xMaxOf(items) { return (items || []).reduce(function (s, it) { return s + (it.t === 'info' ? 0 : +it.p || 0); }, 0); }
+function xAutoMaxOf(items) { return (items || []).reduce(function (s, it) { return s + (xIsAuto(it) ? +it.p || 0 : 0); }, 0); }
+function xAutoOf(items, ans) { return xR((items || []).reduce(function (s, it, i) { return s + xScore(it, (ans || [])[i]); }, 0)); }
+function xHasOpen(items) { return (items || []).some(function (it) { return it.t === 'open'; }); }
+// Оқушы жауабын тазалау (сан, мәтін немесе тізім)
+function xAnsClean(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'number' || typeof v === 'boolean') return v;
+  if (Array.isArray(v)) return v.slice(0, 30).map(function (x) { return x === null || x === undefined ? null : typeof x === 'number' || typeof x === 'boolean' ? x : String(x).slice(0, 300); });
+  return String(v).slice(0, 6000);
+}
+function xAnswered(v) { return v !== null && v !== undefined && v !== '' && !(Array.isArray(v) && !v.some(function (x) { return x !== null && x !== undefined && x !== ''; })); }
+/* XCORE:END */
 const sum = a => (a||[]).reduce((x,y)=>x+(+y||0),0);
 const Mock = {
   db(){ let db = LS.get(K+"db", null); if (!db){ db = { phase:"pre", students:[], tasks:[], works:[], survey:[], quiz:[] }; LS.set(K+"db", db); } db.exams = db.exams || []; db.attempts = db.attempts || []; return db; },
@@ -560,9 +700,8 @@ const Mock = {
     const db = this.db();
     const me = () => db.students.find(s => s.token === d.token);
     const tOk = () => d.tkey === "demo";
-    const xMax = items => items.reduce((a,it)=>a+(+it.p||0),0);
-    const xAutoM = (items, ans) => items.reduce((a,it,i)=>a+(it.t==="mc" && ans[i]!==null && ans[i]!==undefined && +ans[i]===+it.c ? +it.p : 0),0);
-    const xPub = x => ({ ...x, items: x.items.map(it => it.t==="mc" ? { t:"mc", q:it.q, o:it.o, p:it.p } : { t:"open", q:it.q, p:it.p }) });
+    const xMax = xMaxOf, xAutoM = xAutoOf;
+    const xPub = x => ({ ...x, items: x.items.map((it,i) => xPubItem(xClean(it), i)) });
     const clsOk = (x, st) => (!x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === st.cls.replace(/^\d+/,""));
     const myAtt = st => db.attempts.find(a => a.id === d.aid && a.sid === st.id);
     switch(action){
@@ -585,7 +724,7 @@ const Mock = {
           works: db.works.filter(w => w.sid === st.id), phase: db.phase,
           surveyDone: db.survey.filter(s=>s.sid===st.id).map(s=>s.phase), quiz,
           exams: db.exams.filter(x => clsOk(x, st) && (x.open || db.attempts.some(a => a.eid===x.id && a.sid===st.id))).map(x => { const a = db.attempts.find(y => y.eid===x.id && y.sid===st.id);
-            return { id:x.id, kind:x.kind, title:x.title, subject:x.subject, minutes:x.minutes, open:!!x.open, n:x.items.length, max:xMax(x.items), att: a ? { id:a.id, status:a.status, auto:a.auto, score:a.score, leaves:a.leaves } : null }; }) };
+            return { id:x.id, kind:x.kind, title:x.title, subject:x.subject, minutes:x.minutes, open:!!x.open, n:x.items.filter(it=>it.t!=="info").length, max:xMax(x.items), amax:xAutoMaxOf(x.items), att: a ? { id:a.id, status:a.status, auto:a.auto, score:a.score, leaves:a.leaves } : null }; }) };
       }
       case "submit": {
         const st = me(); if (!st) return { ok:false, error:"AUTH" };
@@ -623,7 +762,7 @@ const Mock = {
         const a = myAtt(st); if (!a) return { ok:false, error:"Жұмыс табылмады." };
         if (a.status !== "active") return { ok:true, done:true };
         const x = db.exams.find(e => e.id === a.eid);
-        a.ans = (d.ans||[]).slice(0, x.items.length); a.last = Date.now(); this.save(db);
+        a.ans = (d.ans||[]).slice(0, x.items.length).map(xAnsClean); a.last = Date.now(); this.save(db);
         return { ok:true, open:!!x.open, now:Date.now() };
       }
       case "x_event": {
@@ -637,18 +776,21 @@ const Mock = {
         const st = me(); if (!st) return { ok:false, error:"AUTH" };
         const a = myAtt(st); if (!a) return { ok:false, error:"Жұмыс табылмады." };
         if (a.status !== "active") return { ok:true, auto:a.auto, max:a.max };
-        const x = db.exams.find(e => e.id === a.eid), hasOpen = x.items.some(it => it.t === "open");
-        a.ans = (d.ans||a.ans).slice(0, x.items.length); a.auto = xAutoM(x.items, a.ans); a.score = hasOpen ? null : a.auto; a.status = hasOpen ? "done" : "graded"; a.away = false; a.end = a.last = Date.now();
-        this.save(db); return { ok:true, auto:a.auto, max:xMax(x.items), hasOpen };
+        const x = db.exams.find(e => e.id === a.eid), hasOpen = xHasOpen(x.items);
+        a.ans = (d.ans||a.ans).slice(0, x.items.length).map(xAnsClean); a.auto = xAutoM(x.items, a.ans); a.score = hasOpen ? null : a.auto; a.status = hasOpen ? "done" : "graded"; a.away = false; a.end = a.last = Date.now();
+        this.save(db); return { ok:true, auto:a.auto, max:xMax(x.items), amax:xAutoMaxOf(x.items), hasOpen };
       }
       case "t_live": if (!tOk()) return { ok:false, error:"AUTH" };
-        return { ok:true, now:Date.now(), attempts: db.attempts.filter(a => a.eid === d.eid).map(({ans,man,...a}) => ({ ...a, answered:(ans||[]).filter(v => v!==null && v!=="").length })) };
+        return { ok:true, now:Date.now(), attempts: db.attempts.filter(a => a.eid === d.eid).map(({ans,man,...a}) => ({ ...a, answered:(ans||[]).filter(xAnswered).length })) };
       case "t_exam": {
         if (!tOk()) return { ok:false, error:"AUTH" };
         const x = d.exam || {}; if (!x.title || x.title.length < 3) return { ok:false, error:"Жұмыстың атауын жазыңыз." };
-        if (!(x.items||[]).length) return { ok:false, error:"Кемінде бір сұрақ қосыңыз." };
+        const items = (Array.isArray(x.items) ? x.items : []).slice(0, 60).map(xClean);
+        if (!items.length) return { ok:false, error:"Кемінде бір сұрақ қосыңыз." };
+        const bad = items.findIndex(it => xBad(it)); if (bad >= 0) return { ok:false, error:`${bad+1}-тапсырма: ${xBad(items[bad])}.` };
+        if (!xMaxOf(items)) return { ok:false, error:"Балды тапсырмаларға бөліңіз." };
         const old = x.id ? db.exams.find(e => e.id === x.id) : null;
-        const row = { id: old ? old.id : "x"+Date.now(), kind: x.kind === "ТЖБ" ? "ТЖБ" : "БЖБ", title:x.title, subject:x.subject||"", grade:+x.grade||0, letter:String(x.letter||"").toUpperCase(), minutes:Math.max(5, Math.min(180, +x.minutes||40)), open: old ? old.open : false, items:x.items, created: old ? old.created : Date.now() };
+        const row = { id: old ? old.id : "x"+Date.now(), kind: x.kind === "ТЖБ" ? "ТЖБ" : "БЖБ", title:x.title, subject:x.subject||"", grade:+x.grade||0, letter:String(x.letter||"").toUpperCase(), minutes:Math.max(5, Math.min(180, +x.minutes||40)), open: old ? old.open : false, items, created: old ? old.created : Date.now() };
         if (old) Object.assign(old, row); else db.exams.push(row);
         this.save(db); return { ok:true, id:row.id };
       }
@@ -658,8 +800,8 @@ const Mock = {
         if (!tOk()) return { ok:false };
         const a = db.attempts.find(y => y.id === d.aid); if (!a) return { ok:false, error:"Жұмыс табылмады." };
         const x = db.exams.find(e => e.id === a.eid);
-        a.man = x.items.map((it,i) => it.t === "open" ? Math.max(0, Math.min(it.p, +(d.man||[])[i]||0)) : 0);
-        a.auto = xAutoM(x.items, a.ans); a.score = a.auto + a.man.reduce((s,v)=>s+v,0); a.status = "graded"; this.save(db); return { ok:true };
+        a.man = x.items.map((it,i) => it.t === "open" ? Math.max(0, Math.min(it.p, xR(+(d.man||[])[i]||0))) : 0);
+        a.auto = xAutoM(x.items, a.ans); a.score = xR(a.auto + a.man.reduce((s,v)=>s+v,0)); a.status = "graded"; this.save(db); return { ok:true };
       }
       case "t_x_reset": if (!tOk()) return { ok:false }; db.attempts = db.attempts.filter(a => a.id !== d.aid); this.save(db); return { ok:true };
       case "t_login": return d.pin === "2026" ? { ok:true, tkey:"demo" } : { ok:false, error:"PIN қате." };
@@ -1572,7 +1714,7 @@ function tSettings(box){
 }
 
 /* ================= БЖБ / ТЖБ ================= */
-const XL = "АБВГДЕ";
+const XL = "АБВГДЕЖЗИКЛМНОП";
 const fmtT = ms => { ms = Math.max(0, ms); const m = Math.floor(ms/60000), s = Math.floor(ms%60000/1000); return m + ":" + String(s).padStart(2,"0"); };
 const fmtHM = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -1612,7 +1754,7 @@ async function pExam(id){
   app.innerHTML = `<div class="page"><div class="wrap" style="max-width:720px">
     <p class="small muted"><a href="#/kabinet">Кабинет</a> / ${esc(x.kind)}</p>
     <h1 style="margin:6px 0 4px">${esc(x.title)}</h1>
-    <p class="muted">${esc(x.kind)}${x.subject?` · ${esc(x.subject)}`:""} · ${x.n} сұрақ · ${x.max} балл · ${x.minutes} минут</p>
+    <p class="muted">${esc(x.kind)}${x.subject?` · ${esc(x.subject)}`:""} · ${x.n} тапсырма · ${x.max} балл · ${x.minutes} минут</p>
     <div class="card" style="margin-top:20px;border:2px solid var(--r)">
       <h2 style="font-size:20px;margin-bottom:10px">Адалдық ережесі</h2>
       <ul class="xrules">
@@ -1632,40 +1774,84 @@ async function pExam(id){
     xRun(s);
   });
 }
+const xNums = items => { let n = 0; return items.map(it => it.t === "info" ? 0 : ++n); };
+function xBody(it, v, ro){
+  const dis = ro ? " disabled" : "", arr = Array.isArray(v) ? v : [];
+  switch (it.t) {
+    case "mc": return it.o.map((o,j) => o ? `<button type="button" class="xo${v===j?" on":""}" data-j="${j}"${dis}><i>${XL[j]}</i><span>${esc(o)}</span></button>` : "").join("");
+    case "multi": return `<p class="xhint">Дұрыс жауаптың бәрін белгіле (${it.n} дұрыс жауап). Қате белгі балды азайтады.</p>`
+      + it.o.map((o,j) => o ? `<button type="button" class="xo xm${arr.includes(j)?" on":""}" data-m="${j}" aria-pressed="${arr.includes(j)}"${dis}><i>${arr.includes(j)?"✓":XL[j]}</i><span>${esc(o)}</span></button>` : "").join("");
+    case "tf": return `<div class="xtf">${it.s.map((x,k) => `<div class="xtfr"><span>${k+1}) ${esc(x)}</span><span class="xtfb">
+      <button type="button" class="${arr[k]===true?"on yes":""}" data-tf="${k}" data-v="1"${dis}>Дұрыс</button><button type="button" class="${arr[k]===false?"on no":""}" data-tf="${k}" data-v="0"${dis}>Бұрыс</button></span></div>`).join("")}</div>`;
+    case "match": return `<div class="xmt"><div class="xmr">${it.r.map((r,j) => `<p><i>${XL[j]}</i><span>${esc(r.x)}</span></p>`).join("")}</div>
+      <div class="xmls">${it.l.map((l,k) => `<label class="xml"><span><b>${k+1}.</b> ${esc(l)}</span><select data-mt="${k}"${dis}><option value="">— таңда —</option>${it.r.map((r,j) => `<option value="${r.k}"${arr[k]===r.k?" selected":""}>${XL[j]}) ${esc(r.x.length>48?r.x.slice(0,48)+"…":r.x)}</option>`).join("")}</select></label>`).join("")}</div></div>`;
+    case "order": {
+      const by = {}; it.o.forEach(o => by[o.k] = o.x);
+      const ord = arr.length === it.o.length ? arr : it.o.map(o => o.k), set = arr.length === it.o.length;
+      return `<p class="xhint">${ro ? "Дұрыс ретке келтіру" : "↑ ↓ батырмаларымен бөліктерді дұрыс ретке қой."}</p><ol class="xord">${ord.map((k,p) => `<li><span>${esc(by[k])}</span>${ro?"":`<span class="xob"><button type="button" data-ou="${p}"${p?"":" disabled"} aria-label="Жоғары">↑</button><button type="button" data-od="${p}"${p<ord.length-1?"":" disabled"} aria-label="Төмен">↓</button></span>`}</li>`).join("")}</ol>
+        ${ro ? "" : set ? `<p class="xhint ok">Жауабың сақталды. Қажет болса, ретін әлі де өзгерте аласың.</p>` : `<button type="button" class="btn ghost sm" data-ok="1">Осы ретпен жауап беремін</button>`}`;
+    }
+    case "fill": return `<p class="xfill">${it.g.map((part,k) => esc(part) + (k < it.g.length-1 ? `<input type="text" class="xgap" data-g="${k}" value="${esc(arr[k]||"")}" aria-label="${k+1}-бос орын" autocomplete="off" spellcheck="false"${dis}>` : "")).join("")}</p>`;
+    case "short": return `<input type="text" class="xsh" data-sh="1" value="${esc(v||"")}" placeholder="Жауабыңды жаз" autocomplete="off" spellcheck="false" aria-label="Қысқа жауап"${dis}>`;
+    case "open": return ro ? `<div class="empty" style="padding:16px">Оқушы жауабын жазатын өріс</div>` : `<textarea data-open="1" spellcheck="false" placeholder="Жауабыңды осында жаз" aria-label="Жауап">${esc(v||"")}</textarea>`;
+  }
+  return "";
+}
+function xCard(it, i, num, v, ro){
+  if (it.t === "info") return `<div class="card xq xinfo" data-i="${i}">${it.q ? `<h3>${esc(it.q)}</h3>` : ""}<div class="xtext">${esc(it.x||"")}</div></div>`;
+  return `<div class="card xq" data-i="${i}"><div class="xqh"><b>${num}.</b><span class="xqt">${esc(it.q)}</span><span class="pill">${it.p} балл</span></div>
+    <p class="xkind">${esc(XTYPES[it.t]||"")}${it.t==="open"?" · мұғалім тексереді":""}</p>${xBody(it, v, ro)}</div>`;
+}
 function xRun(s){
-  const ex = s.exam, a = s.att;
+  const ex = s.exam, a = s.att, nums = xNums(ex.items), total = ex.items.filter(it => it.t !== "info").length;
   XS = { exam:ex, att:a, ans: ex.items.map((_,i) => a.ans?.[i] ?? null), skew:(s.now||Date.now()) - Date.now(), dirty:false, leaves:a.leaves||0, out:null, fsOn:false, savedAt:0 };
   document.body.classList.add("exam-on"); if (XS.leaves) document.body.classList.add("exam-red");
   app.innerHTML = `<div class="page xpage"><div class="wrap" style="max-width:860px">
-    <div class="xhead"><div class="xt"><b>${esc(ex.kind)}</b> · ${esc(ex.title)}</div>
+    <div class="xhead"><div class="xt"><b>${esc(ex.kind)}</b> · ${esc(ex.title)} · <span class="muted">${xMaxOf(ex.items)} балл</span></div>
       <div class="xr"><span class="pill bad" id="xWarn" hidden></span><span class="small muted" id="xSv"></span><span class="xtime" id="xTm">–</span></div></div>
-    ${ex.items.map((it,i) => `<div class="card xq" data-i="${i}"><div class="xqh"><b>${i+1}.</b><span class="xqt">${esc(it.q)}</span><span class="pill">${it.p} балл</span></div>
-      ${it.t === "mc" ? it.o.map((o,j) => o ? `<button type="button" class="xo${XS.ans[i]===j?" on":""}" data-j="${j}"><i>${XL[j]}</i><span>${esc(o)}</span></button>` : "").join("")
-        : `<textarea data-open="${i}" spellcheck="false" placeholder="Жауабыңды осында жаз" aria-label="${i+1}-сұрақтың жауабы">${esc(XS.ans[i]||"")}</textarea>`}
-    </div>`).join("")}
+    ${ex.items.map((it,i) => xCard(it, i, nums[i], XS.ans[i], false)).join("")}
     <div class="card" style="margin-top:16px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap">
-      <p>Жауап берілді: <b id="xCnt"></b> / ${ex.items.length}</p>
+      <p>Жауап берілді: <b id="xCnt"></b> / ${total}</p>
       <div><p class="err" id="xErr" style="margin:0 0 8px"></p><button class="btn gold" id="xSub">Жұмысты тапсыру</button></div></div>
   </div></div>`;
-  const cnt = () => { $("#xCnt").textContent = XS.ans.filter(v => v !== null && v !== "").length; };
+  const answered = () => ex.items.filter((it,i) => it.t !== "info" && xAnswered(XS.ans[i])).length;
+  const cnt = () => { $("#xCnt").textContent = answered(); };
   const warn = () => { const w = $("#xWarn"); if (!w) return; w.hidden = !XS.leaves; w.textContent = `Ескерту: ${XS.leaves}`; };
+  const re = i => { const el = $(`.xq[data-i="${i}"]`); if (el) el.outerHTML = xCard(ex.items[i], i, nums[i], XS.ans[i], false); };
+  const put = (i, v) => { XS.ans[i] = v; XS.dirty = true; cnt(); };
   cnt(); warn();
   XS.hc = e => {
     if (!XS) return;
-    const b = e.target.closest(".xo"); if (!b) return;
-    const q = b.closest(".xq"), i = +q.dataset.i;
-    XS.ans[i] = +b.dataset.j; XS.dirty = true;
-    $$(".xo", q).forEach(o => o.classList.toggle("on", o === b)); cnt();
+    const q = e.target.closest(".xq"); if (!q) return;
+    const i = +q.dataset.i, it = ex.items[i], b = e.target.closest("button"); if (!b || b.disabled) return;
+    const d = b.dataset, cur = Array.isArray(XS.ans[i]) ? XS.ans[i].slice() : [];
+    if (d.j !== undefined) put(i, +d.j);
+    else if (d.m !== undefined) { const j = +d.m, k = cur.indexOf(j); if (k >= 0) cur.splice(k, 1); else cur.push(j); put(i, cur.length ? cur.sort((x,y)=>x-y) : null); }
+    else if (d.tf !== undefined) { const k = +d.tf, arr = it.s.map((_,n) => cur[n] ?? null); arr[k] = d.v === "1"; put(i, arr); }
+    else if (d.ou !== undefined || d.od !== undefined || d.ok !== undefined) {
+      const ord = cur.length === it.o.length ? cur : it.o.map(o => o.k);
+      if (d.ou !== undefined) { const p = +d.ou; [ord[p-1], ord[p]] = [ord[p], ord[p-1]]; }
+      if (d.od !== undefined) { const p = +d.od; [ord[p+1], ord[p]] = [ord[p], ord[p+1]]; }
+      put(i, ord);
+    } else return;
+    re(i);
+    const sel = d.j !== undefined ? `[data-j="${d.j}"]` : d.m !== undefined ? `[data-m="${d.m}"]` : d.tf !== undefined ? `[data-tf="${d.tf}"][data-v="${d.v}"]`
+      : d.ou !== undefined ? (+d.ou > 1 ? `[data-ou="${+d.ou-1}"]` : `[data-od="0"]`) : d.od !== undefined ? `[data-od="${+d.od+1}"]` : "[data-ou]";
+    const nb = $(`.xq[data-i="${i}"] ${sel}`) || $(`.xq[data-i="${i}"] [data-ou],.xq[data-i="${i}"] [data-od]`);
+    if (nb && !nb.disabled) nb.focus();
   };
   XS.hi = e => {
     if (!XS) return;
-    const t = e.target.closest("[data-open]"); if (!t) return;
-    XS.ans[+t.dataset.open] = t.value.trim() ? t.value : null; XS.dirty = true; cnt();
+    const t = e.target, q = t.closest(".xq"); if (!q) return;
+    const i = +q.dataset.i, it = ex.items[i], d = t.dataset;
+    if (d.open !== undefined || d.sh !== undefined) put(i, t.value.trim() ? t.value : null);
+    else if (d.g !== undefined) { const n = it.g.length - 1, arr = Array.from({length:n}, (_,k) => (XS.ans[i]||[])[k] ?? ""); arr[+d.g] = t.value; put(i, arr.some(x => x.trim()) ? arr : null); }
+    else if (d.mt !== undefined) { const arr = it.l.map((_,k) => (XS.ans[i]||[])[k] ?? null); arr[+d.mt] = t.value === "" ? null : +t.value; put(i, arr.some(x => x !== null) ? arr : null); }
   };
   app.addEventListener("click", XS.hc); app.addEventListener("input", XS.hi);
   $("#xSub").addEventListener("click", () => {
-    const left = XS.ans.filter(v => v === null || v === "").length, b = $("#xSub");
-    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = left ? `${left} сұрақ жауапсыз. Бәрібір тапсыру` : "Растау: тапсыру"; return; }
+    const left = total - answered(), b = $("#xSub");
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = left ? `${left} тапсырма жауапсыз. Бәрібір тапсыру` : "Растау: тапсыру"; return; }
     xSubmit(false);
   });
   const endAt = a.start + ex.minutes * 60000;
@@ -1724,7 +1910,7 @@ async function xSubmit(auto){
   if (!r.ok) { XS.sending = false; if (b) { b.disabled = false; b.textContent = "Қайта тапсыру"; } const e = $("#xErr"); if (e) e.textContent = r.error || "Байланыс жоқ. Қайта басып көр."; return; }
   const ex = XS.exam, leaves = XS.leaves;
   xExitFull(); xStop();
-  xDoneView({ id:ex.id, kind:ex.kind, title:ex.title, subject:ex.subject, n:ex.items.length, max:r.max, att:{ status:r.hasOpen?"done":"graded", auto:r.auto, score:r.hasOpen?null:r.auto, leaves } }, auto ? "Уақыт бітті, жұмыс өздігінен тапсырылды." : null);
+  xDoneView({ id:ex.id, kind:ex.kind, title:ex.title, subject:ex.subject, n:ex.items.length, max:r.max, amax:r.amax ?? xAutoMaxOf(ex.items), att:{ status:r.hasOpen?"done":"graded", auto:r.auto, score:r.hasOpen?null:r.auto, leaves } }, auto ? "Уақыт бітті, жұмыс өздігінен тапсырылды." : null);
 }
 function xDoneView(x, note){
   const a = x.att;
@@ -1735,7 +1921,7 @@ function xDoneView(x, note){
       ${note ? `<p class="pill wait" style="margin-bottom:12px;white-space:normal">${esc(note)}</p>` : ""}
       <h2 style="font-size:22px">Жұмыс тапсырылды</h2>
       ${a.status === "graded" ? `<p class="xscore">${a.score} <span>/ ${x.max} балл</span></p><p class="muted">${pct(a.score, x.max)}%</p>`
-        : `<p style="margin-top:8px">Тест бөлігі: <b>${a.auto}</b> балл. Ашық сұрақтарды мұғалім тексереді, қорытынды балл кабинетте шығады.</p>`}
+        : `<div class="xdone"><p>Компьютер тексерген бөлік: <b>${a.auto}</b>${x.amax!=null?` / ${x.amax}`:""} балл</p><p>Эссе / ашық жауаптар мұғалімге жіберілді${x.amax!=null?` (${x.max - x.amax} балл)`:""}. Мұғалім тексерген соң қорытынды балл кабинетте шығады.</p></div>`}
       <p class="small ${a.leaves ? "err" : "muted"}" style="margin-top:12px">Тест бетінен шығу: ${a.leaves || 0} рет</p>
       <p style="margin-top:16px"><a class="btn ghost sm" href="#/kabinet">Кабинетке оралу</a></p>
     </div></div></div>`;
@@ -1748,14 +1934,24 @@ function examsCard(list){
         : a.status === "active" ? `<a class="btn sm" href="#/bjb/${esc(x.id)}">Жалғастыру</a>`
         : a.status === "graded" ? `<a href="#/bjb/${esc(x.id)}" style="text-decoration:none"><span class="pill ok">Балл: ${a.score}/${x.max}</span></a>`
         : `<a href="#/bjb/${esc(x.id)}" style="text-decoration:none"><span class="pill wait">Тексеруде</span></a>`;
-      return `<div class="task"><div><h3>${esc(x.kind)} · ${esc(x.title)}</h3><p class="small muted">${x.subject?esc(x.subject)+" · ":""}${x.n} сұрақ · ${x.max} балл · ${x.minutes} мин</p></div><div>${right}</div></div>`; }).join("")}
+      return `<div class="task"><div><h3>${esc(x.kind)} · ${esc(x.title)}</h3><p class="small muted">${x.subject?esc(x.subject)+" · ":""}${x.n} тапсырма · ${x.max} балл · ${x.minutes} мин</p></div><div>${right}</div></div>`; }).join("")}
   </div>`;
 }
 
 /* ---------- Мұғалім: құрастыру, бақылау, нәтиже ---------- */
 let xView = null, XED = null, XLV = null;
-const xNewItem = t => t === "open" ? { t:"open", q:"", p:2, d:"" } : { t:"mc", q:"", o:["","","",""], c:0, p:1 };
-const xItemsMax = items => items.reduce((a,it) => a + (+it.p || 0), 0);
+const xNewItem = t => ({
+  mc:    () => ({ t:"mc", q:"", o:["","","",""], c:0, p:1 }),
+  multi: () => ({ t:"multi", q:"", o:["","","","",""], c:[], p:2 }),
+  tf:    () => ({ t:"tf", q:"Тұжырымдардың дұрыс не бұрыс екенін анықта.", s:[{x:"",v:true},{x:"",v:false},{x:"",v:true},{x:"",v:false}], p:2 }),
+  match: () => ({ t:"match", q:"Сәйкестендір.", l:["","",""], r:["","",""], p:3 }),
+  order: () => ({ t:"order", q:"Дұрыс ретке келтір.", o:["","","",""], p:2 }),
+  fill:  () => ({ t:"fill", q:"Бос орынды толтыр.", g:"", p:2 }),
+  short: () => ({ t:"short", q:"", a:[""], p:1 }),
+  open:  () => ({ t:"open", q:"", d:"", p:4 }),
+  info:  () => ({ t:"info", q:"Мәтінді оқы.", x:"", p:0 })
+}[t] || (() => ({ t:"mc", q:"", o:["","","",""], c:0, p:1 })))();
+const xItemsMax = items => xMaxOf(items);
 const xStudentsOf = x => TD.students.filter(s => (!x.grade || +s.grade === +x.grade) && (!x.letter || s.cls.replace(/^\d+/,"") === x.letter));
 function xParse(text){ // «1. Сұрақ (2)» / «А) нұсқа» / «*Б) дұрыс нұсқа»
   const items = []; let cur = null;
@@ -1763,7 +1959,7 @@ function xParse(text){ // «1. Сұрақ (2)» / «А) нұсқа» / «*Б) д
     const l = raw.trim(); if (!l) return;
     const opt = l.match(/^(\*)?\s*([A-FА-ЕӘ])\s*[).]\s*(.+?)\s*(\*)?$/i);
     const qm = l.match(/^\d{1,2}\s*[.)]\s*(.+)$/);
-    if (opt && cur && !qm) { if (cur.t !== "mc") { cur.t = "mc"; cur.o = []; cur.c = 0; delete cur.d; if (!cur.pSet) cur.p = 1; } if (cur.o.length < 6) { if (opt[1] || opt[4]) cur.c = cur.o.length; cur.o.push(opt[3]); } return; }
+    if (opt && cur && !qm) { if (cur.t !== "mc") { cur.t = "mc"; cur.o = []; cur.c = 0; delete cur.d; if (!cur.pSet) cur.p = 1; } if (cur.o.length < 8) { if (opt[1] || opt[4]) cur.c = cur.o.length; cur.o.push(opt[3]); } return; }
     if (qm) {
       let q = qm[1], p = null; const pm = q.match(/\((\d{1,2})\s*(балл|б\.?)?\)\s*$/i); if (pm) { p = +pm[1]; q = q.slice(0, pm.index).trim(); }
       cur = { t:"open", q, p: p || 2, d:"", pSet: !!p }; items.push(cur); return;
@@ -1775,24 +1971,26 @@ function xParse(text){ // «1. Сұрақ (2)» / «А) нұсқа» / «*Б) д
 function tExams(box){
   TD.exams = TD.exams || []; TD.attempts = TD.attempts || [];
   if (xView?.m === "edit") return xEditor(box);
+  if (xView?.m === "bank") return xBank(box);
   if (xView?.m === "live") return xLive(box);
   if (xView?.m === "res") return xResults(box);
   const ex = TD.exams.slice().sort((a,b) => (b.created||0) - (a.created||0));
   box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
-      <p class="muted" style="max-width:62ch">Бөлім (БЖБ) не тоқсан (ТЖБ) бойынша жиынтық бағалауды құрастырыңыз. Жұмыс ашылғанда сыныптың кабинетінде шығады. Оқушы тест бетінен шықса, оның экраны қызарады, ал сізге «Тікелей бақылау» бетінде белгі барады.</p>
-      <button class="btn" id="xNew">+ Жаңа БЖБ / ТЖБ</button></div>
-    ${ex.length ? ex.map(x => { const at = TD.attempts.filter(a => a.eid === x.id), done = at.filter(a => a.status !== "active").length, lv = at.filter(a => a.leaves > 0).length;
+      <p class="muted" style="max-width:62ch">Бөлім (БЖБ) не тоқсан (ТЖБ) бойынша жиынтық бағалауды құрастырыңыз. Тест, сәйкестендіру, дұрыс/бұрыс, ретке келтіру, бос орын, қысқа жауапты компьютер өзі тексереді. Сізге тек эссе мен ашық жауаптар жіберіледі.</p>
+      <div class="cta"><button class="btn gold" id="xBankGo">Дайын үлгіден бастау</button><button class="btn" id="xNew">+ Жаңа БЖБ / ТЖБ</button></div></div>
+    ${ex.length ? ex.map(x => { const at = TD.attempts.filter(a => a.eid === x.id), done = at.filter(a => a.status !== "active").length, need = at.filter(a => a.status === "done").length, lv = at.filter(a => a.leaves > 0).length;
       return `<div class="card xcard"><div class="xch"><div><h3>${esc(x.kind)} · ${esc(x.title)}</h3>
-        <p class="small muted">${x.subject?esc(x.subject)+" · ":""}${x.grade?esc(x.grade+(x.letter||""))+"-сынып":"барлық сынып"} · ${x.items.length} сұрақ · ${xItemsMax(x.items)} балл · ${x.minutes} мин</p>
-        <p class="small" style="margin-top:4px">${x.open?`<span class="pill ok">Ашық</span>`:`<span class="pill">Жабық</span>`} Тапсырғаны: <b>${done}</b> / ${xStudentsOf(x).length}${lv?` · <span style="color:var(--r);font-weight:700">беттен шыққан: ${lv}</span>`:""}</p></div>
+        <p class="small muted">${x.subject?esc(x.subject)+" · ":""}${x.grade?esc(x.grade+(x.letter||""))+"-сынып":"барлық сынып"} · ${x.items.filter(it=>it.t!=="info").length} тапсырма · ${xItemsMax(x.items)} балл · ${x.minutes} мин</p>
+        <p class="small" style="margin-top:4px">${x.open?`<span class="pill ok">Ашық</span>`:`<span class="pill">Жабық</span>`} Тапсырғаны: <b>${done}</b> / ${xStudentsOf(x).length}${need?` · <span class="pill wait">Тексеруді күтуде: ${need}</span>`:""}${lv?` · <span style="color:var(--r);font-weight:700">беттен шыққан: ${lv}</span>`:""}</p></div>
         <div class="cta"><button class="btn ${x.open?"red":"gold"} sm" data-xo="${esc(x.id)}">${x.open?"Жабу":"Ашу"}</button><button class="btn sm" data-xl="${esc(x.id)}">Тікелей бақылау</button><button class="btn ghost sm" data-xr="${esc(x.id)}">Нәтижелер</button>
           <button class="btn ghost sm" data-xe="${esc(x.id)}">Өзгерту</button><button class="btn ghost sm" data-xc="${esc(x.id)}">Көшірме</button><button class="btn ghost sm" data-xd="${esc(x.id)}">Жою</button></div></div></div>`; }).join("")
-      : `<div class="empty">Әзірге жұмыс жоқ. «+ Жаңа БЖБ / ТЖБ» батырмасын басыңыз.</div>`}`;
-  $("#xNew").addEventListener("click", () => { XED = { kind:"БЖБ", title:"", subject:"Қазақ тілі", grade:7, letter:"", minutes:20, items:[xNewItem("mc")] }; xView = { m:"edit" }; drawTeacher(); });
+      : `<div class="empty">Әзірге жұмыс жоқ. «Дайын үлгіден бастау» не «+ Жаңа БЖБ / ТЖБ» батырмасын басыңыз.</div>`}`;
+  $("#xNew").addEventListener("click", () => { XED = { kind:"БЖБ", title:"", subject:"Қазақ тілі", grade:7, letter:"", minutes:20, total:10, items:[xNewItem("mc")] }; xView = { m:"edit" }; drawTeacher(); });
+  $("#xBankGo").addEventListener("click", () => { xView = { m:"bank" }; drawTeacher(); });
   box.onclick = async e => {
     const g = k => e.target.closest(`[data-${k}]`)?.dataset[k];
     let id;
-    if ((id = g("xe")) || (id = g("xc"))) { const x = TD.exams.find(y => y.id === id); XED = JSON.parse(JSON.stringify(x)); if (g("xc")) { delete XED.id; XED.title += " (көшірме)"; } delete XED.open; xView = { m:"edit" }; drawTeacher(); }
+    if ((id = g("xe")) || (id = g("xc"))) { const x = TD.exams.find(y => y.id === id); XED = JSON.parse(JSON.stringify(x)); XED.total = xItemsMax(XED.items); if (g("xc")) { delete XED.id; XED.title += " (көшірме)"; } delete XED.open; xView = { m:"edit" }; drawTeacher(); }
     else if ((id = g("xl"))) { xView = { m:"live", id }; XLV = null; drawTeacher(); }
     else if ((id = g("xr"))) { xView = { m:"res", id }; drawTeacher(); }
     else if ((id = g("xo"))) { const x = TD.exams.find(y => y.id === id), b = e.target.closest("button"); b.disabled = true;
@@ -1803,82 +2001,176 @@ function tExams(box){
       const r = await api("t_exam_del", { tkey:tkey(), id }); if (r.ok) { toast("Жойылды"); pTeacher(); } }
   };
 }
+/* ---------- Дайын үлгілер банкі (bjb-bank.js) ---------- */
+function xLoadBank(){
+  if (window.BJB_BANK) return Promise.resolve(window.BJB_BANK);
+  return new Promise(res => { const sc = document.createElement("script"); sc.src = "bjb-bank.js?v=1"; sc.onload = () => res(window.BJB_BANK || []); sc.onerror = () => res(null); document.head.appendChild(sc); });
+}
+async function xBank(box){
+  box.innerHTML = `<div class="card"><p class="muted">Үлгілер жүктелуде…</p></div>`;
+  const bank = await xLoadBank();
+  if (xView?.m !== "bank") return;
+  if (!bank) { box.innerHTML = `<div class="card"><p class="err">Үлгілер файлы жүктелмеді. Интернетті тексеріп, қайталаңыз.</p><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div>`; $("#xBack").onclick = () => { xView = null; drawTeacher(); }; return; }
+  const f = xView.f || (xView.f = { g:"", s:"", k:"" });
+  const grades = [...new Set(bank.map(b => b.g))].sort((a,b)=>a-b), subs = [...new Set(bank.map(b => b.s))];
+  const list = bank.map((b,i) => ({ b, i })).filter(({b}) => (!f.g || b.g === +f.g) && (!f.s || b.s === f.s) && (!f.k || b.kind === f.k));
+  const cnt = it => { const c = {}; it.forEach(x => { if (x.t !== "info") c[x.t] = (c[x.t]||0) + 1; }); return Object.keys(c).map(t => `${XTYPES[t].replace(/^Тест: /,"")} ${c[t]}`).join(" · "); };
+  box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2 style="font-size:22px">Дайын БЖБ / ТЖБ үлгілері</h2>
+      <p class="small muted">Арман-ПВ баспасының оқулықтары мен КТЖ негізінде. Үлгіні таңдасаңыз, редакторда ашылады: балын, сұрақтарын өзгертіп, сақтайсыз.</p></div><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div>
+    <div class="grid g3"><div><label class="lb" for="bf1">Сынып</label><select id="bf1" data-bf="g"><option value="">Барлығы</option>${grades.map(g=>`<option ${+f.g===g?"selected":""}>${g}</option>`).join("")}</select></div>
+      <div><label class="lb" for="bf2">Пән</label><select id="bf2" data-bf="s"><option value="">Барлығы</option>${subs.map(s=>`<option ${f.s===s?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+      <div><label class="lb" for="bf3">Түрі</label><select id="bf3" data-bf="k"><option value="">Барлығы</option><option ${f.k==="БЖБ"?"selected":""}>БЖБ</option><option ${f.k==="ТЖБ"?"selected":""}>ТЖБ</option></select></div></div>
+    <div class="xbank">${list.length ? list.map(({b,i}) => `<div class="xbk"><div><p class="small muted">${b.g}-сынып · ${esc(b.s)} · ${b.q}-тоқсан</p><h3>${esc(b.kind)} · ${esc(b.title)}</h3>
+        <p class="small">${b.items.filter(x=>x.t!=="info").length} тапсырма · <b>${xMaxOf(b.items)} балл</b> · ${b.minutes} мин</p><p class="small muted">${esc(cnt(b.items))}</p></div>
+        <button class="btn sm" data-bk="${i}">Таңдау</button></div>`).join("") : `<div class="empty">Бұл сүзгі бойынша үлгі жоқ.</div>`}</div></div>`;
+  $("#xBack").onclick = () => { xView = null; drawTeacher(); };
+  box.onchange = e => { const k = e.target.dataset.bf; if (k) { f[k] = e.target.value; xBank(box); } };
+  box.onclick = e => { const k = e.target.closest("[data-bk]")?.dataset.bk; if (k === undefined) return;
+    const b = JSON.parse(JSON.stringify(bank[+k]));
+    XED = { kind:b.kind, title:b.title, subject:b.s, grade:b.g, letter:"", minutes:b.minutes, total:xMaxOf(b.items), items:b.items };
+    xView = { m:"edit" }; drawTeacher(); toast("Үлгі редакторда ашылды. Тексеріп, «Сақтау» батырмасын басыңыз."); };
+}
+/* ---------- Редактор ---------- */
 function xEditor(box){
-  const E = XED;
-  const itemHTML = (it, i) => `<div class="xi" data-i="${i}">
-    <div class="xih"><b>${i+1}-сұрақ</b>
-      <select data-xt="${i}" aria-label="Сұрақ түрі" style="width:auto;min-height:38px;padding:6px 10px"><option value="mc" ${it.t==="mc"?"selected":""}>Тест (бір дұрыс жауап)</option><option value="open" ${it.t==="open"?"selected":""}>Ашық сұрақ</option></select>
-      <label class="small" style="display:flex;gap:6px;align-items:center">Балл <input type="number" min="1" max="20" value="${it.p}" data-xp="${i}" style="width:74px;min-height:38px;padding:6px 8px"></label>
+  const E = XED; if (!E.total) E.total = xItemsMax(E.items) || 10;
+  const nums = () => xNums(E.items);
+  const rowDel = (i, f, j, min, len) => len > min ? `<button type="button" class="btn ghost sm" data-del="${i}|${f}|${j}" aria-label="Жою">×</button>` : "";
+  const body = (it, i) => {
+    switch (it.t) {
+      case "mc": case "multi": return `<div class="xops">${it.o.map((o,j) => `<div class="xop"><label class="xrad" title="Дұрыс жауап">${it.t==="mc"
+          ? `<input type="radio" name="c${i}" data-mc="${i}" value="${j}" ${it.c===j?"checked":""}>` : `<input type="checkbox" data-mm="${i}" value="${j}" ${it.c.includes(j)?"checked":""}>`}<b>${XL[j]}</b></label>
+        <input type="text" data-e="${i}|o|${j}" value="${esc(o)}" placeholder="${XL[j]} нұсқасы">${rowDel(i,"o",j,it.t==="mc"?2:3,it.o.length)}</div>`).join("")}
+        ${it.o.length < 8 ? `<button type="button" class="btn ghost sm" data-add="${i}|o">+ нұсқа</button>` : ""}
+        <p class="small muted" style="margin-top:6px">${it.t==="mc" ? "Дұрыс жауаптың сол жағындағы дөңгелекті белгілеңіз." : "Дұрыс жауаптардың бәрін белгілеңіз. Әр дұрыс белгіге балл бөлігі беріледі, қате белгі бір бөлікті азайтады."}</p></div>`;
+      case "tf": return `<div class="xops">${it.s.map((x,j) => `<div class="xop"><span class="xn">${j+1})</span><input type="text" data-e="${i}|s|${j}|x" value="${esc(x.x)}" placeholder="Тұжырым">
+          <select data-e="${i}|s|${j}|v" style="width:auto;min-height:40px"><option value="1" ${x.v?"selected":""}>Дұрыс</option><option value="0" ${x.v?"":"selected"}>Бұрыс</option></select>${rowDel(i,"s",j,2,it.s.length)}</div>`).join("")}
+        ${it.s.length < 15 ? `<button type="button" class="btn ghost sm" data-add="${i}|s">+ тұжырым</button>` : ""}<p class="small muted" style="margin-top:6px">Әр дұрыс жауапқа балдың тең бөлігі беріледі.</p></div>`;
+      case "match": return `<div class="xops"><p class="small muted">Сол жақ — сұрақ, оң жақ — оның дұрыс жұбы. Оқушыға оң жақ баған араласып шығады.</p>
+        ${it.l.map((l,j) => `<div class="xop xpair"><span class="xn">${j+1}.</span><input type="text" data-e="${i}|l|${j}" value="${esc(l)}" placeholder="Сол жақ"><span aria-hidden="true">→</span><input type="text" data-e="${i}|r|${j}" value="${esc(it.r[j]||"")}" placeholder="Дұрыс жұбы">${rowDel(i,"pair",j,2,it.l.length)}</div>`).join("")}
+        ${it.r.slice(it.l.length).map((r,k) => `<div class="xop xpair"><span class="xn">+</span><span class="small muted" style="flex:1">Артық нұсқа (жұбы жоқ)</span><input type="text" data-e="${i}|r|${it.l.length+k}" value="${esc(r)}" placeholder="Алаңдатқыш нұсқа">${rowDel(i,"r",it.l.length+k,0,1)}</div>`).join("")}
+        <div class="cta">${it.l.length < 12 ? `<button type="button" class="btn ghost sm" data-add="${i}|pair">+ жұп</button>` : ""}${it.r.length < 15 ? `<button type="button" class="btn ghost sm" data-add="${i}|r">+ артық нұсқа</button>` : ""}</div></div>`;
+      case "order": return `<div class="xops"><p class="small muted">Бөліктерді <b>дұрыс ретпен</b> жазыңыз. Оқушыға араласып шығады.</p>${it.o.map((o,j) => `<div class="xop"><span class="xn">${j+1}.</span><input type="text" data-e="${i}|o|${j}" value="${esc(o)}" placeholder="${j+1}-бөлік">${rowDel(i,"o",j,3,it.o.length)}</div>`).join("")}
+        ${it.o.length < 12 ? `<button type="button" class="btn ghost sm" data-add="${i}|o">+ бөлік</button>` : ""}</div>`;
+      case "fill": { const n = xGaps(it.g).ans.length; return `<label class="lb">Мәтін: бос орынның дұрыс жауабын тік жақшаға жазыңыз</label><textarea data-e="${i}|g" style="min-height:90px" placeholder="Мысалы: Абай [Құнанбайұлы] 1845 жылы [Шыңғыс|Шыңғыстау] өңірінде туған.">${esc(it.g)}</textarea>
+        <p class="small muted" data-gn="${i}">Бос орын: <b>${n}</b>. Бірнеше дұрыс нұсқаны | белгісімен бөліңіз. Әр бос орынға балдың тең бөлігі беріледі.</p>`; }
+      case "short": return `<label class="lb">Дұрыс жауап (бірнеше нұсқа болса, ; арқылы)</label><input type="text" data-e="${i}|a" value="${esc(it.a.join("; "))}" placeholder="Мысалы: синоним; синонимдер">
+        <p class="small muted">Бас-кіші әріп, тыныс белгісі ескерілмейді.</p>`;
+      case "open": return `<label class="lb">Дескриптор (тек сізге көрінеді)</label><textarea data-e="${i}|d" style="min-height:60px" placeholder="Мысалы: тақырыпты ашады — 1; 2 дәлел келтіреді — 2; сауатты жазады — 1">${esc(it.d||"")}</textarea>
+        <p class="small muted">Бұл тапсырманы сіз тексересіз: оқушы тапсырған соң «Нәтижелер» бетінде балл қоясыз.</p>`;
+      case "info": return `<label class="lb">Мәтін (оқушы оқиды, балл берілмейді)</label><textarea data-e="${i}|x" style="min-height:140px" placeholder="Мәтінді осында қойыңыз">${esc(it.x||"")}</textarea>`;
+    }
+    return "";
+  };
+  const itemHTML = (it, i, n) => `<div class="xi${it.t==="info"?" xii":""}" data-i="${i}">
+    <div class="xih"><b>${it.t==="info" ? "Мәтін" : n+"-тапсырма"}</b>
+      <select data-xt="${i}" aria-label="Тапсырма түрі" style="width:auto;min-height:38px;padding:6px 10px">${Object.keys(XTYPES).map(t => `<option value="${t}" ${it.t===t?"selected":""}>${XTYPES[t]}</option>`).join("")}</select>
+      ${it.t==="info" ? "" : `<label class="small" style="display:flex;gap:6px;align-items:center">Балл <input type="number" min="1" max="30" value="${it.p}" data-xp="${i}" style="width:74px;min-height:38px;padding:6px 8px"></label>`}
+      ${xIsAuto(it) ? `<span class="pill ok">Компьютер тексереді</span>` : it.t==="open" ? `<span class="pill wait">Мұғалім тексереді</span>` : ""}
       <span style="flex:1"></span>
       <button type="button" class="btn ghost sm" data-xu="${i}" ${i?"":"disabled"} aria-label="Жоғары">↑</button><button type="button" class="btn ghost sm" data-xx="${i}">Жою</button></div>
-    <textarea data-xq="${i}" style="min-height:70px" placeholder="Сұрақтың мәтіні">${esc(it.q)}</textarea>
-    ${it.t === "mc" ? `<div class="xops">${it.o.map((o,j) => `<div class="xop"><label class="xrad" title="Дұрыс жауап"><input type="radio" name="c${i}" data-xc="${i}" value="${j}" ${it.c===j?"checked":""}><b>${XL[j]}</b></label><input type="text" data-xo="${i}:${j}" value="${esc(o)}" placeholder="${XL[j]} нұсқасы">${it.o.length>2?`<button type="button" class="btn ghost sm" data-xod="${i}:${j}" aria-label="Нұсқаны жою">×</button>`:""}</div>`).join("")}
-      ${it.o.length < 6 ? `<button type="button" class="btn ghost sm" data-xoa="${i}">+ нұсқа</button>` : ""}<p class="small muted" style="margin-top:6px">Дұрыс жауаптың сол жағындағы дөңгелекті белгілеңіз. Оқушы дұрыс жауапты көрмейді.</p></div>`
-      : `<label class="lb" style="margin-top:8px">Дескриптор (тек сізге көрінеді)</label><textarea data-xd="${i}" style="min-height:60px" placeholder="Мысалы: тақырыпты ашады — 1; 2 дәлел келтіреді — 1">${esc(it.d||"")}</textarea>`}
+    <textarea data-e="${i}|q" style="min-height:${it.t==="info"?44:64}px" placeholder="${it.t==="info"?"Тақырыбы (міндетті емес)":"Тапсырманың мәтіні"}">${esc(it.q)}</textarea>
+    ${body(it, i)}
   </div>`;
+  const ADD = [["mc","Тест"],["multi","Көп жауапты тест"],["tf","Дұрыс/бұрыс"],["match","Сәйкестендіру"],["order","Ретке келтіру"],["fill","Бос орын"],["short","Қысқа жауап"],["open","Эссе / ашық"],["info","Мәтін"]];
   box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2 style="font-size:22px">${E.id?"Жұмысты өзгерту":"Жаңа жиынтық бағалау"}</h2><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div>
     <div class="grid g3">
       <div><label class="lb" for="xk">Түрі</label><select id="xk" data-xm="kind"><option ${E.kind==="БЖБ"?"selected":""} value="БЖБ">БЖБ (бөлім бойынша)</option><option ${E.kind==="ТЖБ"?"selected":""} value="ТЖБ">ТЖБ (тоқсан бойынша)</option></select></div>
       <div><label class="lb" for="xs">Пән</label><input type="text" id="xs" data-xm="subject" maxlength="60" value="${esc(E.subject||"")}"></div>
       <div><label class="lb" for="xm">Уақыты (минут)</label><input type="number" id="xm" data-xm="minutes" min="5" max="180" value="${E.minutes}"></div></div>
-    <label class="lb" for="xtt">Атауы</label><input type="text" id="xtt" data-xm="title" maxlength="160" value="${esc(E.title)}" placeholder="Мысалы: 2-тоқсан, 1-бөлім «Адамзаттың құндылықтары»">
+    <label class="lb" for="xtt">Атауы</label><input type="text" id="xtt" data-xm="title" maxlength="160" value="${esc(E.title)}" placeholder="Мысалы: 2-тоқсан, 4-бөлім «Жануарлар әлемі»">
     <div class="grid g3"><div><label class="lb" for="xg">Сынып</label><select id="xg" data-xm="grade"><option value="0">Барлығы</option>${[5,6,7,8,9,10,11].map(g=>`<option ${+E.grade===g?"selected":""}>${g}</option>`).join("")}</select></div>
       <div><label class="lb" for="xle">Әрпі</label><input type="text" id="xle" data-xm="letter" maxlength="2" value="${esc(E.letter||"")}" placeholder="бәрі"></div>
-      <div><label class="lb">Жалпы балл</label><p class="xtot"><b id="xTot">${xItemsMax(E.items)}</b> балл · <span id="xN">${E.items.length}</span> сұрақ</p></div></div>
-    <details class="ximp"><summary>Мәтіннен жылдам енгізу</summary>
+      <div><label class="lb" for="xT">Жалпы балл (сіз белгілейсіз)</label><input type="number" id="xT" data-xm="total" min="1" max="200" value="${E.total}"></div></div>
+    <div class="xbal" id="xBal"></div>
+    <details class="ximp"><summary>Мәтіннен жылдам енгізу (тест пен ашық сұрақ)</summary>
       <p class="small muted" style="margin:8px 0">Сұрақтарды Word-тан көшіріп қойыңыз. Сұрақ нөмірмен басталады, балл жақшада. Нұсқалар әріппен жазылады, дұрыс нұсқаның алдына <b>*</b> қойыңыз. Нұсқасы жоқ сұрақ ашық сұрақ болады.</p>
       <textarea id="xImp" style="min-height:150px" placeholder="1. Зат есімді табыңыз. (1)&#10;А) жүгірді&#10;*Б) кітап&#10;В) әдемі&#10;Г) тез&#10;2. «Адалдық» тақырыбына 5 сөйлем жазыңыз. (4)"></textarea>
-      <div class="cta" style="margin-top:8px"><button type="button" class="btn sm" id="xImpGo">Сұрақтарға қосу</button><span class="small muted" id="xImpMsg"></span></div></details>
-    <div id="xItems">${E.items.map(itemHTML).join("")}</div>
-    <div class="cta" style="margin-top:12px"><button type="button" class="btn ghost sm" id="xAddMc">+ Тест сұрағы</button><button type="button" class="btn ghost sm" id="xAddOp">+ Ашық сұрақ</button></div>
+      <div class="cta" style="margin-top:8px"><button type="button" class="btn sm" id="xImpGo">Тапсырмаларға қосу</button><span class="small muted" id="xImpMsg"></span></div></details>
+    <div id="xItems"></div>
+    <p class="lb" style="margin-top:16px">Тапсырма қосу</p>
+    <div class="cta xadd">${ADD.map(([t,l]) => `<button type="button" class="btn ghost sm" data-xa="${t}">+ ${l}</button>`).join("")}</div>
     <p class="err" id="xEe"></p>
     <div class="cta" style="margin-top:10px"><button class="btn gold" id="xSave">Сақтау</button><button class="btn ghost" id="xPrev">Оқушы көрінісі</button></div>
     <div id="xPv"></div></div>`;
-  const tot = () => { $("#xTot").textContent = xItemsMax(E.items); $("#xN").textContent = E.items.length; };
-  const redraw = () => { $("#xItems").innerHTML = E.items.map(itemHTML).join(""); tot(); };
+  const bal = () => {
+    const sum = xItemsMax(E.items), au = xAutoMaxOf(E.items), op = sum - au, ok = sum === +E.total;
+    $("#xBal").innerHTML = `<div class="xbalr ${ok?"ok":"bad"}"><span>Тапсырмалар балы: <b>${sum}</b> / ${E.total}</span><span>Компьютер тексереді: <b>${au}</b></span><span>Мұғалім тексереді: <b>${op}</b></span>
+      <span>${E.items.filter(it=>it.t!=="info").length} тапсырма</span>${ok ? `<span class="pill ok">Балл сәйкес</span>` : `<span class="pill bad">${sum > E.total ? `${sum - E.total} балл артық` : `${E.total - sum} балл жетпейді`}</span><button type="button" class="btn sm" id="xDist">Балды ${E.total}-ге бөлу</button>`}</div>`;
+  };
+  const redraw = () => { const n = nums(); $("#xItems").innerHTML = E.items.map((it,i) => itemHTML(it, i, n[i])).join(""); bal(); };
+  redraw();
   $("#xBack").addEventListener("click", () => { xView = null; drawTeacher(); });
+  const setE = (t, path) => {
+    const [i, f, j, k] = path.split("|"), it = E.items[+i];
+    if (f === "a") it.a = t.value.split(";").map(s => s.trim());
+    else if (k === "v") it.s[+j].v = t.value === "1";
+    else if (k === "x") it.s[+j].x = t.value;
+    else if (j !== undefined) it[f][+j] = t.value;
+    else it[f] = t.value;
+    if (f === "g") { const g = $(`[data-gn="${i}"] b`); if (g) g.textContent = xGaps(it.g).ans.length; }
+  };
   box.oninput = e => {
     const t = e.target, ds = t.dataset;
-    if (ds.xm) E[ds.xm] = ds.xm === "grade" || ds.xm === "minutes" ? +t.value : t.value;
-    else if (ds.xq) E.items[+ds.xq].q = t.value;
-    else if (ds.xd) E.items[+ds.xd].d = t.value;
-    else if (ds.xp) { E.items[+ds.xp].p = Math.max(1, Math.min(20, +t.value || 1)); tot(); }
-    else if (ds.xo) { const [i,j] = ds.xo.split(":").map(Number); E.items[i].o[j] = t.value; }
+    if (ds.xm) { E[ds.xm] = ["grade","minutes","total"].includes(ds.xm) ? +t.value : t.value; if (ds.xm === "total") bal(); }
+    else if (ds.e) setE(t, ds.e);
+    else if (ds.xp) { E.items[+ds.xp].p = Math.max(1, Math.min(30, +t.value || 1)); bal(); }
   };
   box.onchange = e => {
     const t = e.target, ds = t.dataset;
-    if (ds.xc) E.items[+ds.xc].c = +t.value;
-    else if (ds.xt) { const i = +ds.xt, q = E.items[i].q; E.items[i] = { ...xNewItem(t.value), q }; redraw(); }
+    if (ds.mc) E.items[+ds.mc].c = +t.value;
+    else if (ds.mm) { const it = E.items[+ds.mm], j = +t.value; it.c = t.checked ? [...new Set([...it.c, j])].sort((a,b)=>a-b) : it.c.filter(x => x !== j); }
+    else if (ds.xt) { const i = +ds.xt, q = E.items[i].q, nw = xNewItem(t.value); if (q && !["Мәтінді оқы.","Сәйкестендір.","Дұрыс ретке келтір.","Бос орынды толтыр.","Тұжырымдардың дұрыс не бұрыс екенін анықта."].includes(q)) nw.q = q; if (t.value !== "info" && E.items[i].p) nw.p = E.items[i].p; E.items[i] = nw; redraw(); }
     else if (ds.xm === "kind" && !E.id) { $("#xm").value = E.minutes = t.value === "ТЖБ" ? 40 : 20; }
   };
   box.onclick = e => {
     const g = k => e.target.closest(`[data-${k}]`)?.dataset[k];
     let v;
+    if (e.target.id === "xDist") {
+      const sc = E.items.map((it,i) => ({ it, i })).filter(({it}) => it.t !== "info"); if (!sc.length) return;
+      const T = Math.max(sc.length, +E.total || 0), cur = sc.reduce((s,{it}) => s + it.p, 0) || sc.length;
+      sc.forEach(({it}) => it.p = Math.max(1, Math.floor(it.p * T / cur)));
+      let diff = T - sc.reduce((s,{it}) => s + it.p, 0), k = 0;
+      const byBig = sc.slice().sort((a,b) => b.it.p - a.it.p);
+      while (diff !== 0 && k < 500) { const x = byBig[k % byBig.length].it; if (diff > 0) { x.p++; diff--; } else if (x.p > 1) { x.p--; diff++; } k++; }
+      E.total = T; $("#xT").value = T; redraw(); return;
+    }
     if ((v = g("xx")) !== undefined) { E.items.splice(+v, 1); redraw(); }
     else if ((v = g("xu")) !== undefined) { const i = +v; if (i) { [E.items[i-1], E.items[i]] = [E.items[i], E.items[i-1]]; redraw(); } }
-    else if ((v = g("xoa")) !== undefined) { E.items[+v].o.push(""); redraw(); }
-    else if ((v = g("xod")) !== undefined) { const [i,j] = v.split(":").map(Number), it = E.items[i]; it.o.splice(j, 1); if (it.c >= it.o.length || it.c === j) it.c = 0; else if (it.c > j) it.c--; redraw(); }
+    else if ((v = g("xa")) !== undefined) { E.items.push(xNewItem(v)); redraw(); $$("#xItems .xi").pop()?.querySelector("textarea")?.focus(); }
+    else if ((v = g("add")) !== undefined) { const [i, f] = v.split("|"), it = E.items[+i];
+      if (f === "o") it.o.push(""); else if (f === "s") it.s.push({ x:"", v:true }); else if (f === "r") it.r.push("");
+      else if (f === "pair") { it.r.splice(it.l.length, 0, ""); it.l.push(""); }
+      redraw(); }
+    else if ((v = g("del")) !== undefined) { const [i, f, js] = v.split("|"), it = E.items[+i], j = +js;
+      if (f === "pair") { it.l.splice(j, 1); it.r.splice(j, 1); }
+      else if (f === "s") it.s.splice(j, 1);
+      else if (f === "r") it.r.splice(j, 1);
+      else if (f === "o") { it.o.splice(j, 1);
+        if (it.t === "mc") { if (it.c === j || it.c >= it.o.length) it.c = 0; else if (it.c > j) it.c--; }
+        if (it.t === "multi") it.c = it.c.filter(x => x !== j).map(x => x > j ? x - 1 : x); }
+      redraw(); }
   };
-  $("#xAddMc").addEventListener("click", () => { E.items.push(xNewItem("mc")); redraw(); $$("#xItems textarea[data-xq]").pop()?.focus(); });
-  $("#xAddOp").addEventListener("click", () => { E.items.push(xNewItem("open")); redraw(); $$("#xItems textarea[data-xq]").pop()?.focus(); });
   $("#xImpGo").addEventListener("click", () => {
     const got = xParse($("#xImp").value);
     if (!got.length) { $("#xImpMsg").textContent = "Сұрақ табылмады. Үлгідегідей нөмірмен жазыңыз."; return; }
-    E.items = E.items.filter(it => it.q.trim()).concat(got); $("#xImp").value = ""; redraw();
-    $("#xImpMsg").textContent = `${got.length} сұрақ қосылды (тест: ${got.filter(x=>x.t==="mc").length}, ашық: ${got.filter(x=>x.t==="open").length}). Дұрыс жауаптарды тексеріңіз.`;
+    E.items = E.items.filter(it => it.q.trim() || it.t === "info").concat(got); $("#xImp").value = ""; redraw();
+    $("#xImpMsg").textContent = `${got.length} тапсырма қосылды (тест: ${got.filter(x=>x.t==="mc").length}, ашық: ${got.filter(x=>x.t==="open").length}). Дұрыс жауаптарды тексеріңіз.`;
   });
+  const prep = () => E.items.map(it => xClean(JSON.parse(JSON.stringify(it)))).filter(it => it.t === "info" ? it.x : it.q);
   $("#xPrev").addEventListener("click", () => {
-    $("#xPv").innerHTML = `<h3 style="margin:22px 0 10px">Оқушы көрінісі</h3>${E.items.map((it,i) => `<div class="card xq"><div class="xqh"><b>${i+1}.</b><span class="xqt">${esc(it.q)}</span><span class="pill">${it.p} балл</span></div>${it.t==="mc" ? it.o.map((o,j)=>o?`<div class="xo${j===it.c?" on":""}"><i>${XL[j]}</i><span>${esc(o)}</span></div>`:"").join("") : `<div class="empty" style="padding:16px">Оқушы жауабын жазатын өріс</div>`}</div>`).join("")}<p class="small muted">Белгіленген нұсқа — дұрыс жауап (оқушыға көрінбейді).</p>`;
+    const items = prep(), n = xNums(items);
+    $("#xPv").innerHTML = `<h3 style="margin:22px 0 10px">Оқушы көрінісі</h3><p class="small muted" style="margin-bottom:10px">Оқушы осылай көреді: дұрыс жауаптар жасырын, сәйкестендіру мен ретке келтіру араласып шығады.</p>${items.map((it,i) => xCard(xPubItem(it, i), i, n[i], null, true)).join("")}`;
   });
   $("#xSave").addEventListener("click", async () => {
-    const items = E.items.map(it => it.t === "mc" ? { ...it, o: it.o.map(s => s.trim()) } : it).filter(it => it.q.trim());
-    const bad = items.findIndex(it => it.t === "mc" && (it.o.filter(Boolean).length < 2 || !it.o[it.c]));
-    if (E.title.trim().length < 3) { $("#xEe").textContent = "Жұмыстың атауын жазыңыз."; return; }
-    if (!items.length) { $("#xEe").textContent = "Кемінде бір сұрақ қосыңыз."; return; }
-    if (bad >= 0) { $("#xEe").textContent = `${bad+1}-сұрақ: кемінде екі нұсқа жазып, дұрыс жауапты белгілеңіз.`; return; }
+    const items = prep(), err = m => { $("#xEe").textContent = m; };
+    if (E.title.trim().length < 3) return err("Жұмыстың атауын жазыңыз.");
+    if (!items.some(it => it.t !== "info")) return err("Кемінде бір тапсырма қосыңыз.");
+    const bi = items.findIndex(it => xBad(it)); if (bi >= 0) { const n = xNums(items)[bi]; return err(`${n ? n+"-тапсырма" : "Мәтін"}: ${xBad(items[bi])}.`); }
+    const sum = xItemsMax(items); if (sum !== +E.total) return err(`Тапсырмалар балы (${sum}) жалпы балға (${E.total}) тең емес. Балдарды түзетіңіз не «Балды ${E.total}-ге бөлу» батырмасын басыңыз.`);
     const b = $("#xSave"); b.disabled = true;
-    const r = await api("t_exam", { tkey:tkey(), exam:{ ...E, title:E.title.trim(), items } });
-    b.disabled = false; if (!r.ok) { $("#xEe").textContent = r.error || "Қате"; return; }
+    const { total, ...ex } = E;
+    const r = await api("t_exam", { tkey:tkey(), exam:{ ...ex, title:E.title.trim(), items } });
+    b.disabled = false; if (!r.ok) return err(r.error || "Қате");
     toast("Жұмыс сақталды. Оқушыларға көрсету үшін «Ашу» батырмасын басыңыз."); xView = null; XED = null; pTeacher();
   });
 }
@@ -1886,7 +2178,7 @@ function xLive(box){
   const x = TD.exams.find(y => y.id === xView.id); if (!x) { xView = null; return tExams(box); }
   const sound = LS.get(K+"xsound", true);
   box.innerHTML = `<div class="card" id="xLive"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-      <div><h2 style="font-size:22px">Тікелей бақылау: ${esc(x.kind)} · ${esc(x.title)}</h2><p class="small muted">${x.grade?esc(x.grade+(x.letter||""))+"-сынып · ":""}${x.items.length} сұрақ · ${x.minutes} мин · әр 5 секунд сайын жаңарады</p></div>
+      <div><h2 style="font-size:22px">Тікелей бақылау: ${esc(x.kind)} · ${esc(x.title)}</h2><p class="small muted">${x.grade?esc(x.grade+(x.letter||""))+"-сынып · ":""}${x.items.filter(it=>it.t!=="info").length} тапсырма · ${x.minutes} мин · әр 5 секунд сайын жаңарады</p></div>
       <div class="cta"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="xSnd" ${sound?"checked":""} style="width:18px;height:18px"> Дыбыспен ескерту</label>
         <button class="btn ${x.open?"red":"gold"} sm" id="xTog">${x.open?"Жұмысты жабу":"Жұмысты ашу"}</button><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div></div>
     <div class="xsum" id="xSum"></div><div class="live" id="xGrid"><p class="muted">Жүктелуде…</p></div>
@@ -1909,7 +2201,7 @@ function xLive(box){
         const lost = a.status === "active" && now - a.last > 60000;
         if (a.status === "active" && a.away) { cls = "away"; const lastEv = a.ev[a.ev.length-1]; st = `ТЕСТ БЕТІНДЕ ЕМЕС${lastEv?` · ${fmtT(now - lastEv.at)}`:""}`; }
         else if (a.status !== "active") { cls = a.leaves ? "done warn" : "done"; st = a.status === "graded" ? `Бағаланды: ${a.score}/${a.max}` : "Тапсырды"; }
-        else { cls = a.leaves ? "warn" : lost ? "lost" : "act"; st = lost ? "Байланыс жоқ" : `Жазып жатыр · ${a.answered}/${x.items.length}`; }
+        else { cls = a.leaves ? "warn" : lost ? "lost" : "act"; st = lost ? "Байланыс жоқ" : `Жазып жатыр · ${a.answered}/${x.items.filter(it=>it.t!=="info").length}`; }
       }
       const away = a ? a.ev.reduce((t,e) => t + (e.ms || 0), 0) : 0;
       return `<div class="lc ${cls}"><b>${esc(s.name)}</b><span class="small">${esc(st)}</span>${a&&a.leaves?`<span class="lw">Шыққан: ${a.leaves} рет${away?` · ${fmtT(away)}`:""}</span>`:""}</div>`; }).join("")
@@ -1941,43 +2233,64 @@ function xLive(box){
   };
   clearInterval(XLV.t); poll(); XLV.t = setInterval(poll, 5000);
 }
+/* ---------- Нәтижелер және мұғалімнің тексеруі ---------- */
+function xAnsView(it, v){
+  const no = v === null || v === undefined || v === "" || (Array.isArray(v) && !xAnswered(v));
+  const mk = ok => `<span class="${ok?"xok":"xno"}">${ok?"✓":"✗"}</span>`;
+  if (no) return `<p class="small"><i>жауапсыз</i></p>`;
+  switch (it.t) {
+    case "mc": { const ok = +v === +it.c; return `<p class="small">${mk(ok)} ${esc(XL[v]+") "+(it.o[v]||""))}${ok?"":` · дұрысы: ${esc(XL[it.c]+") "+it.o[it.c])}`}</p>`; }
+    case "multi": return `<p class="small">Белгілегені: ${v.map(j => `${mk(it.c.includes(+j))} ${esc(XL[j]+") "+(it.o[j]||""))}`).join("; ")}</p><p class="small muted">Дұрысы: ${it.c.map(j => esc(XL[j]+") "+it.o[j])).join("; ")}</p>`;
+    case "tf": return it.s.map((x,k) => { const a = v[k]; return `<p class="small">${a===null||a===undefined?"<i>—</i>":mk(!!a===x.v)} ${esc(x.x)} — <b>${a===null||a===undefined?"жауапсыз":a?"Дұрыс":"Бұрыс"}</b>${a!==null&&a!==undefined&&!!a!==x.v?` (дұрысы: ${x.v?"Дұрыс":"Бұрыс"})`:""}</p>`; }).join("");
+    case "match": return it.l.map((l,k) => { const a = v[k]; return `<p class="small">${a===null||a===undefined?"<i>—</i>":mk(+a===k)} ${esc(l)} → <b>${a===null||a===undefined?"жауапсыз":esc(it.r[a]||"")}</b>${a!==null&&a!==undefined&&+a!==k?` (дұрысы: ${esc(it.r[k])})`:""}</p>`; }).join("");
+    case "order": return `<ol class="small" style="padding-left:20px">${v.map((k,p) => `<li>${mk(+k===p)} ${esc(it.o[k]||"")}</li>`).join("")}</ol>`;
+    case "fill": { const g = xGaps(it.g).ans; return g.map((ans,k) => { const a = v[k] || "", ok = ans.some(x => xNorm(x) === xNorm(a)); return `<p class="small">${mk(ok)} ${k+1}-бос орын: <b>${a?esc(a):"<i>бос</i>"}</b>${ok?"":` (дұрысы: ${esc(ans.join(" / "))})`}</p>`; }).join(""); }
+    case "short": { const ok = it.a.some(x => xNorm(x) === xNorm(v)); return `<p class="small">${mk(ok)} <b>${esc(v)}</b>${ok?"":` · дұрысы: ${esc(it.a.join(" / "))}`}</p>`; }
+  }
+  return "";
+}
 function xResults(box){
   const x = TD.exams.find(y => y.id === xView.id); if (!x) { xView = null; return tExams(box); }
-  const at = TD.attempts.filter(a => a.eid === x.id).sort((a,b) => a.name.localeCompare(b.name, "kk")), max = xItemsMax(x.items);
-  const hasOpen = x.items.some(it => it.t === "open");
-  const auto = a => x.items.reduce((s,it,i) => s + (it.t==="mc" && a.ans[i] !== null && a.ans[i] !== undefined && +a.ans[i] === +it.c ? +it.p : 0), 0);
+  const items = x.items.map(it => xClean(it)), nums = xNums(items);
+  const at = TD.attempts.filter(a => a.eid === x.id).sort((a,b) => (a.status==="done"?0:1) - (b.status==="done"?0:1) || a.name.localeCompare(b.name, "kk")), max = xItemsMax(items);
+  const hasOpen = xHasOpen(items), amax = xAutoMaxOf(items), omax = max - amax;
+  const auto = a => xAutoOf(items, a.ans || []);
+  const man = a => a.status === "graded" ? xR((a.man||[]).reduce((s,v)=>s+(+v||0),0)) : null;
   const tot = a => a.status === "graded" ? a.score : null;
-  const graded = at.filter(a => a.status === "graded"), avg = graded.length ? graded.reduce((s,a)=>s+pct(a.score,max),0)/graded.length : null;
+  const graded = at.filter(a => a.status === "graded"), need = at.filter(a => a.status === "done").length, avg = graded.length ? graded.reduce((s,a)=>s+pct(a.score,max),0)/graded.length : null;
   box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-      <div><h2 style="font-size:22px">Нәтижелер: ${esc(x.kind)} · ${esc(x.title)}</h2><p class="small muted">Тапсырғаны: ${at.filter(a=>a.status!=="active").length} · бағаланғаны: ${graded.length}${avg!==null?` · орташа: ${Math.round(avg)}%`:""} · ең жоғары балл: ${max}</p></div>
+      <div><h2 style="font-size:22px">Нәтижелер: ${esc(x.kind)} · ${esc(x.title)}</h2><p class="small muted">Тапсырғаны: ${at.filter(a=>a.status!=="active").length} · бағаланғаны: ${graded.length}${avg!==null?` · орташа: ${Math.round(avg)}%`:""} · жалпы балл: ${max} (компьютер: ${amax}${hasOpen?`, мұғалім: ${omax}`:""})</p>
+        ${need ? `<p class="pill wait" style="margin-top:6px;white-space:normal">Тексеруді күтуде: ${need} жұмыс. Компьютер өз бөлігін тексерді, сізге тек эссе / ашық жауаптар қалды.</p>` : ""}</div>
       <div class="cta"><button class="btn ghost sm" id="xCsv">CSV жүктеу</button><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div></div>
-    ${at.length ? `<div class="tscroll" style="margin-top:14px"><table><thead><tr><th>Оқушы</th><th>Күйі</th><th class="n">Тест</th>${hasOpen?`<th class="n">Ашық</th>`:""}<th class="n">Барлығы</th><th class="n">%</th><th class="n">Беттен шығу</th></tr></thead><tbody>
-      ${at.map(a => `<tr><td>${esc(a.name)} <span class="muted small">${esc(a.cls)}</span></td><td>${a.status==="active"?`<span class="pill wait">Жазып жатыр</span>`:a.status==="graded"?`<span class="pill ok">Бағаланды</span>`:`<span class="pill">Тексеру керек</span>`}</td>
-        <td class="n">${auto(a)}</td>${hasOpen?`<td class="n">${a.status==="graded"?(a.score-auto(a)):"–"}</td>`:""}<td class="n"><b>${tot(a)??"–"}</b> / ${max}</td><td class="n">${tot(a)!==null?pct(tot(a),max):"–"}</td><td class="n" style="${a.leaves?"color:var(--r);font-weight:700":""}">${a.leaves}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty" style="margin-top:14px">Әзірге ешкім тапсырған жоқ.</div>`}
+    ${at.length ? `<div class="tscroll" style="margin-top:14px"><table><thead><tr><th>Оқушы</th><th>Күйі</th><th class="n">Компьютер<br><span class="muted small">/ ${amax}</span></th>${hasOpen?`<th class="n">Мұғалім<br><span class="muted small">/ ${omax}</span></th>`:""}<th class="n">Барлығы</th><th class="n">%</th><th class="n">Беттен шығу</th></tr></thead><tbody>
+      ${at.map(a => `<tr><td>${esc(a.name)} <span class="muted small">${esc(a.cls)}</span></td><td>${a.status==="active"?`<span class="pill wait">Жазып жатыр</span>`:a.status==="graded"?`<span class="pill ok">Бағаланды</span>`:`<span class="pill bad">Тексеру керек</span>`}</td>
+        <td class="n">${auto(a)}</td>${hasOpen?`<td class="n">${man(a)??"–"}</td>`:""}<td class="n"><b>${tot(a)??"–"}</b> / ${max}</td><td class="n">${tot(a)!==null?pct(tot(a),max):"–"}</td><td class="n" style="${a.leaves?"color:var(--r);font-weight:700":""}">${a.leaves}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty" style="margin-top:14px">Әзірге ешкім тапсырған жоқ.</div>`}
   </div>
-  ${at.map(a => `<details class="card xres" data-a="${esc(a.id)}" style="margin-top:12px"><summary><b>${esc(a.name)}</b> <span class="muted small">${esc(a.cls)}</span> · ${tot(a)!==null?`${tot(a)}/${max}`:"тексерілмеген"}${a.leaves?` · <span style="color:var(--r);font-weight:700">беттен шығу: ${a.leaves}</span>`:""}</summary>
+  ${at.map(a => { const ans = a.ans || [];
+    return `<details class="card xres" data-a="${esc(a.id)}" style="margin-top:12px" ${a.status==="done"&&need<=3?"open":""}><summary><b>${esc(a.name)}</b> <span class="muted small">${esc(a.cls)}</span> · ${tot(a)!==null?`${tot(a)}/${max}`:a.status==="done"?`компьютер: ${auto(a)}/${amax} · <span style="color:var(--r)">эссені тексеріңіз</span>`:"жазып жатыр"}${a.leaves?` · <span style="color:var(--r);font-weight:700">беттен шығу: ${a.leaves}</span>`:""}</summary>
     ${a.ev.length ? `<p class="small" style="margin:10px 0;color:var(--r)">Шығу уақыттары: ${a.ev.map(e => `${fmtHM(e.at)}${e.ms?` (${fmtT(e.ms)})`:""}`).join(", ")}</p>` : `<p class="small muted" style="margin:10px 0">Тест бетінен шықпаған.</p>`}
-    ${x.items.map((it,i) => { const v = a.ans[i];
-      if (it.t === "mc") { const ok = v !== null && v !== undefined && +v === +it.c;
-        return `<div class="xra"><p><b>${i+1}.</b> ${esc(it.q)} <span class="pill ${ok?"ok":"bad"}">${ok?it.p:0}/${it.p}</span></p><p class="small">Жауабы: ${v===null||v===undefined?"<i>жауапсыз</i>":esc(XL[v]+") "+(it.o[v]||""))}${ok?"":` · дұрысы: ${esc(XL[it.c]+") "+it.o[it.c])}`}</p></div>`; }
-      const m = a.man?.[i] ?? 0;
-      return `<div class="xra"><p><b>${i+1}.</b> ${esc(it.q)} <span class="pill">${it.p} балл</span></p>${it.d?`<p class="small muted">Дескриптор: ${esc(it.d)}</p>`:""}
+    ${hasOpen ? `<h4 class="xrh">Мұғалім тексеретін тапсырмалар</h4>${items.map((it,i) => it.t !== "open" ? "" : (() => { const m = a.man?.[i] ?? 0, v = ans[i];
+      return `<div class="xra"><p><b>${nums[i]}.</b> ${esc(it.q)} <span class="pill">${it.p} балл</span></p>${it.d?`<p class="small muted">Дескриптор: ${esc(it.d)}</p>`:""}
         <div class="txt" style="margin:6px 0">${v?esc(v):"<i>жауапсыз</i>"}</div>
-        <label class="small" style="display:flex;gap:8px;align-items:center">Балл <select data-m="${i}" style="width:auto;min-height:38px">${Array.from({length:it.p+1},(_,k)=>`<option ${k===m?"selected":""}>${k}</option>`).join("")}</select></label></div>`; }).join("")}
-    <div class="cta" style="margin-top:12px">${a.status!=="active"?`<button class="btn sm" data-sv="${esc(a.id)}">${a.status==="graded"?"Бағаны жаңарту":"Бағалау"}</button>`:""}<button class="btn ghost sm" data-rs="${esc(a.id)}">Қайта тапсыруға рұқсат</button></div>
-  </details>`).join("")}`;
+        <label class="small" style="display:flex;gap:8px;align-items:center">Балл <input type="number" data-m="${i}" min="0" max="${it.p}" step="0.5" value="${m}" style="width:90px;min-height:38px;padding:6px 8px"> / ${it.p}</label></div>`; })()).join("")}` : ""}
+    <details class="xauto"${hasOpen?"":" open"}><summary>Компьютер тексерген тапсырмалар: <b>${auto(a)}</b> / ${amax} балл</summary>
+      ${items.map((it,i) => !xIsAuto(it) ? "" : (() => { const sc = xScore(it, ans[i]);
+        return `<div class="xra"><p><b>${nums[i]}.</b> ${esc(it.q)} <span class="pill ${sc>=it.p?"ok":sc>0?"wait":"bad"}">${sc}/${it.p}</span> <span class="small muted">${esc(XTYPES[it.t])}</span></p>${xAnsView(it, ans[i])}</div>`; })()).join("")}</details>
+    <div class="cta" style="margin-top:12px">${a.status!=="active"&&hasOpen?`<button class="btn sm" data-sv="${esc(a.id)}">${a.status==="graded"?"Бағаны жаңарту":"Бағалап, қорытынды балды шығару"}</button>`:""}<button class="btn ghost sm" data-rs="${esc(a.id)}">Қайта тапсыруға рұқсат</button></div>
+  </details>`; }).join("")}`;
   $("#xBack").addEventListener("click", () => { xView = null; drawTeacher(); });
   $("#xCsv").addEventListener("click", () => {
-    const rows = [["Оқушы","Сынып","Тест","Ашық","Барлығы","Ең жоғары","%","Беттен шығу"], ...at.map(a => [a.name, a.cls, auto(a), a.status==="graded"?a.score-auto(a):"", tot(a)??"", max, tot(a)!==null?pct(tot(a),max):"", a.leaves])];
+    const rows = [["Оқушы","Сынып","Компьютер","Мұғалім","Барлығы","Ең жоғары","%","Беттен шығу"], ...at.map(a => [a.name, a.cls, auto(a), man(a)??"", tot(a)??"", max, tot(a)!==null?pct(tot(a),max):"", a.leaves])];
     const csv = "﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
     const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" })); l.download = `${x.kind}-${x.title}.csv`.replace(/[\\/:*?"<>|]/g, "_"); document.body.appendChild(l); l.click(); l.remove();
   });
   box.onclick = async e => {
     const sv = e.target.closest("[data-sv]"), rs = e.target.closest("[data-rs]");
-    if (sv) { const d = sv.closest("[data-a]"), man = x.items.map((it,i) => it.t === "open" ? +($(`select[data-m="${i}"]`, d)?.value || 0) : 0);
-      sv.disabled = true; const r = await api("t_x_grade", { tkey:tkey(), aid:sv.dataset.sv, man }); sv.disabled = false;
+    if (sv) { const d = sv.closest("[data-a]"), mm = items.map((it,i) => it.t === "open" ? Math.max(0, Math.min(it.p, xR(+($(`input[data-m="${i}"]`, d)?.value || 0)))) : 0);
+      sv.disabled = true; const r = await api("t_x_grade", { tkey:tkey(), aid:sv.dataset.sv, man:mm }); sv.disabled = false;
       if (!r.ok) { toast(r.error||"Қате"); return; }
-      const a = TD.attempts.find(y => y.id === sv.dataset.sv); a.man = man; a.score = auto(a) + man.reduce((s,v)=>s+v,0); a.status = "graded"; toast("Баға сақталды"); xResults(box); }
+      const a = TD.attempts.find(y => y.id === sv.dataset.sv); a.man = mm; a.score = xR(auto(a) + mm.reduce((s,v)=>s+v,0)); a.status = "graded";
+      toast(`Қорытынды балл: ${a.score} / ${max}`); xResults(box); }
     if (rs) { if (rs.dataset.sure !== "1") { rs.dataset.sure = "1"; rs.textContent = "Растау: жауаптары өшеді"; return; }
       const r = await api("t_x_reset", { tkey:tkey(), aid:rs.dataset.rs }); if (r.ok) { toast("Оқушы қайта тапсыра алады"); pTeacher(); } }
   };
