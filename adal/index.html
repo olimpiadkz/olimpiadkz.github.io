@@ -316,6 +316,46 @@ footer .femb{width:30px;flex:none}
 
 /* Карточкаларды басып шығару */
 #printArea{display:none}
+/* БЖБ / ТЖБ */
+body.exam-on .top,body.exam-on footer{display:none}
+.xpage{padding-top:0}
+body.exam-red .xpage{box-shadow:inset 0 0 0 6px var(--r);min-height:100vh}
+.xhead{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;margin-bottom:16px}
+.xhead .xt{font-size:15px}.xhead .xr{display:flex;gap:10px;align-items:center}
+.xtime{font:700 22px var(--head);font-variant-numeric:tabular-nums}.xtime.low{color:var(--r)}
+.xq{margin-bottom:12px;padding:18px}
+.xqh{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px;font-size:17px}.xqh .xqt{flex:1;white-space:pre-wrap}
+.xo{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:46px;margin-bottom:8px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.xo i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--mist2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.xo:hover{border-color:var(--ink)}.xo.on{border-color:var(--ink);background:var(--mist)}.xo.on i{background:var(--ink);color:#fff}
+.xrules{padding-left:20px}.xrules li{margin:6px 0}
+.xscore{font:700 56px/1 var(--head);margin-top:10px}.xscore span{font-size:20px;color:var(--muted)}
+#xAlarm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;background:#c81e12;animation:xpulse .9s infinite alternate}
+#xAlarm>div{max-width:520px}#xAlarm h2{font-size:clamp(28px,6vw,44px);margin:10px 0}#xAlarm p{font-size:18px;margin-bottom:22px}
+#xAlarm .btn{background:#fff;color:#8f1008;font-size:17px}
+.xbang{width:84px;height:84px;margin:0 auto;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;font:800 52px var(--head)}
+@keyframes xpulse{from{background:#e8291b}to{background:#8f1008}}
+.xcard{margin-bottom:12px;padding:18px}.xch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.xch h3{font-size:18px}
+.xi{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:var(--mist)}
+.xih{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.xops{margin-top:8px}.xop{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.xrad{display:flex;gap:4px;align-items:center;cursor:pointer}.xrad input{width:20px;height:20px;accent-color:var(--g)}
+.xtot{min-height:46px;display:flex;align-items:center;gap:4px}
+.ximp{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}.ximp summary{cursor:pointer;font-weight:600}
+.xsum{display:flex;gap:8px 20px;flex-wrap:wrap;margin:14px 0;font-size:15px}.xsum .red{color:var(--r);font-weight:600}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.lc{display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.lc .small{color:var(--muted)}.lc .lw{font-size:13px;font-weight:700;color:var(--r)}
+.lc.act{border-color:#9fb4ff}.lc.done{border-color:var(--g);background:#f2fbf5}.lc.lost{border-color:var(--y);background:#fff8ea}.lc.idle{opacity:.55}
+.lc.warn{border-color:var(--r)}
+.lc.away{border-color:var(--r);background:#fde7e4;animation:xblink .8s infinite alternate}.lc.away .small{color:#9e2418;font-weight:700}
+.blink{animation:xblink .8s infinite alternate}
+@keyframes xblink{from{box-shadow:0 0 0 0 rgba(236,68,54,.0)}to{box-shadow:0 0 0 6px rgba(236,68,54,.35)}}
+body.t-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;box-shadow:inset 0 0 0 12px var(--r),inset 0 0 120px rgba(236,68,54,.55);animation:tflash .5s 8 alternate}
+@keyframes tflash{from{opacity:1}to{opacity:.15}}
+.xra{border-top:1px solid var(--line);padding:10px 0}
+.xres summary{cursor:pointer}
+.xra .txt{white-space:pre-wrap;background:var(--mist);border-radius:10px;padding:12px;font-size:15.5px;font-family:var(--serif)}
 @media print{
   body.printing>*:not(#printArea){display:none!important}
   body.printing #printArea{display:block}
@@ -495,17 +535,22 @@ const BANK = [
 const MAX = CRIT.map(c=>c[1]);
 const sum = a => (a||[]).reduce((x,y)=>x+(+y||0),0);
 const Mock = {
-  db(){ let db = LS.get(K+"db", null); if (!db){ db = { phase:"pre", students:[], tasks:[], works:[], survey:[], quiz:[] }; LS.set(K+"db", db); } return db; },
+  db(){ let db = LS.get(K+"db", null); if (!db){ db = { phase:"pre", students:[], tasks:[], works:[], survey:[], quiz:[] }; LS.set(K+"db", db); } db.exams = db.exams || []; db.attempts = db.attempts || []; return db; },
   save(db){ LS.set(K+"db", db); },
   async call(action, d){
     const db = this.db();
     const me = () => db.students.find(s => s.token === d.token);
     const tOk = () => d.tkey === "demo";
+    const xMax = items => items.reduce((a,it)=>a+(+it.p||0),0);
+    const xAutoM = (items, ans) => items.reduce((a,it,i)=>a+(it.t==="mc" && ans[i]!==null && ans[i]!==undefined && +ans[i]===+it.c ? +it.p : 0),0);
+    const xPub = x => ({ ...x, items: x.items.map(it => it.t==="mc" ? { t:"mc", q:it.q, o:it.o, p:it.p } : { t:"open", q:it.q, p:it.p }) });
+    const clsOk = (x, st) => (!x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === st.cls.replace(/^\d+/,""));
+    const myAtt = st => db.attempts.find(a => a.id === d.aid && a.sid === st.id);
     switch(action){
       case "register": {
         const cls = d.grade + String(d.letter).toUpperCase();
         if (db.students.some(s => s.name.toLowerCase() === d.name.toLowerCase() && s.cls === cls)) return { ok:false, error:"Бұл сыныпта осындай есім бар. Тегіңнің бірінші әрпін қос (мысалы: Аружан С.)." };
-        const st = { id:"s"+Date.now(), token:"t"+Math.random().toString(36).slice(2), name:d.name, cls, grade:+d.grade, pin:d.pin };
+        const st = { id:"s"+Date.now()+Math.random().toString(36).slice(2,6), token:"t"+Math.random().toString(36).slice(2), name:d.name, cls, grade:+d.grade, pin:d.pin };
         db.students.push(st); this.save(db); return { ok:true, token:st.token };
       }
       case "login": {
@@ -519,7 +564,9 @@ const Mock = {
         return { ok:true, me:{ name:st.name, cls:st.cls, grade:st.grade },
           tasks: db.tasks.filter(t => (!t.grade || t.grade === st.grade) && (!t.letter || t.letter === letter)),
           works: db.works.filter(w => w.sid === st.id), phase: db.phase,
-          surveyDone: db.survey.filter(s=>s.sid===st.id).map(s=>s.phase), quiz };
+          surveyDone: db.survey.filter(s=>s.sid===st.id).map(s=>s.phase), quiz,
+          exams: db.exams.filter(x => clsOk(x, st) && (x.open || db.attempts.some(a => a.eid===x.id && a.sid===st.id))).map(x => { const a = db.attempts.find(y => y.eid===x.id && y.sid===st.id);
+            return { id:x.id, kind:x.kind, title:x.title, subject:x.subject, minutes:x.minutes, open:!!x.open, n:x.items.length, max:xMax(x.items), att: a ? { id:a.id, status:a.status, auto:a.auto, score:a.score, leaves:a.leaves } : null }; }) };
       }
       case "submit": {
         const st = me(); if (!st) return { ok:false, error:"AUTH" };
@@ -543,9 +590,62 @@ const Mock = {
         if (!db.quiz.some(q=>q.sid===st.id && q.qid===d.qid)) { db.quiz.push({ sid:st.id, cls:st.cls, qid:d.qid, choice:d.choice, ok:!!d.ok }); this.save(db); }
         return { ok:true };
       }
+      case "x_start": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        const x = db.exams.find(e => e.id === d.eid); if (!x || !clsOk(x, st)) return { ok:false, error:"Жұмыс табылмады." };
+        let a = db.attempts.find(y => y.eid === x.id && y.sid === st.id);
+        if (a && a.status !== "active") return { ok:false, error:"Бұл жұмысты тапсырып қойдың." };
+        if (!x.open) return { ok:false, error:"Жұмыс әзірге жабық. Мұғалім ашқанын күт." };
+        if (!a) { a = { id:"a"+Date.now()+Math.random().toString(36).slice(2,6), eid:x.id, sid:st.id, name:st.name, cls:st.cls, ans:x.items.map(()=>null), auto:0, man:[], score:null, max:xMax(x.items), status:"active", leaves:0, ev:[], away:false, start:Date.now(), last:Date.now(), end:0 }; db.attempts.push(a); this.save(db); }
+        return { ok:true, exam:xPub(x), att:{ ...a }, now:Date.now() };
+      }
+      case "x_save": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        const a = myAtt(st); if (!a) return { ok:false, error:"Жұмыс табылмады." };
+        if (a.status !== "active") return { ok:true, done:true };
+        const x = db.exams.find(e => e.id === a.eid);
+        a.ans = (d.ans||[]).slice(0, x.items.length); a.last = Date.now(); this.save(db);
+        return { ok:true, open:!!x.open, now:Date.now() };
+      }
+      case "x_event": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        const a = myAtt(st); if (!a || a.status !== "active") return { ok:true };
+        if (d.kind === "out") { if (a.away) return { ok:true }; a.leaves++; a.away = true; a.ev.push({ at:Date.now(), ms:0, how:d.how||"" }); }
+        else { const e = a.ev[a.ev.length-1]; if (e && !e.ms) e.ms = Math.max(0, +d.ms||0); a.away = false; }
+        a.last = Date.now(); this.save(db); return { ok:true };
+      }
+      case "x_submit": {
+        const st = me(); if (!st) return { ok:false, error:"AUTH" };
+        const a = myAtt(st); if (!a) return { ok:false, error:"Жұмыс табылмады." };
+        if (a.status !== "active") return { ok:true, auto:a.auto, max:a.max };
+        const x = db.exams.find(e => e.id === a.eid), hasOpen = x.items.some(it => it.t === "open");
+        a.ans = (d.ans||a.ans).slice(0, x.items.length); a.auto = xAutoM(x.items, a.ans); a.score = hasOpen ? null : a.auto; a.status = hasOpen ? "done" : "graded"; a.away = false; a.end = a.last = Date.now();
+        this.save(db); return { ok:true, auto:a.auto, max:xMax(x.items), hasOpen };
+      }
+      case "t_live": if (!tOk()) return { ok:false, error:"AUTH" };
+        return { ok:true, now:Date.now(), attempts: db.attempts.filter(a => a.eid === d.eid).map(({ans,man,...a}) => ({ ...a, answered:(ans||[]).filter(v => v!==null && v!=="").length })) };
+      case "t_exam": {
+        if (!tOk()) return { ok:false, error:"AUTH" };
+        const x = d.exam || {}; if (!x.title || x.title.length < 3) return { ok:false, error:"Жұмыстың атауын жазыңыз." };
+        if (!(x.items||[]).length) return { ok:false, error:"Кемінде бір сұрақ қосыңыз." };
+        const old = x.id ? db.exams.find(e => e.id === x.id) : null;
+        const row = { id: old ? old.id : "x"+Date.now(), kind: x.kind === "ТЖБ" ? "ТЖБ" : "БЖБ", title:x.title, subject:x.subject||"", grade:+x.grade||0, letter:String(x.letter||"").toUpperCase(), minutes:Math.max(5, Math.min(180, +x.minutes||40)), open: old ? old.open : false, items:x.items, created: old ? old.created : Date.now() };
+        if (old) Object.assign(old, row); else db.exams.push(row);
+        this.save(db); return { ok:true, id:row.id };
+      }
+      case "t_exam_open": { if (!tOk()) return { ok:false }; const x = db.exams.find(e => e.id === d.id); if (!x) return { ok:false, error:"Жұмыс табылмады." }; x.open = !!d.open; this.save(db); return { ok:true }; }
+      case "t_exam_del": if (!tOk()) return { ok:false }; db.exams = db.exams.filter(e => e.id !== d.id); this.save(db); return { ok:true };
+      case "t_x_grade": {
+        if (!tOk()) return { ok:false };
+        const a = db.attempts.find(y => y.id === d.aid); if (!a) return { ok:false, error:"Жұмыс табылмады." };
+        const x = db.exams.find(e => e.id === a.eid);
+        a.man = x.items.map((it,i) => it.t === "open" ? Math.max(0, Math.min(it.p, +(d.man||[])[i]||0)) : 0);
+        a.auto = xAutoM(x.items, a.ans); a.score = a.auto + a.man.reduce((s,v)=>s+v,0); a.status = "graded"; this.save(db); return { ok:true };
+      }
+      case "t_x_reset": if (!tOk()) return { ok:false }; db.attempts = db.attempts.filter(a => a.id !== d.aid); this.save(db); return { ok:true };
       case "t_login": return d.pin === "2026" ? { ok:true, tkey:"demo" } : { ok:false, error:"PIN қате." };
       case "t_data": if (!tOk()) return { ok:false, error:"AUTH" };
-        return { ok:true, phase:db.phase, students:db.students.map(({token,pin,...s})=>s), tasks:db.tasks, works:db.works, survey:db.survey, quiz:db.quiz };
+        return { ok:true, phase:db.phase, students:db.students.map(({token,pin,...s})=>s), tasks:db.tasks, works:db.works, survey:db.survey, quiz:db.quiz, exams:db.exams, attempts:db.attempts };
       case "t_grade": {
         if (!tOk()) return { ok:false, error:"AUTH" };
         const w = db.works.find(x=>x.id===d.id); if (!w) return { ok:false, error:"Жұмыс табылмады." };
@@ -566,10 +666,10 @@ const Mock = {
   }
 };
 /* ================= API ================= */
-async function api(action, d = {}){
+async function api(action, d = {}, opt = {}){
   if (DEMO) return Mock.call(action, d);
   try {
-    const r = await fetch(CONFIG.endpoint, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...d }) });
+    const r = await fetch(CONFIG.endpoint, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...d }), keepalive: !!opt.keep });
     return await r.json();
   } catch(e){ return { ok:false, error:"Байланыс жоқ. Интернетті тексеріп, қайталаңыз." }; }
 }
@@ -1055,6 +1155,7 @@ async function pCabinet(){
     <div class="hello"><div><h1>Сәлем, ${esc(r.me.name)}!</h1><p class="muted">${esc(r.me.cls)}-сынып · тапсырылған жұмыс: ${r.works.length} · бағаланған: ${graded.length}</p></div>
       <div class="cta"><a class="btn gold" href="#/jaz/free">Еркін жазба тапсыру</a><button class="btn light" id="out">Шығу</button></div></div>
     ${surveyOpen ? `<div class="card" style="margin-top:18px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;border:2px solid var(--gold)"><div><h3>Сауалнама: ${r.phase==="pre"?"бастапқы":"қорытынды"}</h3><p class="muted">8 сұрақ, 2 минут. Дұрыс не бұрыс жауап жоқ, шын ойыңды белгіле.</p></div><a class="btn gold" href="#/saualnama">Толтыру</a></div>` : ""}
+    ${examsCard(r.exams)}
     <div class="grid g2" style="margin-top:18px;align-items:start">
       <div class="card"><h2 style="font-size:22px">Тапсырмалар</h2>
         ${r.tasks.length ? r.tasks.map(t => { const w = byTask[t.id]; return `<div class="task"><div><h3>${esc(t.title)}</h3><p class="small muted">${esc(t.kind||"Жазба")}${t.due?` · мерзімі: ${fmtD(new Date(t.due+"T00:00:00").getTime())}`:""}</p>${t.note?`<p class="small">${esc(t.note)}</p>`:""}</div>
@@ -1214,12 +1315,12 @@ function drawTeacher(){
   const wait = TD.works.filter(w=>w.status!=="graded").length;
   app.innerHTML = `<div class="page"><div class="wrap">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Мұғалім панелі</h1><div class="cta"><button class="btn ghost sm" id="tRe">Жаңарту</button><button class="btn ghost sm" id="tOut">Шығу</button></div></div>
-    <div class="tabs" id="tt">${[["queue",`Тексеру (${wait})`],["tasks","Тапсырмалар"],["students","Оқушылар"],["stats","Статистика"],["settings","Баптау"]].map(([k,l])=>`<button data-t="${k}" class="${tTab===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="tabs" id="tt">${[["queue",`Тексеру (${wait})`],["tasks","Тапсырмалар"],["exams","БЖБ / ТЖБ"],["students","Оқушылар"],["stats","Статистика"],["settings","Баптау"]].map(([k,l])=>`<button data-t="${k}" class="${tTab===k?"on":""}">${l}</button>`).join("")}</div>
     <div id="tb"></div></div></div>`;
-  $("#tt").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; tTab=b.dataset.t; drawTeacher(); });
+  $("#tt").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; tTab=b.dataset.t; xView=null; drawTeacher(); });
   $("#tRe").addEventListener("click", pTeacher);
   $("#tOut").addEventListener("click", () => { setTkey(null); location.hash="#/"; });
-  ({ queue:tQueue, tasks:tTasks, students:tStudents, stats:tStats, settings:tSettings })[tTab]($("#tb"));
+  ({ queue:tQueue, tasks:tTasks, exams:tExams, students:tStudents, stats:tStats, settings:tSettings })[tTab]($("#tb"));
 }
 const classes = () => [...new Set(TD.students.map(s=>s.cls))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
 
@@ -1428,15 +1529,428 @@ function tSettings(box){
   $("#reset")?.addEventListener("click", e => { const b=e.currentTarget; if (b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Растау"; return; } LS.set(K+"db", { phase:"pre", students:[], tasks:[], works:[], survey:[], quiz:[] }); LS.del(K+"token"); toast("Тазартылды"); pTeacher(); });
 }
 
+/* ================= БЖБ / ТЖБ ================= */
+const XL = "АБВГДЕ";
+const fmtT = ms => { ms = Math.max(0, ms); const m = Math.floor(ms/60000), s = Math.floor(ms%60000/1000); return m + ":" + String(s).padStart(2,"0"); };
+const fmtHM = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+let AC = null;
+function beep(){
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    [0, .45].forEach(t => { const o = AC.createOscillator(), g = AC.createGain(); o.type = "square"; o.frequency.value = 880; g.gain.value = .07; o.connect(g); g.connect(AC.destination); o.start(AC.currentTime + t); o.stop(AC.currentTime + t + .3); });
+  } catch(_) {}
+}
+const xFull = () => { try { const el = document.documentElement; if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(()=>{}); } catch(_) {} };
+const xExitFull = () => { try { if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); } catch(_) {} };
+
+/* ---------- Оқушы: жұмыс орындау ---------- */
+let XS = null;
+function xStop(){
+  if (!XS) return;
+  clearInterval(XS.tick); clearInterval(XS.saveT);
+  app.removeEventListener("click", XS.hc); app.removeEventListener("input", XS.hi);
+  document.removeEventListener("visibilitychange", XS.h1); window.removeEventListener("blur", XS.h2); document.removeEventListener("fullscreenchange", XS.h3);
+  document.body.classList.remove("exam-on","exam-red"); $("#xAlarm")?.remove();
+  XS = null;
+}
+function xLeaveNav(){ // оқушы тест бетінен сайттың басқа бетіне кетті
+  if (!XS || XS.sending) return;
+  if (!XS.out) api("x_event", { token:token(), aid:XS.att.id, kind:"out", how:"nav" }, { keep:true });
+  xExitFull(); xStop();
+}
+async function pExam(id){
+  if (!READY) return notReady();
+  if (!token()) { location.hash = "#/kiru"; return; }
+  xStop(); loading();
+  const r = await loadMe(); if (!r) return;
+  const x = (r.exams||[]).find(e => e.id === id);
+  if (!x) { app.innerHTML = `<div class="page"><div class="wrap" style="max-width:720px"><div class="empty">Жұмыс табылмады немесе әзірге жабық.</div><p style="margin-top:14px"><a class="btn ghost sm" href="#/kabinet">Кабинетке оралу</a></p></div></div>`; return; }
+  if (x.att && x.att.status !== "active") return xDoneView(x, null);
+  const cont = x.att && x.att.status === "active";
+  app.innerHTML = `<div class="page"><div class="wrap" style="max-width:720px">
+    <p class="small muted"><a href="#/kabinet">Кабинет</a> / ${esc(x.kind)}</p>
+    <h1 style="margin:6px 0 4px">${esc(x.title)}</h1>
+    <p class="muted">${esc(x.kind)}${x.subject?` · ${esc(x.subject)}`:""} · ${x.n} сұрақ · ${x.max} балл · ${x.minutes} минут</p>
+    <div class="card" style="margin-top:20px;border:2px solid var(--r)">
+      <h2 style="font-size:20px;margin-bottom:10px">Адалдық ережесі</h2>
+      <ul class="xrules">
+        <li>Жұмыс басталғанда экран толық экран режиміне өтеді.</li>
+        <li><b>Басқа бетке, қосымшаға немесе терезеге өтсең, экран қызарады және мұғалімге бірден белгі барады.</b> Әр шығу уақытымен бірге тіркеледі.</li>
+        <li>Жауаптар өздігінен сақталып отырады. Байланыс үзілсе де, жазғаның жоғалмайды.</li>
+        <li>Уақыт біткенде жұмыс өздігінен тапсырылады.</li>
+      </ul>
+      ${cont ? `<p class="pill wait" style="margin-top:12px;white-space:normal">Жұмысты бастап қойғансың, уақыт жүріп жатыр.</p>` : ""}
+      <p class="err" id="xE"></p>
+      <button class="btn gold" id="xGo" style="margin-top:8px">${cont ? "Жалғастыру" : "Түсіндім, бастау"}</button>
+    </div></div></div>`;
+  $("#xGo").addEventListener("click", async () => {
+    const b = $("#xGo"); b.disabled = true; xFull();
+    const s = await api("x_start", { token:token(), eid:id });
+    if (!s.ok) { b.disabled = false; xExitFull(); $("#xE").textContent = s.error || "Қате"; return; }
+    xRun(s);
+  });
+}
+function xRun(s){
+  const ex = s.exam, a = s.att;
+  XS = { exam:ex, att:a, ans: ex.items.map((_,i) => a.ans?.[i] ?? null), skew:(s.now||Date.now()) - Date.now(), dirty:false, leaves:a.leaves||0, out:null, fsOn:false, savedAt:0 };
+  document.body.classList.add("exam-on"); if (XS.leaves) document.body.classList.add("exam-red");
+  app.innerHTML = `<div class="page xpage"><div class="wrap" style="max-width:860px">
+    <div class="xhead"><div class="xt"><b>${esc(ex.kind)}</b> · ${esc(ex.title)}</div>
+      <div class="xr"><span class="pill bad" id="xWarn" hidden></span><span class="small muted" id="xSv"></span><span class="xtime" id="xTm">–</span></div></div>
+    ${ex.items.map((it,i) => `<div class="card xq" data-i="${i}"><div class="xqh"><b>${i+1}.</b><span class="xqt">${esc(it.q)}</span><span class="pill">${it.p} балл</span></div>
+      ${it.t === "mc" ? it.o.map((o,j) => o ? `<button type="button" class="xo${XS.ans[i]===j?" on":""}" data-j="${j}"><i>${XL[j]}</i><span>${esc(o)}</span></button>` : "").join("")
+        : `<textarea data-open="${i}" spellcheck="false" placeholder="Жауабыңды осында жаз" aria-label="${i+1}-сұрақтың жауабы">${esc(XS.ans[i]||"")}</textarea>`}
+    </div>`).join("")}
+    <div class="card" style="margin-top:16px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <p>Жауап берілді: <b id="xCnt"></b> / ${ex.items.length}</p>
+      <div><p class="err" id="xErr" style="margin:0 0 8px"></p><button class="btn gold" id="xSub">Жұмысты тапсыру</button></div></div>
+  </div></div>`;
+  const cnt = () => { $("#xCnt").textContent = XS.ans.filter(v => v !== null && v !== "").length; };
+  const warn = () => { const w = $("#xWarn"); if (!w) return; w.hidden = !XS.leaves; w.textContent = `Ескерту: ${XS.leaves}`; };
+  cnt(); warn();
+  XS.hc = e => {
+    if (!XS) return;
+    const b = e.target.closest(".xo"); if (!b) return;
+    const q = b.closest(".xq"), i = +q.dataset.i;
+    XS.ans[i] = +b.dataset.j; XS.dirty = true;
+    $$(".xo", q).forEach(o => o.classList.toggle("on", o === b)); cnt();
+  };
+  XS.hi = e => {
+    if (!XS) return;
+    const t = e.target.closest("[data-open]"); if (!t) return;
+    XS.ans[+t.dataset.open] = t.value.trim() ? t.value : null; XS.dirty = true; cnt();
+  };
+  app.addEventListener("click", XS.hc); app.addEventListener("input", XS.hi);
+  $("#xSub").addEventListener("click", () => {
+    const left = XS.ans.filter(v => v === null || v === "").length, b = $("#xSub");
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = left ? `${left} сұрақ жауапсыз. Бәрібір тапсыру` : "Растау: тапсыру"; return; }
+    xSubmit(false);
+  });
+  const endAt = a.start + ex.minutes * 60000;
+  XS.tick = setInterval(() => {
+    if (!XS) return;
+    const left = endAt - (Date.now() + XS.skew), el = $("#xTm");
+    if (el) { el.textContent = fmtT(left); el.classList.toggle("low", left < 300000); }
+    if (left <= 0) xSubmit(true);
+  }, 1000);
+  XS.saveT = setInterval(() => xSave(false), 15000);
+  /* Беттен шығуды бақылау */
+  const onOut = how => {
+    if (!XS || XS.sending || XS.out) return;
+    XS.out = { at: Date.now() }; XS.leaves++; warn(); document.body.classList.add("exam-red");
+    api("x_event", { token:token(), aid:XS.att.id, kind:"out", how }, { keep:true });
+    xAlarm();
+  };
+  XS.h1 = () => { if (document.hidden) onOut("tab"); };
+  XS.h2 = () => setTimeout(() => { if (XS && !document.hasFocus()) onOut("window"); }, 300);
+  XS.h3 = () => { if (!XS) return; if (XS.fsOn && !document.fullscreenElement) onOut("fullscreen"); XS.fsOn = !!document.fullscreenElement; };
+  document.addEventListener("visibilitychange", XS.h1); window.addEventListener("blur", XS.h2); document.addEventListener("fullscreenchange", XS.h3);
+  XS.fsOn = !!document.fullscreenElement;
+  if (a.away) { XS.out = { at: Date.now() }; xAlarm(); } // бетті жаңартып не жауып кіргенде
+}
+function xAlarm(){
+  if ($("#xAlarm")) { $("#xAlarmN").textContent = XS.leaves; return; }
+  const d = document.createElement("div"); d.id = "xAlarm"; d.setAttribute("role","alertdialog"); d.setAttribute("aria-labelledby","xAlarmH");
+  d.innerHTML = `<div><div class="xbang">!</div><h2 id="xAlarmH">Сен тест бетінен шықтың</h2>
+    <p>Бұл — <b id="xAlarmN">${XS.leaves}</b>-ескерту. Мұғалімге белгі жіберілді. Әр шығу уақытымен бірге тіркеледі.</p>
+    <button class="btn" id="xBack">Тестке оралу</button></div>`;
+  document.body.appendChild(d);
+  $("#xBack").addEventListener("click", () => {
+    if (!XS) { d.remove(); return; }
+    const ms = XS.out ? Date.now() - XS.out.at : 0; XS.out = null;
+    api("x_event", { token:token(), aid:XS.att.id, kind:"in", ms });
+    d.remove(); xFull();
+  });
+  $("#xBack").focus();
+}
+async function xSave(force){
+  if (!XS || XS.sending || XS.saving || (!XS.dirty && !force && Date.now() - XS.savedAt < 30000)) return;
+  XS.saving = true; const was = XS.dirty; XS.dirty = false;
+  const r = await api("x_save", { token:token(), aid:XS.att.id, ans:XS.ans });
+  if (!XS) return; XS.saving = false;
+  if (!r.ok) { XS.dirty = XS.dirty || was; const s = $("#xSv"); if (s) s.textContent = "Сақталмады, қайталанады"; return; }
+  XS.savedAt = Date.now(); const s = $("#xSv"); if (s) s.textContent = "Сақталды " + fmtHM(Date.now());
+  if (r.done) { const id = XS.exam.id; xExitFull(); xStop(); pExam(id); return; }
+  if (r.open === false) { toast("Мұғалім жұмысты жапты. Жауаптарың тапсырылды."); xSubmit(true); }
+}
+async function xSubmit(auto){
+  if (!XS || XS.sending) return;
+  XS.sending = true; clearInterval(XS.tick); clearInterval(XS.saveT);
+  const b = $("#xSub"); if (b) { b.disabled = true; b.textContent = "Тапсырылуда…"; }
+  let r = null;
+  for (let k = 0; k < 3 && !(r && r.ok); k++) { r = await api("x_submit", { token:token(), aid:XS.att.id, ans:XS.ans }); if (!r.ok) await new Promise(f => setTimeout(f, 1500)); }
+  if (!r.ok) { XS.sending = false; if (b) { b.disabled = false; b.textContent = "Қайта тапсыру"; } const e = $("#xErr"); if (e) e.textContent = r.error || "Байланыс жоқ. Қайта басып көр."; return; }
+  const ex = XS.exam, leaves = XS.leaves;
+  xExitFull(); xStop();
+  xDoneView({ id:ex.id, kind:ex.kind, title:ex.title, subject:ex.subject, n:ex.items.length, max:r.max, att:{ status:r.hasOpen?"done":"graded", auto:r.auto, score:r.hasOpen?null:r.auto, leaves } }, auto ? "Уақыт бітті, жұмыс өздігінен тапсырылды." : null);
+}
+function xDoneView(x, note){
+  const a = x.att;
+  app.innerHTML = `<div class="page"><div class="wrap" style="max-width:720px">
+    <p class="small muted"><a href="#/kabinet">Кабинет</a> / ${esc(x.kind)}</p>
+    <h1 style="margin:6px 0 14px">${esc(x.title)}</h1>
+    <div class="card">
+      ${note ? `<p class="pill wait" style="margin-bottom:12px;white-space:normal">${esc(note)}</p>` : ""}
+      <h2 style="font-size:22px">Жұмыс тапсырылды</h2>
+      ${a.status === "graded" ? `<p class="xscore">${a.score} <span>/ ${x.max} балл</span></p><p class="muted">${pct(a.score, x.max)}%</p>`
+        : `<p style="margin-top:8px">Тест бөлігі: <b>${a.auto}</b> балл. Ашық сұрақтарды мұғалім тексереді, қорытынды балл кабинетте шығады.</p>`}
+      <p class="small ${a.leaves ? "err" : "muted"}" style="margin-top:12px">Тест бетінен шығу: ${a.leaves || 0} рет</p>
+      <p style="margin-top:16px"><a class="btn ghost sm" href="#/kabinet">Кабинетке оралу</a></p>
+    </div></div></div>`;
+}
+function examsCard(list){
+  if (!list || !list.length) return "";
+  return `<div class="card" style="margin-top:18px;border:2px solid var(--ink)"><h2 style="font-size:22px">БЖБ / ТЖБ</h2>
+    ${list.map(x => { const a = x.att;
+      const right = !a ? (x.open ? `<a class="btn gold sm" href="#/bjb/${esc(x.id)}">Бастау</a>` : `<span class="pill">Жабық</span>`)
+        : a.status === "active" ? `<a class="btn sm" href="#/bjb/${esc(x.id)}">Жалғастыру</a>`
+        : a.status === "graded" ? `<a href="#/bjb/${esc(x.id)}" style="text-decoration:none"><span class="pill ok">Балл: ${a.score}/${x.max}</span></a>`
+        : `<a href="#/bjb/${esc(x.id)}" style="text-decoration:none"><span class="pill wait">Тексеруде</span></a>`;
+      return `<div class="task"><div><h3>${esc(x.kind)} · ${esc(x.title)}</h3><p class="small muted">${x.subject?esc(x.subject)+" · ":""}${x.n} сұрақ · ${x.max} балл · ${x.minutes} мин</p></div><div>${right}</div></div>`; }).join("")}
+  </div>`;
+}
+
+/* ---------- Мұғалім: құрастыру, бақылау, нәтиже ---------- */
+let xView = null, XED = null, XLV = null;
+const xNewItem = t => t === "open" ? { t:"open", q:"", p:2, d:"" } : { t:"mc", q:"", o:["","","",""], c:0, p:1 };
+const xItemsMax = items => items.reduce((a,it) => a + (+it.p || 0), 0);
+const xStudentsOf = x => TD.students.filter(s => (!x.grade || +s.grade === +x.grade) && (!x.letter || s.cls.replace(/^\d+/,"") === x.letter));
+function xParse(text){ // «1. Сұрақ (2)» / «А) нұсқа» / «*Б) дұрыс нұсқа»
+  const items = []; let cur = null;
+  String(text).split(/\r?\n/).forEach(raw => {
+    const l = raw.trim(); if (!l) return;
+    const opt = l.match(/^(\*)?\s*([A-FА-ЕӘ])\s*[).]\s*(.+?)\s*(\*)?$/i);
+    const qm = l.match(/^\d{1,2}\s*[.)]\s*(.+)$/);
+    if (opt && cur && !qm) { if (cur.t !== "mc") { cur.t = "mc"; cur.o = []; cur.c = 0; delete cur.d; if (!cur.pSet) cur.p = 1; } if (cur.o.length < 6) { if (opt[1] || opt[4]) cur.c = cur.o.length; cur.o.push(opt[3]); } return; }
+    if (qm) {
+      let q = qm[1], p = null; const pm = q.match(/\((\d{1,2})\s*(балл|б\.?)?\)\s*$/i); if (pm) { p = +pm[1]; q = q.slice(0, pm.index).trim(); }
+      cur = { t:"open", q, p: p || 2, d:"", pSet: !!p }; items.push(cur); return;
+    }
+    if (cur) cur.q += " " + l;
+  });
+  return items.map(({pSet, ...it}) => it.t === "mc" ? { t:"mc", q:it.q, o:it.o, c:it.c, p:it.p } : it).filter(it => it.q);
+}
+function tExams(box){
+  TD.exams = TD.exams || []; TD.attempts = TD.attempts || [];
+  if (xView?.m === "edit") return xEditor(box);
+  if (xView?.m === "live") return xLive(box);
+  if (xView?.m === "res") return xResults(box);
+  const ex = TD.exams.slice().sort((a,b) => (b.created||0) - (a.created||0));
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+      <p class="muted" style="max-width:62ch">Бөлім (БЖБ) не тоқсан (ТЖБ) бойынша жиынтық бағалауды құрастырыңыз. Жұмыс ашылғанда сыныптың кабинетінде шығады. Оқушы тест бетінен шықса, оның экраны қызарады, ал сізге «Тікелей бақылау» бетінде белгі барады.</p>
+      <button class="btn" id="xNew">+ Жаңа БЖБ / ТЖБ</button></div>
+    ${ex.length ? ex.map(x => { const at = TD.attempts.filter(a => a.eid === x.id), done = at.filter(a => a.status !== "active").length, lv = at.filter(a => a.leaves > 0).length;
+      return `<div class="card xcard"><div class="xch"><div><h3>${esc(x.kind)} · ${esc(x.title)}</h3>
+        <p class="small muted">${x.subject?esc(x.subject)+" · ":""}${x.grade?esc(x.grade+(x.letter||""))+"-сынып":"барлық сынып"} · ${x.items.length} сұрақ · ${xItemsMax(x.items)} балл · ${x.minutes} мин</p>
+        <p class="small" style="margin-top:4px">${x.open?`<span class="pill ok">Ашық</span>`:`<span class="pill">Жабық</span>`} Тапсырғаны: <b>${done}</b> / ${xStudentsOf(x).length}${lv?` · <span style="color:var(--r);font-weight:700">беттен шыққан: ${lv}</span>`:""}</p></div>
+        <div class="cta"><button class="btn ${x.open?"red":"gold"} sm" data-xo="${esc(x.id)}">${x.open?"Жабу":"Ашу"}</button><button class="btn sm" data-xl="${esc(x.id)}">Тікелей бақылау</button><button class="btn ghost sm" data-xr="${esc(x.id)}">Нәтижелер</button>
+          <button class="btn ghost sm" data-xe="${esc(x.id)}">Өзгерту</button><button class="btn ghost sm" data-xc="${esc(x.id)}">Көшірме</button><button class="btn ghost sm" data-xd="${esc(x.id)}">Жою</button></div></div></div>`; }).join("")
+      : `<div class="empty">Әзірге жұмыс жоқ. «+ Жаңа БЖБ / ТЖБ» батырмасын басыңыз.</div>`}`;
+  $("#xNew").addEventListener("click", () => { XED = { kind:"БЖБ", title:"", subject:"Қазақ тілі", grade:7, letter:"", minutes:20, items:[xNewItem("mc")] }; xView = { m:"edit" }; drawTeacher(); });
+  box.onclick = async e => {
+    const g = k => e.target.closest(`[data-${k}]`)?.dataset[k];
+    let id;
+    if ((id = g("xe")) || (id = g("xc"))) { const x = TD.exams.find(y => y.id === id); XED = JSON.parse(JSON.stringify(x)); if (g("xc")) { delete XED.id; XED.title += " (көшірме)"; } delete XED.open; xView = { m:"edit" }; drawTeacher(); }
+    else if ((id = g("xl"))) { xView = { m:"live", id }; XLV = null; drawTeacher(); }
+    else if ((id = g("xr"))) { xView = { m:"res", id }; drawTeacher(); }
+    else if ((id = g("xo"))) { const x = TD.exams.find(y => y.id === id), b = e.target.closest("button"); b.disabled = true;
+      const r = await api("t_exam_open", { tkey:tkey(), id, open:!x.open }); if (!r.ok) { b.disabled = false; toast(r.error||"Қате"); return; }
+      x.open = !x.open; toast(x.open ? "Жұмыс ашылды: оқушылар кабинетінде көреді" : "Жұмыс жабылды"); drawTeacher(); }
+    else if ((id = g("xd"))) { const b = e.target.closest("button");
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Растау"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Жою"; } }, 3000); return; }
+      const r = await api("t_exam_del", { tkey:tkey(), id }); if (r.ok) { toast("Жойылды"); pTeacher(); } }
+  };
+}
+function xEditor(box){
+  const E = XED;
+  const itemHTML = (it, i) => `<div class="xi" data-i="${i}">
+    <div class="xih"><b>${i+1}-сұрақ</b>
+      <select data-xt="${i}" aria-label="Сұрақ түрі" style="width:auto;min-height:38px;padding:6px 10px"><option value="mc" ${it.t==="mc"?"selected":""}>Тест (бір дұрыс жауап)</option><option value="open" ${it.t==="open"?"selected":""}>Ашық сұрақ</option></select>
+      <label class="small" style="display:flex;gap:6px;align-items:center">Балл <input type="number" min="1" max="20" value="${it.p}" data-xp="${i}" style="width:74px;min-height:38px;padding:6px 8px"></label>
+      <span style="flex:1"></span>
+      <button type="button" class="btn ghost sm" data-xu="${i}" ${i?"":"disabled"} aria-label="Жоғары">↑</button><button type="button" class="btn ghost sm" data-xx="${i}">Жою</button></div>
+    <textarea data-xq="${i}" style="min-height:70px" placeholder="Сұрақтың мәтіні">${esc(it.q)}</textarea>
+    ${it.t === "mc" ? `<div class="xops">${it.o.map((o,j) => `<div class="xop"><label class="xrad" title="Дұрыс жауап"><input type="radio" name="c${i}" data-xc="${i}" value="${j}" ${it.c===j?"checked":""}><b>${XL[j]}</b></label><input type="text" data-xo="${i}:${j}" value="${esc(o)}" placeholder="${XL[j]} нұсқасы">${it.o.length>2?`<button type="button" class="btn ghost sm" data-xod="${i}:${j}" aria-label="Нұсқаны жою">×</button>`:""}</div>`).join("")}
+      ${it.o.length < 6 ? `<button type="button" class="btn ghost sm" data-xoa="${i}">+ нұсқа</button>` : ""}<p class="small muted" style="margin-top:6px">Дұрыс жауаптың сол жағындағы дөңгелекті белгілеңіз. Оқушы дұрыс жауапты көрмейді.</p></div>`
+      : `<label class="lb" style="margin-top:8px">Дескриптор (тек сізге көрінеді)</label><textarea data-xd="${i}" style="min-height:60px" placeholder="Мысалы: тақырыпты ашады — 1; 2 дәлел келтіреді — 1">${esc(it.d||"")}</textarea>`}
+  </div>`;
+  box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2 style="font-size:22px">${E.id?"Жұмысты өзгерту":"Жаңа жиынтық бағалау"}</h2><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div>
+    <div class="grid g3">
+      <div><label class="lb" for="xk">Түрі</label><select id="xk" data-xm="kind"><option ${E.kind==="БЖБ"?"selected":""} value="БЖБ">БЖБ (бөлім бойынша)</option><option ${E.kind==="ТЖБ"?"selected":""} value="ТЖБ">ТЖБ (тоқсан бойынша)</option></select></div>
+      <div><label class="lb" for="xs">Пән</label><input type="text" id="xs" data-xm="subject" maxlength="60" value="${esc(E.subject||"")}"></div>
+      <div><label class="lb" for="xm">Уақыты (минут)</label><input type="number" id="xm" data-xm="minutes" min="5" max="180" value="${E.minutes}"></div></div>
+    <label class="lb" for="xtt">Атауы</label><input type="text" id="xtt" data-xm="title" maxlength="160" value="${esc(E.title)}" placeholder="Мысалы: 2-тоқсан, 1-бөлім «Адамзаттың құндылықтары»">
+    <div class="grid g3"><div><label class="lb" for="xg">Сынып</label><select id="xg" data-xm="grade"><option value="0">Барлығы</option>${[5,6,7,8,9,10,11].map(g=>`<option ${+E.grade===g?"selected":""}>${g}</option>`).join("")}</select></div>
+      <div><label class="lb" for="xle">Әрпі</label><input type="text" id="xle" data-xm="letter" maxlength="2" value="${esc(E.letter||"")}" placeholder="бәрі"></div>
+      <div><label class="lb">Жалпы балл</label><p class="xtot"><b id="xTot">${xItemsMax(E.items)}</b> балл · <span id="xN">${E.items.length}</span> сұрақ</p></div></div>
+    <details class="ximp"><summary>Мәтіннен жылдам енгізу</summary>
+      <p class="small muted" style="margin:8px 0">Сұрақтарды Word-тан көшіріп қойыңыз. Сұрақ нөмірмен басталады, балл жақшада. Нұсқалар әріппен жазылады, дұрыс нұсқаның алдына <b>*</b> қойыңыз. Нұсқасы жоқ сұрақ ашық сұрақ болады.</p>
+      <textarea id="xImp" style="min-height:150px" placeholder="1. Зат есімді табыңыз. (1)&#10;А) жүгірді&#10;*Б) кітап&#10;В) әдемі&#10;Г) тез&#10;2. «Адалдық» тақырыбына 5 сөйлем жазыңыз. (4)"></textarea>
+      <div class="cta" style="margin-top:8px"><button type="button" class="btn sm" id="xImpGo">Сұрақтарға қосу</button><span class="small muted" id="xImpMsg"></span></div></details>
+    <div id="xItems">${E.items.map(itemHTML).join("")}</div>
+    <div class="cta" style="margin-top:12px"><button type="button" class="btn ghost sm" id="xAddMc">+ Тест сұрағы</button><button type="button" class="btn ghost sm" id="xAddOp">+ Ашық сұрақ</button></div>
+    <p class="err" id="xEe"></p>
+    <div class="cta" style="margin-top:10px"><button class="btn gold" id="xSave">Сақтау</button><button class="btn ghost" id="xPrev">Оқушы көрінісі</button></div>
+    <div id="xPv"></div></div>`;
+  const tot = () => { $("#xTot").textContent = xItemsMax(E.items); $("#xN").textContent = E.items.length; };
+  const redraw = () => { $("#xItems").innerHTML = E.items.map(itemHTML).join(""); tot(); };
+  $("#xBack").addEventListener("click", () => { xView = null; drawTeacher(); });
+  box.oninput = e => {
+    const t = e.target, ds = t.dataset;
+    if (ds.xm) E[ds.xm] = ds.xm === "grade" || ds.xm === "minutes" ? +t.value : t.value;
+    else if (ds.xq) E.items[+ds.xq].q = t.value;
+    else if (ds.xd) E.items[+ds.xd].d = t.value;
+    else if (ds.xp) { E.items[+ds.xp].p = Math.max(1, Math.min(20, +t.value || 1)); tot(); }
+    else if (ds.xo) { const [i,j] = ds.xo.split(":").map(Number); E.items[i].o[j] = t.value; }
+  };
+  box.onchange = e => {
+    const t = e.target, ds = t.dataset;
+    if (ds.xc) E.items[+ds.xc].c = +t.value;
+    else if (ds.xt) { const i = +ds.xt, q = E.items[i].q; E.items[i] = { ...xNewItem(t.value), q }; redraw(); }
+    else if (ds.xm === "kind" && !E.id) { $("#xm").value = E.minutes = t.value === "ТЖБ" ? 40 : 20; }
+  };
+  box.onclick = e => {
+    const g = k => e.target.closest(`[data-${k}]`)?.dataset[k];
+    let v;
+    if ((v = g("xx")) !== undefined) { E.items.splice(+v, 1); redraw(); }
+    else if ((v = g("xu")) !== undefined) { const i = +v; if (i) { [E.items[i-1], E.items[i]] = [E.items[i], E.items[i-1]]; redraw(); } }
+    else if ((v = g("xoa")) !== undefined) { E.items[+v].o.push(""); redraw(); }
+    else if ((v = g("xod")) !== undefined) { const [i,j] = v.split(":").map(Number), it = E.items[i]; it.o.splice(j, 1); if (it.c >= it.o.length || it.c === j) it.c = 0; else if (it.c > j) it.c--; redraw(); }
+  };
+  $("#xAddMc").addEventListener("click", () => { E.items.push(xNewItem("mc")); redraw(); $$("#xItems textarea[data-xq]").pop()?.focus(); });
+  $("#xAddOp").addEventListener("click", () => { E.items.push(xNewItem("open")); redraw(); $$("#xItems textarea[data-xq]").pop()?.focus(); });
+  $("#xImpGo").addEventListener("click", () => {
+    const got = xParse($("#xImp").value);
+    if (!got.length) { $("#xImpMsg").textContent = "Сұрақ табылмады. Үлгідегідей нөмірмен жазыңыз."; return; }
+    E.items = E.items.filter(it => it.q.trim()).concat(got); $("#xImp").value = ""; redraw();
+    $("#xImpMsg").textContent = `${got.length} сұрақ қосылды (тест: ${got.filter(x=>x.t==="mc").length}, ашық: ${got.filter(x=>x.t==="open").length}). Дұрыс жауаптарды тексеріңіз.`;
+  });
+  $("#xPrev").addEventListener("click", () => {
+    $("#xPv").innerHTML = `<h3 style="margin:22px 0 10px">Оқушы көрінісі</h3>${E.items.map((it,i) => `<div class="card xq"><div class="xqh"><b>${i+1}.</b><span class="xqt">${esc(it.q)}</span><span class="pill">${it.p} балл</span></div>${it.t==="mc" ? it.o.map((o,j)=>o?`<div class="xo${j===it.c?" on":""}"><i>${XL[j]}</i><span>${esc(o)}</span></div>`:"").join("") : `<div class="empty" style="padding:16px">Оқушы жауабын жазатын өріс</div>`}</div>`).join("")}<p class="small muted">Белгіленген нұсқа — дұрыс жауап (оқушыға көрінбейді).</p>`;
+  });
+  $("#xSave").addEventListener("click", async () => {
+    const items = E.items.map(it => it.t === "mc" ? { ...it, o: it.o.map(s => s.trim()) } : it).filter(it => it.q.trim());
+    const bad = items.findIndex(it => it.t === "mc" && (it.o.filter(Boolean).length < 2 || !it.o[it.c]));
+    if (E.title.trim().length < 3) { $("#xEe").textContent = "Жұмыстың атауын жазыңыз."; return; }
+    if (!items.length) { $("#xEe").textContent = "Кемінде бір сұрақ қосыңыз."; return; }
+    if (bad >= 0) { $("#xEe").textContent = `${bad+1}-сұрақ: кемінде екі нұсқа жазып, дұрыс жауапты белгілеңіз.`; return; }
+    const b = $("#xSave"); b.disabled = true;
+    const r = await api("t_exam", { tkey:tkey(), exam:{ ...E, title:E.title.trim(), items } });
+    b.disabled = false; if (!r.ok) { $("#xEe").textContent = r.error || "Қате"; return; }
+    toast("Жұмыс сақталды. Оқушыларға көрсету үшін «Ашу» батырмасын басыңыз."); xView = null; XED = null; pTeacher();
+  });
+}
+function xLive(box){
+  const x = TD.exams.find(y => y.id === xView.id); if (!x) { xView = null; return tExams(box); }
+  const sound = LS.get(K+"xsound", true);
+  box.innerHTML = `<div class="card" id="xLive"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h2 style="font-size:22px">Тікелей бақылау: ${esc(x.kind)} · ${esc(x.title)}</h2><p class="small muted">${x.grade?esc(x.grade+(x.letter||""))+"-сынып · ":""}${x.items.length} сұрақ · ${x.minutes} мин · әр 5 секунд сайын жаңарады</p></div>
+      <div class="cta"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="xSnd" ${sound?"checked":""} style="width:18px;height:18px"> Дыбыспен ескерту</label>
+        <button class="btn ${x.open?"red":"gold"} sm" id="xTog">${x.open?"Жұмысты жабу":"Жұмысты ашу"}</button><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div></div>
+    <div class="xsum" id="xSum"></div><div class="live" id="xGrid"><p class="muted">Жүктелуде…</p></div>
+    <div id="xLog" style="margin-top:16px"></div></div>`;
+  $("#xBack").addEventListener("click", () => { xView = null; pTeacher(); });
+  $("#xSnd").addEventListener("change", e => { LS.set(K+"xsound", e.target.checked); if (e.target.checked) beep(); });
+  $("#xTog").addEventListener("click", async () => { const r = await api("t_exam_open", { tkey:tkey(), id:x.id, open:!x.open }); if (r.ok) { x.open = !x.open; toast(x.open?"Жұмыс ашылды":"Жұмыс жабылды. Белсенді оқушылардың жауабы өздігінен тапсырылады."); xLive(box); } });
+  const studs = xStudentsOf(x);
+  XLV = XLV && XLV.id === x.id ? XLV : { id:x.id, prev:{}, log:[], first:true };
+  const draw = (atts, now) => {
+    const by = {}; atts.forEach(a => by[a.sid] = a);
+    const extra = atts.filter(a => !studs.some(s => s.id === a.sid)).map(a => ({ id:a.sid, name:a.name, cls:a.cls }));
+    const list = studs.concat(extra).map(s => ({ s, a: by[s.id] })).sort((p,q) => rank(q) - rank(p) || p.s.name.localeCompare(q.s.name, "kk"));
+    function rank(r){ const a = r.a; if (!a) return 0; if (a.away && a.status === "active") return 5; if (a.leaves) return 4; if (a.status === "active") return 3; return 1; }
+    const act = atts.filter(a => a.status === "active").length, done = atts.filter(a => a.status !== "active").length, out = atts.filter(a => a.away && a.status === "active").length, lv = atts.filter(a => a.leaves).length;
+    $("#xSum").innerHTML = `<span>Жазып жатыр: <b>${act}</b></span><span>Тапсырды: <b>${done}</b></span><span>Басталмаған: <b>${Math.max(0, studs.length - atts.filter(a=>studs.some(s=>s.id===a.sid)).length)}</b></span><span class="${lv?"red":""}">Беттен шыққан: <b>${lv}</b></span>${out?`<span class="red blink">Қазір тест бетінде ЕМЕС: <b>${out}</b></span>`:""}`;
+    $("#xGrid").innerHTML = list.length ? list.map(({s,a}) => {
+      let cls = "idle", st = "Әлі бастамады";
+      if (a) {
+        const lost = a.status === "active" && now - a.last > 60000;
+        if (a.status === "active" && a.away) { cls = "away"; const lastEv = a.ev[a.ev.length-1]; st = `ТЕСТ БЕТІНДЕ ЕМЕС${lastEv?` · ${fmtT(now - lastEv.at)}`:""}`; }
+        else if (a.status !== "active") { cls = a.leaves ? "done warn" : "done"; st = a.status === "graded" ? `Бағаланды: ${a.score}/${a.max}` : "Тапсырды"; }
+        else { cls = a.leaves ? "warn" : lost ? "lost" : "act"; st = lost ? "Байланыс жоқ" : `Жазып жатыр · ${a.answered}/${x.items.length}`; }
+      }
+      const away = a ? a.ev.reduce((t,e) => t + (e.ms || 0), 0) : 0;
+      return `<div class="lc ${cls}"><b>${esc(s.name)}</b><span class="small">${esc(st)}</span>${a&&a.leaves?`<span class="lw">Шыққан: ${a.leaves} рет${away?` · ${fmtT(away)}`:""}</span>`:""}</div>`; }).join("")
+      : `<div class="empty">Бұл сыныпта тіркелген оқушы жоқ.</div>`;
+    $("#xLog").innerHTML = XLV.log.length ? `<h3 style="font-size:16px;margin-bottom:6px">Оқиғалар</h3>${XLV.log.slice(-12).reverse().map(l => `<p class="small"><span class="muted">${fmtHM(l.at)}</span> ${esc(l.t)}</p>`).join("")}` : "";
+  };
+  const HOW = { tab:"басқа бетке өтті", window:"басқа терезеге өтті", fullscreen:"толық экраннан шықты", nav:"сайттың басқа бетіне кетті" };
+  const poll = async () => {
+    if (!$("#xLive")) { clearInterval(XLV.t); return; }
+    const r = await api("t_live", { tkey:tkey(), eid:x.id });
+    if (!r.ok || !$("#xLive")) return;
+    let alarm = false;
+    r.attempts.forEach(a => {
+      const p = XLV.prev[a.id];
+      if (!XLV.first && (a.leaves > (p ? p.leaves : 0) || (a.away && a.status === "active" && !(p && p.away)))) {
+        alarm = true; const e = a.ev[a.ev.length-1];
+        XLV.log.push({ at: e ? e.at : Date.now(), t: `${a.name}: ${HOW[e?.how] || "тест бетінен шықты"} (${a.leaves}-рет)` });
+      }
+      if (!XLV.first && p && p.status === "active" && a.status !== "active") XLV.log.push({ at:Date.now(), t:`${a.name}: жұмысты тапсырды` });
+      XLV.prev[a.id] = { leaves:a.leaves, away:a.away, status:a.status };
+    });
+    XLV.first = false; draw(r.attempts, r.now || Date.now());
+    if (alarm) {
+      if ($("#xSnd")?.checked) beep();
+      toast(XLV.log[XLV.log.length-1].t);
+      document.body.classList.remove("t-alarm"); void document.body.offsetWidth; document.body.classList.add("t-alarm");
+      setTimeout(() => document.body.classList.remove("t-alarm"), 4000);
+    }
+  };
+  clearInterval(XLV.t); poll(); XLV.t = setInterval(poll, 5000);
+}
+function xResults(box){
+  const x = TD.exams.find(y => y.id === xView.id); if (!x) { xView = null; return tExams(box); }
+  const at = TD.attempts.filter(a => a.eid === x.id).sort((a,b) => a.name.localeCompare(b.name, "kk")), max = xItemsMax(x.items);
+  const hasOpen = x.items.some(it => it.t === "open");
+  const auto = a => x.items.reduce((s,it,i) => s + (it.t==="mc" && a.ans[i] !== null && a.ans[i] !== undefined && +a.ans[i] === +it.c ? +it.p : 0), 0);
+  const tot = a => a.status === "graded" ? a.score : null;
+  const graded = at.filter(a => a.status === "graded"), avg = graded.length ? graded.reduce((s,a)=>s+pct(a.score,max),0)/graded.length : null;
+  box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h2 style="font-size:22px">Нәтижелер: ${esc(x.kind)} · ${esc(x.title)}</h2><p class="small muted">Тапсырғаны: ${at.filter(a=>a.status!=="active").length} · бағаланғаны: ${graded.length}${avg!==null?` · орташа: ${Math.round(avg)}%`:""} · ең жоғары балл: ${max}</p></div>
+      <div class="cta"><button class="btn ghost sm" id="xCsv">CSV жүктеу</button><button class="btn ghost sm" id="xBack">Тізімге оралу</button></div></div>
+    ${at.length ? `<div class="tscroll" style="margin-top:14px"><table><thead><tr><th>Оқушы</th><th>Күйі</th><th class="n">Тест</th>${hasOpen?`<th class="n">Ашық</th>`:""}<th class="n">Барлығы</th><th class="n">%</th><th class="n">Беттен шығу</th></tr></thead><tbody>
+      ${at.map(a => `<tr><td>${esc(a.name)} <span class="muted small">${esc(a.cls)}</span></td><td>${a.status==="active"?`<span class="pill wait">Жазып жатыр</span>`:a.status==="graded"?`<span class="pill ok">Бағаланды</span>`:`<span class="pill">Тексеру керек</span>`}</td>
+        <td class="n">${auto(a)}</td>${hasOpen?`<td class="n">${a.status==="graded"?(a.score-auto(a)):"–"}</td>`:""}<td class="n"><b>${tot(a)??"–"}</b> / ${max}</td><td class="n">${tot(a)!==null?pct(tot(a),max):"–"}</td><td class="n" style="${a.leaves?"color:var(--r);font-weight:700":""}">${a.leaves}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty" style="margin-top:14px">Әзірге ешкім тапсырған жоқ.</div>`}
+  </div>
+  ${at.map(a => `<details class="card xres" data-a="${esc(a.id)}" style="margin-top:12px"><summary><b>${esc(a.name)}</b> <span class="muted small">${esc(a.cls)}</span> · ${tot(a)!==null?`${tot(a)}/${max}`:"тексерілмеген"}${a.leaves?` · <span style="color:var(--r);font-weight:700">беттен шығу: ${a.leaves}</span>`:""}</summary>
+    ${a.ev.length ? `<p class="small" style="margin:10px 0;color:var(--r)">Шығу уақыттары: ${a.ev.map(e => `${fmtHM(e.at)}${e.ms?` (${fmtT(e.ms)})`:""}`).join(", ")}</p>` : `<p class="small muted" style="margin:10px 0">Тест бетінен шықпаған.</p>`}
+    ${x.items.map((it,i) => { const v = a.ans[i];
+      if (it.t === "mc") { const ok = v !== null && v !== undefined && +v === +it.c;
+        return `<div class="xra"><p><b>${i+1}.</b> ${esc(it.q)} <span class="pill ${ok?"ok":"bad"}">${ok?it.p:0}/${it.p}</span></p><p class="small">Жауабы: ${v===null||v===undefined?"<i>жауапсыз</i>":esc(XL[v]+") "+(it.o[v]||""))}${ok?"":` · дұрысы: ${esc(XL[it.c]+") "+it.o[it.c])}`}</p></div>`; }
+      const m = a.man?.[i] ?? 0;
+      return `<div class="xra"><p><b>${i+1}.</b> ${esc(it.q)} <span class="pill">${it.p} балл</span></p>${it.d?`<p class="small muted">Дескриптор: ${esc(it.d)}</p>`:""}
+        <div class="txt" style="margin:6px 0">${v?esc(v):"<i>жауапсыз</i>"}</div>
+        <label class="small" style="display:flex;gap:8px;align-items:center">Балл <select data-m="${i}" style="width:auto;min-height:38px">${Array.from({length:it.p+1},(_,k)=>`<option ${k===m?"selected":""}>${k}</option>`).join("")}</select></label></div>`; }).join("")}
+    <div class="cta" style="margin-top:12px">${a.status!=="active"?`<button class="btn sm" data-sv="${esc(a.id)}">${a.status==="graded"?"Бағаны жаңарту":"Бағалау"}</button>`:""}<button class="btn ghost sm" data-rs="${esc(a.id)}">Қайта тапсыруға рұқсат</button></div>
+  </details>`).join("")}`;
+  $("#xBack").addEventListener("click", () => { xView = null; drawTeacher(); });
+  $("#xCsv").addEventListener("click", () => {
+    const rows = [["Оқушы","Сынып","Тест","Ашық","Барлығы","Ең жоғары","%","Беттен шығу"], ...at.map(a => [a.name, a.cls, auto(a), a.status==="graded"?a.score-auto(a):"", tot(a)??"", max, tot(a)!==null?pct(tot(a),max):"", a.leaves])];
+    const csv = "﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
+    const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" })); l.download = `${x.kind}-${x.title}.csv`.replace(/[\\/:*?"<>|]/g, "_"); document.body.appendChild(l); l.click(); l.remove();
+  });
+  box.onclick = async e => {
+    const sv = e.target.closest("[data-sv]"), rs = e.target.closest("[data-rs]");
+    if (sv) { const d = sv.closest("[data-a]"), man = x.items.map((it,i) => it.t === "open" ? +($(`select[data-m="${i}"]`, d)?.value || 0) : 0);
+      sv.disabled = true; const r = await api("t_x_grade", { tkey:tkey(), aid:sv.dataset.sv, man }); sv.disabled = false;
+      if (!r.ok) { toast(r.error||"Қате"); return; }
+      const a = TD.attempts.find(y => y.id === sv.dataset.sv); a.man = man; a.score = auto(a) + man.reduce((s,v)=>s+v,0); a.status = "graded"; toast("Баға сақталды"); xResults(box); }
+    if (rs) { if (rs.dataset.sure !== "1") { rs.dataset.sure = "1"; rs.textContent = "Растау: жауаптары өшеді"; return; }
+      const r = await api("t_x_reset", { tkey:tkey(), aid:rs.dataset.rs }); if (r.ok) { toast("Оқушы қайта тапсыра алады"); pTeacher(); } }
+  };
+}
+
 function copyText(t){ try { navigator.clipboard.writeText(t).then(()=>toast("Көшірілді"), ()=>toast("Көшіру мүмкін болмады")); } catch(_) { toast("Көшіру мүмкін болмады"); } }
 
 /* ================= МАРШРУТ ================= */
-const routes = { "":pHome, keys:pCases, "ata-ana":pParents, joba:pAbout, kiru:pLogin, kabinet:pCabinet, jaz:pWrite, jumys:pWork, saualnama:pSurvey, mugalim:pTeacher };
+const routes = { "":pHome, keys:pCases, "ata-ana":pParents, joba:pAbout, kiru:pLogin, kabinet:pCabinet, jaz:pWrite, jumys:pWork, saualnama:pSurvey, mugalim:pTeacher, bjb:pExam };
 function router(){
   const [r, arg] = location.hash.replace(/^#\/?/, "").split("/");
+  if (XS && r !== "bjb") xLeaveNav();
   if (SCENE && r) { SCENE.stop(); SCENE = null; }
   if (BG && r) { BG.stop(); BG = null; }
-  const navR = ["kiru","jaz","jumys","saualnama"].includes(r) ? "kabinet" : r;
+  const navR = ["kiru","jaz","jumys","saualnama","bjb"].includes(r) ? "kabinet" : r;
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (routes[r] ? navR : "")));
   (routes[r] || pHome)(arg ? decodeURIComponent(arg) : arg);
   window.scrollTo(0, 0);
