@@ -380,6 +380,8 @@ body.t-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .stt code{font-size:13.5px;background:var(--mist);padding:2px 6px;border-radius:6px}
 .xcode{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font-weight:600}.xcode b{font:800 26px var(--head);letter-spacing:.18em;color:var(--gold2)}
 .xopen{margin-top:12px;padding:14px;border:1.5px solid var(--gold);border-radius:12px;background:#fffaf0;display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.gnew{background:#e7f7ec;border:1.5px solid #1fb45a;border-radius:12px;padding:12px 14px;margin:6px 0 12px;font-size:15px}
+.glist{display:grid}.gi{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.gi:first-child{border-top:0}.gt{flex:1 1 260px;min-width:0}.gs{text-align:right;margin-left:auto}.gp{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--mist);font-size:13px;font-weight:700}
 .gsc{font:800 20px var(--head)}
 .xkind{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:-6px 0 10px}
 .xhint{font-size:14px;color:var(--muted);margin-bottom:8px}.xhint.ok{color:#14753a;margin-top:6px}
@@ -767,7 +769,7 @@ const Mock = {
           works: db.works.filter(w => w.sid === st.id), phase: db.phase,
           surveyDone: db.survey.filter(s=>s.sid===st.id).map(s=>s.phase), quiz,
           exams: db.exams.filter(x => clsOk(x, st) && (xOpen(x) || db.attempts.some(a => a.eid===x.id && a.sid===st.id))).map(x => { const a = db.attempts.find(y => y.eid===x.id && y.sid===st.id);
-            return { id:x.id, kind:x.kind, title:x.title, subject:x.subject, minutes:x.minutes, open:xOpen(x), lock:!!x.code, until:x.until||0, n:x.items.filter(it=>it.t!=="info").length, max:xMax(x.items), amax:xAutoMaxOf(x.items), att: a ? { id:a.id, status:a.status, auto:a.auto, score:a.score, leaves:a.leaves } : null }; }) };
+            return { id:x.id, kind:x.kind, title:x.title, subject:x.subject, minutes:x.minutes, open:xOpen(x), lock:!!x.code, until:x.until||0, n:x.items.filter(it=>it.t!=="info").length, max:xMax(x.items), amax:xAutoMaxOf(x.items), att: a ? { id:a.id, status:a.status, auto:a.auto, score:a.score, leaves:a.leaves, man:a.status==="graded"&&(a.man||[]).length?xR(a.man.reduce((s,v)=>s+v,0)):null } : null }; }) };
       }
       case "me_cred": {
         const st = me(); if (!st) return { ok:false, error:"AUTH" };
@@ -2065,12 +2067,13 @@ function examsCard(list){
 }
 function gradesCard(list){
   const done = (list||[]).filter(x => x.att && x.att.status !== "active");
-  return `<div class="card" style="margin-top:18px"><h2 style="font-size:22px">Менің бағаларым</h2>
-    ${done.length ? `<div class="tscroll"><table class="grades"><thead><tr><th>Жұмыс</th><th class="n">Балл</th><th class="n">%</th></tr></thead><tbody>
-      ${done.map(x => { const a = x.att, g = a.status === "graded";
-        return `<tr><td><b>${esc(x.kind)}</b> · ${esc(x.title)}<br><span class="small muted">${esc(x.subject||"")}${a.leaves?` · <span style="color:var(--r)">беттен шығу: ${a.leaves}</span>`:""}</span></td>
-          <td class="n">${g ? `<b class="gsc">${a.score}</b> / ${x.max}` : `<span class="pill wait">Тексеруде</span><br><span class="small muted">компьютер: ${a.auto} / ${x.amax ?? "–"}</span>`}</td>
-          <td class="n">${g ? pct(a.score, x.max) + "%" : "–"}</td></tr>`; }).join("")}</tbody></table></div>`
+  const seen = LS.get(K+"seenG", {}), fresh = done.filter(x => x.att.status === "graded" && seen[x.att.id] !== x.att.score);
+  done.forEach(x => { if (x.att.status === "graded") seen[x.att.id] = x.att.score; }); LS.set(K+"seenG", seen);
+  return `<div class="card" style="margin-top:18px" id="grades"><h2 style="font-size:22px">Менің бағаларым</h2>
+    ${fresh.length ? `<div class="gnew">Жаңа баға: ${fresh.map(x => `<b>${esc(x.kind)} · ${esc(x.title.split(":")[0])}</b> — <b>${x.att.score} / ${x.max}</b> балл`).join("; ")}</div>` : ""}
+    ${done.length ? `<div class="glist">${done.map(x => { const a = x.att, g = a.status === "graded";
+        return `<div class="gi"><div class="gt"><b>${esc(x.kind)}</b> · ${esc(x.title)}<div class="small muted">${esc(x.subject||"")}${a.leaves?` · <span style="color:var(--r)">беттен шығу: ${a.leaves}</span>`:""}</div></div>
+          <div class="gs">${g ? `<b class="gsc">${a.score}</b> / ${x.max} <span class="gp">${pct(a.score, x.max)}%</span>${a.man != null ? `<div class="small muted">тест ${a.auto} + жазба ${a.man}</div>` : ""}` : `<span class="pill wait">Тексеруде</span><div class="small muted">компьютер: ${a.auto} / ${x.amax ?? "–"}</div>`}</div></div>`; }).join("")}</div>`
       : `<div class="empty">Әзірге бағаланған БЖБ / ТЖБ жоқ.</div>`}</div>`;
 }
 

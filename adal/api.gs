@@ -321,7 +321,7 @@ function handle_(d) {
       const exams = rows_('exams').filter(x => classOk_(x, st) && (xOpen_(x) || atts.some(a => a.eid === x.id))).map(x => {
         const e = examPub_(x), a = atts.find(y => y.eid === x.id);
         return { id: e.id, kind: e.kind, title: e.title, subject: e.subject, minutes: e.minutes, open: xOpen_(x), lock: !!x.code, until: ts_(x.until), n: e.items.filter(it => it.t !== 'info').length, max: maxPts_(e.items), amax: xAutoMaxOf(e.items),
-          att: a ? { id: a.id, status: a.status, auto: +a.auto || 0, score: a.score === '' ? null : +a.score, leaves: +a.leaves || 0 } : null };
+          att: a ? { id: a.id, status: a.status, auto: +a.auto || 0, score: a.score === '' ? null : +a.score, leaves: +a.leaves || 0, man: a.status === 'graded' && a.man ? xR(json_(a.man, []).reduce((s, v) => s + (+v || 0), 0)) : null } : null };
       });
       return { ok: true, me: { name: st.name, cls: st.cls, grade: +st.grade, login: st.login }, tasks: tasks, works: works, phase: ph, surveyDone: surveyDone, quiz: quiz, exams: exams };
     }
