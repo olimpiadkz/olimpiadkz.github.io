@@ -1335,7 +1335,9 @@ function tStudents(box){
     }
     btn.disabled = false;
     const okN = BULK.filter(b=>b.ok).length;
-    $("#bkProg").textContent = `Дайын: ${okN} оқушы тіркелді${BULK.length-okN ? `, ${BULK.length-okN} қате` : ""}. Кестені сақтап алыңыз: PIN-дер қайта көрсетілмейді.`;
+    const msg = `Дайын: ${okN} оқушы тіркелді${BULK.length-okN ? `, ${BULK.length-okN} қате` : ""}. Кестені сақтап алыңыз: PIN-дер қайта көрсетілмейді.`;
+    if (okN) { const d = await api("t_data", { tkey:tkey() }); if (d.ok) { TD = d; tStudents(box); } }
+    $("#bkProg").textContent = msg;
     drawBulk();
   });
 }
