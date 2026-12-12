@@ -5,12 +5,12 @@
 
 const MAX = [3, 2, 2, 2, 1]; // бағалау критерийлерінің ең жоғары балы (барлығы 10)
 const SH = {
-  students: ['id', 'token', 'name', 'cls', 'grade', 'pinHash', 'created'],
+  students: ['id', 'token', 'name', 'cls', 'grade', 'pinHash', 'created', 'login', 'subj'],
   works: ['id', 'sid', 'name', 'cls', 'taskId', 'title', 'text', 'light', 'aiHow', 'checks', 'oral', 'self', 'crit', 'score', 'comment', 'oralCall', 'status', 'at', 'gradedAt', 'proc'],
   tasks: ['id', 'title', 'kind', 'grade', 'letter', 'due', 'note', 'created'],
   survey: ['sid', 'cls', 'phase', 'answers', 'at'],
   quiz: ['sid', 'cls', 'qid', 'choice', 'ok', 'at'],
-  exams: ['id', 'kind', 'title', 'subject', 'grade', 'letter', 'minutes', 'open', 'items', 'created'],
+  exams: ['id', 'kind', 'title', 'subject', 'grade', 'letter', 'minutes', 'open', 'items', 'created', 'code', 'until'],
   attempts: ['id', 'eid', 'sid', 'name', 'cls', 'ans', 'auto', 'man', 'score', 'max', 'status', 'leaves', 'ev', 'away', 'start', 'last', 'end'],
 };
 const NAMES = { students: 'Оқушылар', works: 'Жұмыстар', tasks: 'Тапсырмалар', survey: 'Сауалнама', quiz: 'Жағдаяттар', exams: 'БЖБ-ТЖБ', attempts: 'БЖБ нәтижелері' };
@@ -20,6 +20,7 @@ function sheet_(k) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(NAMES[k]);
   if (!sh) { sh = ss.insertSheet(NAMES[k]); sh.appendRow(SH[k]); sh.setFrozenRows(1); }
+  else if (sh.getLastColumn() < SH[k].length) sh.getRange(1, 1, 1, SH[k].length).setValues([SH[k]]); // жаңа бағандар қосылды
   return sh;
 }
 function rows_(k) {
@@ -82,6 +83,37 @@ function doPost(e) {
   } finally { try { lock.releaseLock(); } catch (e) {} }
 }
 
+/* LCORE:BEGIN — оқушы логинін жасау. index.html пен api.gs-те бірдей. */
+var KZ_LAT = { 'а':'a','ә':'a','б':'b','в':'v','г':'g','ғ':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'i','к':'k','қ':'q','л':'l','м':'m','н':'n','ң':'n','о':'o','ө':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ұ':'u','ү':'u','ф':'f','х':'h','һ':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'y','і':'i','ь':'','э':'e','ю':'yu','я':'ya' };
+var KZ_LET = { 'ә':'ae','ө':'oe','ү':'ue','ұ':'uu','ғ':'gh','ң':'ng','і':'ii' };
+function lat_(s) { return String(s || '').toLowerCase().split('').map(function (c) { return KZ_LAT[c] !== undefined ? KZ_LAT[c] : (/[a-z0-9]/.test(c) ? c : ''); }).join(''); }
+// «Тегі Аты» (не «Аты Т.») + сынып → aty.t7a
+function loginBase(name, cls) {
+  var p = String(name || '').trim().split(/\s+/), first = p[0], last = '';
+  if (p.length > 1) { if (p[1].replace(/\./g, '').length <= 2) { first = p[0]; last = p[1]; } else { first = p[1]; last = p[0]; } }
+  var g = String(cls || '').match(/^\d+/), l = String(cls || '').replace(/^\d+/, '').toLowerCase();
+  var lt = l.split('').map(function (c) { return KZ_LET[c] || KZ_LAT[c] || (/[a-z]/.test(c) ? c : ''); }).join('');
+  return (lat_(first).slice(0, 14) || 'oqushy') + (lat_(last).charAt(0) ? '.' + lat_(last).charAt(0) : '') + (g ? g[0] : '') + lt;
+}
+function loginMake(name, cls, taken) { var b = loginBase(name, cls), s = b, k = 2; while (taken[s]) s = b + (k++); taken[s] = 1; return s; }
+function loginOk(l) { return /^[a-z0-9][a-z0-9._-]{2,23}$/.test(String(l || '')); }
+function passOk(p) { return typeof p === 'string' && p.length >= 4 && p.length <= 20 && !/\s/.test(p); }
+// Пән: «Қазақ тілі» → lang, «Қазақ әдебиеті» → lit. Оқушының subj бағаны бос болса — сыныптың барлық пәні.
+function subjKey(s) { s = String(s || '').toLowerCase(); return /әдеб/.test(s) ? 'lit' : /тіл/.test(s) ? 'lang' : s.trim(); }
+function subjOk(x, st) { const l = String(st.subj || '').split(',').filter(Boolean); return !l.length || !x.subject || l.some(v => subjKey(v) === subjKey(x.subject)); }
+/* LCORE:END */
+function setCell_(k, row, col, v) { sheet_(k).getRange(row._row, SH[k].indexOf(col) + 1).setValue(v); }
+// Логині жоқ оқушыларға логин беру
+function ensureLogins_() {
+  const st = rows_('students'), taken = {};
+  st.forEach(s => { if (s.login) taken[String(s.login)] = 1; });
+  st.forEach(s => { if (!s.login) { s.login = loginMake(s.name, s.cls, taken); setCell_('students', s, 'login', s.login); } });
+  return st;
+}
+function myClasses_() { return json_(P().getProperty('CLASSES'), []); }
+// Жұмыс шынымен ашық па: мұғалім ашқан және жабылу уақыты өтпеген
+function xOpen_(x) { return !!+x.open && (!+x.until || Date.now() < +x.until); }
+function genCode_() { return String(1000 + Math.floor(Math.random() * 9000)); }
 function student_(token) { return token ? rows_('students').find(s => s.token === token) : null; }
 function taskOut_(t) { return { id: t.id, title: t.title, kind: t.kind, grade: +t.grade || 0, letter: t.letter, due: t.due, note: t.note }; }
 function workOut_(w) {
@@ -208,7 +240,7 @@ function xAnswered(v) { return v !== null && v !== undefined && v !== '' && !(Ar
 /* XCORE:END */
 function cleanItems_(items) { return (Array.isArray(items) ? items : []).slice(0, 60).map(xClean); }
 function examFull_(x) {
-  return { id: x.id, kind: x.kind, title: x.title, subject: x.subject, grade: +x.grade || 0, letter: x.letter, minutes: +x.minutes || 40, open: !!+x.open, items: json_(x.items, []), created: ts_(x.created) };
+  return { id: x.id, kind: x.kind, title: x.title, subject: x.subject, grade: +x.grade || 0, letter: x.letter, minutes: +x.minutes || 40, open: !!+x.open, items: json_(x.items, []), created: ts_(x.created), code: String(x.code || ''), until: ts_(x.until) };
 }
 // Оқушыға дұрыс жауаптар мен дескрипторлар берілмейді
 function examPub_(x) {
@@ -225,7 +257,7 @@ function attOut_(a, full) {
   if (full) { o.ans = ans; o.man = json_(a.man, []); }
   return o;
 }
-function classOk_(x, st) { const letter = String(st.cls).replace(/^\d+/, ''); return (!+x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === letter); }
+function classOk_(x, st) { const letter = String(st.cls).replace(/^\d+/, ''); return (!+x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === letter) && subjOk(x, st); }
 function myAtt_(st, aid) { return rows_('attempts').find(a => a.id === aid && a.sid === st.id); }
 function setAtt_(a, fields) {
   const sh = sheet_('attempts');
@@ -242,17 +274,37 @@ function cleanProc_(p) {
 
 function handle_(d) {
   switch (d.action) {
-    case 'register': {
-      const name = clean(d.name, 40), letter = clean(d.letter, 2).toUpperCase(), grade = +d.grade;
-      if (name.length < 2 || !(grade >= 5 && grade <= 11) || !letter || !/^\d{4}$/.test(d.pin)) return { ok: false, error: 'Деректер толық емес.' };
-      const cls = grade + letter;
-      if (rows_('students').some(s => String(s.name).toLowerCase() === name.toLowerCase() && s.cls === cls))
-        return { ok: false, error: 'Бұл сыныпта осындай есім бар. Тегіңнің бірінші әрпін қос (мысалы: Аружан С.).' };
-      const token = Utilities.getUuid();
-      sheet_('students').appendRow(['s' + Date.now() + Math.floor(Math.random() * 1000), token, name, cls, grade, hash_(d.pin), new Date()]);
-      return { ok: true, token: token };
+    case 'register': return { ok: false, error: 'Логин мен парольді мұғалім береді.' };
+    case 't_register': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const letter = clean(d.letter, 2).toUpperCase(), grade = +d.grade;
+      if (!(grade >= 1 && grade <= 11) || !letter) return { ok: false, error: 'Сыныпты таңдаңыз.' };
+      const cls = grade + letter, all = ensureLogins_(), taken = {}, outRows = [], sh = sheet_('students');
+      all.forEach(s => taken[String(s.login)] = 1);
+      const subj = (Array.isArray(d.subj) ? d.subj : []).slice(0, 4).map(x => clean(x, 40)).filter(Boolean);
+      (Array.isArray(d.list) ? d.list : []).slice(0, 60).forEach(it => {
+        const name = clean(it && it.name, 40), pin = String(it && it.pin || '');
+        if (name.length < 2) { outRows.push({ name: name, ok: false, error: 'Аты жазылмаған' }); return; }
+        if (!/^\d{4}$/.test(pin)) { outRows.push({ name: name, ok: false, error: 'PIN қате' }); return; }
+        const ex = all.find(s => String(s.name).toLowerCase() === name.toLowerCase() && s.cls === cls);
+        if (ex) {
+          const cur = String(ex.subj || '').split(',').filter(Boolean), add = subj.filter(v => !cur.some(c => subjKey(c) === subjKey(v)));
+          if (cur.length && add.length) { ex.subj = cur.concat(add).join(','); if (ex._row) setCell_('students', ex, 'subj', ex.subj); }
+          outRows.push({ name: name, cls: cls, login: ex.login, ok: false, had: true, error: cur.length && add.length ? 'Бар · пәні қосылды' : 'Бұл сыныпта бар' }); return;
+        }
+        const login = loginMake(name, cls, taken);
+        sh.appendRow(['s' + Date.now() + Math.floor(Math.random() * 1000), Utilities.getUuid(), name, cls, grade, hash_(pin), new Date(), login, subj.join(',')]);
+        all.push({ name: name, cls: cls, login: login, subj: subj.join(',') });
+        outRows.push({ name: name, cls: cls, login: login, pin: pin, ok: true });
+      });
+      return { ok: true, rows: outRows };
     }
     case 'login': {
+      if (d.login) {
+        const l = String(d.login).trim().toLowerCase(), st = rows_('students').find(s => String(s.login).toLowerCase() === l && s.pinHash === hash_(String(d.pin || '')));
+        if (!st) { Utilities.sleep(600); return { ok: false, error: 'Логин немесе пароль қате.' }; }
+        return { ok: true, token: st.token };
+      }
       const st = rows_('students').find(s => String(s.name).toLowerCase() === String(d.name || '').trim().toLowerCase() &&
         s.cls === String(d.cls || '').trim().toUpperCase() && s.pinHash === hash_(String(d.pin || '')));
       return st ? { ok: true, token: st.token } : { ok: false, error: 'Аты, сыныбы немесе PIN қате.' };
@@ -266,12 +318,24 @@ function handle_(d) {
       const surveyDone = rows_('survey').filter(s => s.sid === st.id).map(s => s.phase);
       const quiz = {}; rows_('quiz').filter(q => q.sid === st.id).forEach(q => quiz[q.qid] = +q.choice);
       const atts = rows_('attempts').filter(a => a.sid === st.id);
-      const exams = rows_('exams').filter(x => classOk_(x, st) && (+x.open || atts.some(a => a.eid === x.id))).map(x => {
+      const exams = rows_('exams').filter(x => classOk_(x, st) && (xOpen_(x) || atts.some(a => a.eid === x.id))).map(x => {
         const e = examPub_(x), a = atts.find(y => y.eid === x.id);
-        return { id: e.id, kind: e.kind, title: e.title, subject: e.subject, minutes: e.minutes, open: e.open, n: e.items.filter(it => it.t !== 'info').length, max: maxPts_(e.items), amax: xAutoMaxOf(e.items),
-          att: a ? { id: a.id, status: a.status, auto: +a.auto || 0, score: a.score === '' ? null : +a.score, leaves: +a.leaves || 0 } : null };
+        return { id: e.id, kind: e.kind, title: e.title, subject: e.subject, minutes: e.minutes, open: xOpen_(x), lock: !!x.code, until: ts_(x.until), n: e.items.filter(it => it.t !== 'info').length, max: maxPts_(e.items), amax: xAutoMaxOf(e.items),
+          att: a ? { id: a.id, status: a.status, auto: +a.auto || 0, score: a.score === '' ? null : +a.score, leaves: +a.leaves || 0, man: a.status === 'graded' && a.man ? xR(json_(a.man, []).reduce((s, v) => s + (+v || 0), 0)) : null } : null };
       });
-      return { ok: true, me: { name: st.name, cls: st.cls, grade: +st.grade }, tasks: tasks, works: works, phase: ph, surveyDone: surveyDone, quiz: quiz, exams: exams };
+      return { ok: true, me: { name: st.name, cls: st.cls, grade: +st.grade, login: st.login }, tasks: tasks, works: works, phase: ph, surveyDone: surveyDone, quiz: quiz, exams: exams };
+    }
+    case 'me_cred': {
+      const st = student_(d.token); if (!st) return { ok: false, error: 'AUTH' };
+      if (st.pinHash !== hash_(String(d.pin || ''))) { Utilities.sleep(600); return { ok: false, error: 'Қазіргі пароль қате.' }; }
+      const nl = String(d.login || '').trim().toLowerCase();
+      if (nl && nl !== String(st.login)) {
+        if (!loginOk(nl)) return { ok: false, error: 'Логин 3–24 таңба: латын әрпі, сан, нүкте, сызықша.' };
+        if (rows_('students').some(s => String(s.login).toLowerCase() === nl)) return { ok: false, error: 'Бұл логин бос емес, басқасын ойлап тап.' };
+        setCell_('students', st, 'login', nl);
+      }
+      if (d.newPin) { if (!passOk(String(d.newPin))) return { ok: false, error: 'Пароль 4–20 таңба, бос орынсыз.' }; setCell_('students', st, 'pinHash', hash_(String(d.newPin))); }
+      return { ok: true, login: nl || st.login };
     }
     case 'submit': {
       const st = student_(d.token); if (!st) return { ok: false, error: 'AUTH' };
@@ -309,15 +373,21 @@ function handle_(d) {
       if (!x || !classOk_(x, st)) return { ok: false, error: 'Жұмыс табылмады.' };
       let a = rows_('attempts').find(y => y.eid === x.id && y.sid === st.id);
       if (a && a.status !== 'active') return { ok: false, error: 'Бұл жұмысты тапсырып қойдың.' };
-      if (!+x.open) return { ok: false, error: 'Жұмыс әзірге жабық. Мұғалім ашқанын күт.' };
+      if (!xOpen_(x)) return { ok: false, error: 'Жұмыс жабық. Мұғалім ашқанын күт.' };
       const now = new Date();
+      if (!a && x.code) {
+        const ck = 'xc_' + st.id + '_' + x.id, c = CacheService.getScriptCache(), tries = +(c.get(ck) || 0);
+        if (tries >= 6) return { ok: false, error: 'Код тым көп рет қате жазылды. 10 минуттан кейін қайталап көр.' };
+        if (String(d.code || '').trim() !== String(x.code)) { c.put(ck, String(tries + 1), 600); return { ok: false, error: 'Код қате. Мұғалім тақтаға жазған кодты енгіз.', code: true }; }
+      }
       if (!a) {
         const items = json_(x.items, []);
         const row = ['a' + Date.now() + Math.floor(Math.random() * 1000), x.id, st.id, st.name, st.cls, JSON.stringify(items.map(() => null)), 0, '[]', '', maxPts_(items), 'active', 0, '[]', 0, now, now, ''];
         sheet_('attempts').appendRow(row);
         a = rows_('attempts').find(y => y.id === row[0]);
       }
-      return { ok: true, exam: examPub_(x), att: attOut_(a, true), now: now.getTime() };
+      const pub = examPub_(x); pub.until = ts_(x.until);
+      return { ok: true, exam: pub, att: attOut_(a, true), now: now.getTime() };
     }
     case 'x_save': {
       const st = student_(d.token); if (!st) return { ok: false, error: 'AUTH' };
@@ -327,7 +397,7 @@ function handle_(d) {
       const n = json_(x && x.items, []).length;
       const ans = (Array.isArray(d.ans) ? d.ans : []).slice(0, n).map(xAnsClean);
       setAtt_(a, { ans: JSON.stringify(ans), last: new Date() });
-      return { ok: true, open: !!(x && +x.open), now: Date.now() };
+      return { ok: true, open: !!(x && xOpen_(x)), now: Date.now() };
     }
     case 'x_event': {
       // Оқушы тест бетінен шықты (out) немесе қайта оралды (in)
@@ -354,6 +424,32 @@ function handle_(d) {
       setAtt_(a, { ans: JSON.stringify(ans), auto: auto, score: hasOpen ? '' : auto, status: hasOpen ? 'done' : 'graded', away: 0, last: new Date(), end: new Date() });
       return { ok: true, auto: auto, max: maxPts_(items), amax: xAutoMaxOf(items), hasOpen: hasOpen };
     }
+    case 't_classes': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const list = (Array.isArray(d.classes) ? d.classes : []).slice(0, 20).map(c => ({ cls: clean(c && c.cls, 4).toUpperCase(), subj: (Array.isArray(c && c.subj) ? c.subj : []).slice(0, 4).map(x => clean(x, 40)).filter(Boolean) }))
+        .filter(c => /^\d{1,2}[A-ZА-ЯӘҒҚҢӨҰҮҺІ]{1,2}$/.test(c.cls));
+      P().setProperty('CLASSES', JSON.stringify(list));
+      return { ok: true, classes: list };
+    }
+    case 't_pin': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const all = rows_('students'), list = Array.isArray(d.list) ? d.list.slice(0, 60) : [];
+      if (list.some(x => !/^\d{4}$/.test(String(x && x.pin || '')))) return { ok: false, error: 'PIN қате.' };
+      let n = 0;
+      list.forEach(x => { const st = all.find(s => s.id === x.sid); if (st) { setCell_('students', st, 'pinHash', hash_(String(x.pin))); n++; } });
+      return n ? { ok: true, n: n } : { ok: false, error: 'Оқушы табылмады.' };
+    }
+    case 't_st_subj': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const st = rows_('students').find(s => s.id === d.sid); if (!st) return { ok: false, error: 'Оқушы табылмады.' };
+      const v = (Array.isArray(d.subj) ? d.subj : []).slice(0, 4).map(x => clean(x, 40)).filter(Boolean).join(',');
+      setCell_('students', st, 'subj', v); return { ok: true, subj: v };
+    }
+    case 't_student_del': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const st = rows_('students').find(s => s.id === d.sid); if (st) sheet_('students').deleteRow(st._row);
+      return { ok: true };
+    }
     case 't_login': {
       const pin = P().getProperty('TEACHER_PIN');
       if (!pin || String(d.pin) !== pin) { Utilities.sleep(800); return { ok: false, error: 'PIN қате.' }; }
@@ -363,7 +459,7 @@ function handle_(d) {
     case 't_data': {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
       return { ok: true, phase: phase_(),
-        students: rows_('students').map(s => ({ id: s.id, name: s.name, cls: s.cls, grade: +s.grade })),
+        students: ensureLogins_().map(s => ({ id: s.id, name: s.name, cls: s.cls, grade: +s.grade, login: s.login, subj: String(s.subj || '') })), classes: myClasses_(),
         tasks: rows_('tasks').map(taskOut_),
         works: rows_('works').map(workOut_),
         survey: rows_('survey').map(s => ({ sid: s.sid, cls: s.cls, phase: s.phase, answers: String(s.answers).split(',').map(Number) })),
@@ -385,7 +481,7 @@ function handle_(d) {
       if (!xMaxOf(items)) return { ok: false, error: 'Балды тапсырмаларға бөліңіз.' };
       const old = x.id ? rows_('exams').find(e => e.id === x.id) : null;
       const row = [old ? old.id : 'x' + Date.now(), x.kind === 'ТЖБ' ? 'ТЖБ' : 'БЖБ', title, clean(x.subject, 60), Math.max(0, Math.min(11, +x.grade || 0)), clean(x.letter, 2).toUpperCase(),
-        Math.max(5, Math.min(180, Math.round(+x.minutes || 40))), old ? +old.open || 0 : 0, JSON.stringify(items), old ? old.created : new Date()];
+        Math.max(5, Math.min(180, Math.round(+x.minutes || 40))), old ? +old.open || 0 : 0, JSON.stringify(items), old ? old.created : new Date(), old ? old.code : '', old ? old.until : ''];
       const sh = sheet_('exams');
       if (old) sh.getRange(old._row, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
       return { ok: true, id: row[0] };
@@ -393,8 +489,10 @@ function handle_(d) {
     case 't_exam_open': {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
       const x = rows_('exams').find(e => e.id === d.id); if (!x) return { ok: false, error: 'Жұмыс табылмады.' };
-      sheet_('exams').getRange(x._row, SH.exams.indexOf('open') + 1).setValue(d.open ? 1 : 0);
-      return { ok: true };
+      const until = d.open ? Math.max(0, Math.min(Date.now() + 12 * 3600e3, +d.until || 0)) : 0;
+      const code = d.open ? (d.noCode ? '' : genCode_()) : String(x.code || '');
+      setCell_('exams', x, 'open', d.open ? 1 : 0); setCell_('exams', x, 'until', until || ''); setCell_('exams', x, 'code', code);
+      return { ok: true, code: d.open ? code : '', until: until };
     }
     case 't_exam_del': {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
