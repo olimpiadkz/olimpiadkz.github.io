@@ -5,7 +5,7 @@
 
 const MAX = [3, 2, 2, 2, 1]; // бағалау критерийлерінің ең жоғары балы (барлығы 10)
 const SH = {
-  students: ['id', 'token', 'name', 'cls', 'grade', 'pinHash', 'created', 'login'],
+  students: ['id', 'token', 'name', 'cls', 'grade', 'pinHash', 'created', 'login', 'subj'],
   works: ['id', 'sid', 'name', 'cls', 'taskId', 'title', 'text', 'light', 'aiHow', 'checks', 'oral', 'self', 'crit', 'score', 'comment', 'oralCall', 'status', 'at', 'gradedAt', 'proc'],
   tasks: ['id', 'title', 'kind', 'grade', 'letter', 'due', 'note', 'created'],
   survey: ['sid', 'cls', 'phase', 'answers', 'at'],
@@ -98,6 +98,9 @@ function loginBase(name, cls) {
 function loginMake(name, cls, taken) { var b = loginBase(name, cls), s = b, k = 2; while (taken[s]) s = b + (k++); taken[s] = 1; return s; }
 function loginOk(l) { return /^[a-z0-9][a-z0-9._-]{2,23}$/.test(String(l || '')); }
 function passOk(p) { return typeof p === 'string' && p.length >= 4 && p.length <= 20 && !/\s/.test(p); }
+// Пән: «Қазақ тілі» → lang, «Қазақ әдебиеті» → lit. Оқушының subj бағаны бос болса — сыныптың барлық пәні.
+function subjKey(s) { s = String(s || '').toLowerCase(); return /әдеб/.test(s) ? 'lit' : /тіл/.test(s) ? 'lang' : s.trim(); }
+function subjOk(x, st) { const l = String(st.subj || '').split(',').filter(Boolean); return !l.length || !x.subject || l.some(v => subjKey(v) === subjKey(x.subject)); }
 /* LCORE:END */
 function setCell_(k, row, col, v) { sheet_(k).getRange(row._row, SH[k].indexOf(col) + 1).setValue(v); }
 // Логині жоқ оқушыларға логин беру
@@ -254,7 +257,7 @@ function attOut_(a, full) {
   if (full) { o.ans = ans; o.man = json_(a.man, []); }
   return o;
 }
-function classOk_(x, st) { const letter = String(st.cls).replace(/^\d+/, ''); return (!+x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === letter); }
+function classOk_(x, st) { const letter = String(st.cls).replace(/^\d+/, ''); return (!+x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === letter) && subjOk(x, st); }
 function myAtt_(st, aid) { return rows_('attempts').find(a => a.id === aid && a.sid === st.id); }
 function setAtt_(a, fields) {
   const sh = sheet_('attempts');
@@ -278,14 +281,20 @@ function handle_(d) {
       if (!(grade >= 1 && grade <= 11) || !letter) return { ok: false, error: 'Сыныпты таңдаңыз.' };
       const cls = grade + letter, all = ensureLogins_(), taken = {}, outRows = [], sh = sheet_('students');
       all.forEach(s => taken[String(s.login)] = 1);
+      const subj = (Array.isArray(d.subj) ? d.subj : []).slice(0, 4).map(x => clean(x, 40)).filter(Boolean);
       (Array.isArray(d.list) ? d.list : []).slice(0, 60).forEach(it => {
         const name = clean(it && it.name, 40), pin = String(it && it.pin || '');
         if (name.length < 2) { outRows.push({ name: name, ok: false, error: 'Аты жазылмаған' }); return; }
         if (!/^\d{4}$/.test(pin)) { outRows.push({ name: name, ok: false, error: 'PIN қате' }); return; }
-        if (all.some(s => String(s.name).toLowerCase() === name.toLowerCase() && s.cls === cls)) { outRows.push({ name: name, cls: cls, ok: false, error: 'Бұл сыныпта бар' }); return; }
+        const ex = all.find(s => String(s.name).toLowerCase() === name.toLowerCase() && s.cls === cls);
+        if (ex) {
+          const cur = String(ex.subj || '').split(',').filter(Boolean), add = subj.filter(v => !cur.some(c => subjKey(c) === subjKey(v)));
+          if (cur.length && add.length) { ex.subj = cur.concat(add).join(','); if (ex._row) setCell_('students', ex, 'subj', ex.subj); }
+          outRows.push({ name: name, cls: cls, login: ex.login, ok: false, had: true, error: cur.length && add.length ? 'Бар · пәні қосылды' : 'Бұл сыныпта бар' }); return;
+        }
         const login = loginMake(name, cls, taken);
-        sh.appendRow(['s' + Date.now() + Math.floor(Math.random() * 1000), Utilities.getUuid(), name, cls, grade, hash_(pin), new Date(), login]);
-        all.push({ name: name, cls: cls });
+        sh.appendRow(['s' + Date.now() + Math.floor(Math.random() * 1000), Utilities.getUuid(), name, cls, grade, hash_(pin), new Date(), login, subj.join(',')]);
+        all.push({ name: name, cls: cls, login: login, subj: subj.join(',') });
         outRows.push({ name: name, cls: cls, login: login, pin: pin, ok: true });
       });
       return { ok: true, rows: outRows };
@@ -430,6 +439,12 @@ function handle_(d) {
       list.forEach(x => { const st = all.find(s => s.id === x.sid); if (st) { setCell_('students', st, 'pinHash', hash_(String(x.pin))); n++; } });
       return n ? { ok: true, n: n } : { ok: false, error: 'Оқушы табылмады.' };
     }
+    case 't_st_subj': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const st = rows_('students').find(s => s.id === d.sid); if (!st) return { ok: false, error: 'Оқушы табылмады.' };
+      const v = (Array.isArray(d.subj) ? d.subj : []).slice(0, 4).map(x => clean(x, 40)).filter(Boolean).join(',');
+      setCell_('students', st, 'subj', v); return { ok: true, subj: v };
+    }
     case 't_student_del': {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
       const st = rows_('students').find(s => s.id === d.sid); if (st) sheet_('students').deleteRow(st._row);
@@ -444,7 +459,7 @@ function handle_(d) {
     case 't_data': {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
       return { ok: true, phase: phase_(),
-        students: ensureLogins_().map(s => ({ id: s.id, name: s.name, cls: s.cls, grade: +s.grade, login: s.login })), classes: myClasses_(),
+        students: ensureLogins_().map(s => ({ id: s.id, name: s.name, cls: s.cls, grade: +s.grade, login: s.login, subj: String(s.subj || '') })), classes: myClasses_(),
         tasks: rows_('tasks').map(taskOut_),
         works: rows_('works').map(workOut_),
         survey: rows_('survey').map(s => ({ sid: s.sid, cls: s.cls, phase: s.phase, answers: String(s.answers).split(',').map(Number) })),

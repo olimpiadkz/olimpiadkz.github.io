@@ -601,6 +601,9 @@ function loginBase(name, cls) {
 function loginMake(name, cls, taken) { var b = loginBase(name, cls), s = b, k = 2; while (taken[s]) s = b + (k++); taken[s] = 1; return s; }
 function loginOk(l) { return /^[a-z0-9][a-z0-9._-]{2,23}$/.test(String(l || '')); }
 function passOk(p) { return typeof p === 'string' && p.length >= 4 && p.length <= 20 && !/\s/.test(p); }
+// Пән: «Қазақ тілі» → lang, «Қазақ әдебиеті» → lit. Оқушының subj бағаны бос болса — сыныптың барлық пәні.
+function subjKey(s) { s = String(s || '').toLowerCase(); return /әдеб/.test(s) ? 'lit' : /тіл/.test(s) ? 'lang' : s.trim(); }
+function subjOk(x, st) { const l = String(st.subj || '').split(',').filter(Boolean); return !l.length || !x.subject || l.some(v => subjKey(v) === subjKey(x.subject)); }
 /* LCORE:END */
 /* XCORE:BEGIN — БЖБ/ТЖБ тапсырмаларының ядросы. Бұл блок index.html пен api.gs-те бірдей болуы керек. */
 // Тапсырма түрлері: mc — бір дұрыс жауап; multi — бірнеше дұрыс жауап; tf — дұрыс/бұрыс; match — сәйкестендіру;
@@ -726,7 +729,7 @@ const Mock = {
     const tOk = () => d.tkey === "demo";
     const xMax = xMaxOf, xAutoM = xAutoOf;
     const xPub = x => ({ ...x, items: x.items.map((it,i) => xPubItem(xClean(it), i)) });
-    const clsOk = (x, st) => (!x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === st.cls.replace(/^\d+/,""));
+    const clsOk = (x, st) => (!x.grade || +x.grade === +st.grade) && (!x.letter || x.letter === st.cls.replace(/^\d+/,"")) && subjOk(x, st);
     const myAtt = st => db.attempts.find(a => a.id === d.aid && a.sid === st.id);
     const xOpen = x => !!x.open && (!x.until || Date.now() < x.until);
     const logins = () => { const t = {}; db.students.forEach(s => { if (s.login) t[s.login] = 1; }); db.students.forEach(s => { if (!s.login) s.login = loginMake(s.name, s.cls, t); }); return t; };
@@ -736,13 +739,16 @@ const Mock = {
         if (!tOk()) return { ok:false, error:"AUTH" };
         const letter = String(d.letter||"").toUpperCase(), grade = +d.grade, cls = grade + letter;
         if (!(grade >= 1 && grade <= 11) || !letter) return { ok:false, error:"Сыныпты таңдаңыз." };
-        const taken = logins(), rows = [];
+        const taken = logins(), rows = [], subj = (d.subj||[]).slice(0,4).map(String).filter(Boolean);
         (d.list||[]).slice(0, 60).forEach(it => {
           const name = String(it.name||"").trim(), pin = String(it.pin||"");
           if (name.length < 2) { rows.push({ name, ok:false, error:"Аты жазылмаған" }); return; }
-          if (db.students.some(s => s.name.toLowerCase() === name.toLowerCase() && s.cls === cls)) { rows.push({ name, cls, ok:false, error:"Бұл сыныпта бар" }); return; }
+          const ex = db.students.find(s => s.name.toLowerCase() === name.toLowerCase() && s.cls === cls);
+          if (ex) { const cur = String(ex.subj||"").split(",").filter(Boolean), add = subj.filter(v => !cur.some(c => subjKey(c) === subjKey(v)));
+            if (cur.length && add.length) ex.subj = cur.concat(add).join(",");
+            rows.push({ name, cls, login:ex.login, ok:false, had:true, error: cur.length && add.length ? "Бар · пәні қосылды" : "Бұл сыныпта бар" }); return; }
           const login = loginMake(name, cls, taken);
-          db.students.push({ id:"s"+Date.now()+Math.random().toString(36).slice(2,6), token:"t"+Math.random().toString(36).slice(2), name, cls, grade, pin, login });
+          db.students.push({ id:"s"+Date.now()+Math.random().toString(36).slice(2,6), token:"t"+Math.random().toString(36).slice(2), name, cls, grade, pin, login, subj:subj.join(",") });
           rows.push({ name, cls, login, pin, ok:true });
         });
         this.save(db); return { ok:true, rows };
@@ -844,6 +850,8 @@ const Mock = {
       case "t_exam_open": { if (!tOk()) return { ok:false }; const x = db.exams.find(e => e.id === d.id); if (!x) return { ok:false, error:"Жұмыс табылмады." }; x.open = !!d.open; x.until = d.open ? Math.min(Date.now() + 12*3600e3, +d.until||0) : 0; if (d.open) x.code = d.noCode ? "" : String(1000 + Math.floor(Math.random()*9000)); this.save(db); return { ok:true, code: d.open ? x.code : "", until:x.until }; }
       case "t_classes": { if (!tOk()) return { ok:false, error:"AUTH" }; db.classes = (d.classes||[]).slice(0, 20).map(c => ({ cls:String(c.cls||"").toUpperCase().slice(0,4), subj:(c.subj||[]).slice(0,4) })).filter(c => /^\d{1,2}[A-ZА-ЯӘҒҚҢӨҰҮҺІ]{1,2}$/.test(c.cls)); this.save(db); return { ok:true, classes:db.classes }; }
       case "t_pin": { if (!tOk()) return { ok:false, error:"AUTH" }; let n = 0; (d.list||[]).forEach(x => { const st = db.students.find(s => s.id === x.sid); if (st) { st.pin = String(x.pin); n++; } }); this.save(db); return n ? { ok:true, n } : { ok:false, error:"Оқушы табылмады." }; }
+      case "t_st_subj": { if (!tOk()) return { ok:false, error:"AUTH" }; const st = db.students.find(s => s.id === d.sid); if (!st) return { ok:false, error:"Оқушы табылмады." };
+        st.subj = (d.subj||[]).slice(0,4).map(String).filter(Boolean).join(","); this.save(db); return { ok:true, subj:st.subj }; }
       case "t_student_del": { if (!tOk()) return { ok:false, error:"AUTH" }; db.students = db.students.filter(s => s.id !== d.sid); this.save(db); return { ok:true }; }
       case "t_exam_del": if (!tOk()) return { ok:false }; db.exams = db.exams.filter(e => e.id !== d.id); this.save(db); return { ok:true };
       case "t_x_grade": {
@@ -1635,7 +1643,7 @@ function tTasks(box){
 
 /* ---------- Менің оқушыларым ---------- */
 const SUBJ = ["Қазақ тілі", "Қазақ әдебиеті"];
-let SV = { cls:null, add:false, newCls:false }, BULK = null, NEWPIN = {};
+let SV = { cls:null, add:false, newCls:false, sf:"" }, BULK = null, NEWPIN = {};
 const genPin = () => { const a = new Uint32Array(1); let p;
   do { crypto.getRandomValues(a); p = String(1000 + a[0] % 9000); } while (/^(\d)\1{3}$/.test(p) || "0123456789".includes(p) || "9876543210".includes(p)); return p; };
 function printCards(list){
@@ -1650,7 +1658,7 @@ function printCards(list){
 }
 function credTable(list){
   return `<div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Аты-жөні</th><th>Сынып</th><th>Логин</th><th class="n">Пароль</th><th>Күйі</th></tr></thead><tbody>
-    ${list.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.cls||"")}</td><td><b>${esc(b.login||"")}</b></td><td class="n"><b>${esc(b.pin||"")}</b></td><td>${b.ok?'<span class="pill ok">Дайын</span>':`<span class="pill bad">${esc(b.error||"Қате")}</span>`}</td></tr>`).join("")}
+    ${list.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.cls||"")}</td><td><b>${esc(b.login||"")}</b></td><td class="n"><b>${esc(b.pin||"")}</b></td><td>${b.ok?'<span class="pill ok">Дайын</span>':`<span class="pill ${b.had?"wait":"bad"}">${esc(b.error||"Қате")}</span>`}</td></tr>`).join("")}
     </tbody></table></div>
     <div class="cta" style="margin-top:12px"><button class="btn sm" data-cp="print">Карточкаларды басып шығару</button><button class="btn ghost sm" data-cp="csv">CSV жүктеу</button><button class="btn ghost sm" data-cp="copy">Кестені көшіру</button></div>
     <p class="small muted" style="margin-top:6px">Парольдер қайта көрсетілмейді: кестені сақтап алыңыз немесе карточкаларды басып шығарыңыз.</p>`;
@@ -1670,9 +1678,13 @@ function tStudents(box){
   const list = [...mine.map(m => m.cls), ...others];
   if (!SV.cls || !list.includes(SV.cls)) SV.cls = list[0] || null;
   const C = SV.cls, subj = (mine.find(m => m.cls === C) || {}).subj || [], isMine = mine.some(m => m.cls === C);
-  const studs = TD.students.filter(s => s.cls === C).sort((a,b) => a.name.localeCompare(b.name, "kk"));
+  const multi = subj.length > 1; if (!multi || !subj.includes(SV.sf)) SV.sf = "";
+  const sf = { subject: SV.sf };
+  const studsAll = TD.students.filter(s => s.cls === C).sort((a,b) => a.name.localeCompare(b.name, "kk"));
+  const studs = studsAll.filter(s => subjOk(sf, s));
   const g = parseInt(C), l = String(C||"").replace(/^\d+/, "");
-  const exs = TD.exams.filter(x => (!x.grade || +x.grade === g) && (!x.letter || x.letter === l)).sort((a,b) => (a.created||0) - (b.created||0));
+  const exs = TD.exams.filter(x => (!x.grade || +x.grade === g) && (!x.letter || x.letter === l) && (!SV.sf || !x.subject || subjKey(x.subject) === subjKey(SV.sf))).sort((a,b) => (a.created||0) - (b.created||0));
+  const sOf = s => String(s.subj||"").split(",").filter(Boolean), sHas = (s, x) => !sOf(s).length || sOf(s).some(v => subjKey(v) === subjKey(x));
   const cell = (x, s) => { const a = TD.attempts.find(y => y.eid === x.id && y.sid === s.id); if (!a) return `<span class="muted">–</span>`;
     if (a.status === "graded") return `<b>${a.score}</b><span class="muted small">/${xItemsMax(x.items)}</span>`;
     if (a.status === "done") return `<span class="pill wait">тексеру</span>`; return `<span class="pill">жазып жатыр</span>`; };
@@ -1689,18 +1701,22 @@ function tStudents(box){
       <button class="btn">Қосу</button></div><p class="err" id="scE"></p></form>
   </div>
   ${C ? `<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-      <div><h2 style="font-size:22px">${esc(C)}-сынып</h2><p class="small muted">${studs.length} оқушы${subj.length?` · ${esc(subj.join(", "))}`:""}</p></div>
+      <div><h2 style="font-size:22px">${esc(C)}-сынып</h2><p class="small muted">${studsAll.length} оқушы${subj.length?` · ${esc(subj.map(x => x + ": " + studsAll.filter(s => sHas(s, x)).length).join(" · "))}`:""}</p></div>
       <div class="cta"><button class="btn sm" id="stAdd">+ Оқушы қосу</button>${studs.length?`<button class="btn ghost sm" id="stPins">Барлығына жаңа пароль + карточка</button>`:""}</div></div>
     ${isMine ? `<div class="small" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:center">Пәні: ${SUBJ.map((x,i)=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-cs="${i}" ${subj.includes(x)?"checked":""} style="width:18px;height:18px">${x}</label>`).join("")}<button class="btn ghost sm" id="scDel">Менің сыныптарымнан алып тастау</button></div>`
       : `<p class="small" style="margin-top:10px">Бұл сынып «Менің сыныптарымда» жоқ. <button class="btn ghost sm" id="scMine">Менің сыныптарыма қосу</button></p>`}
     <div id="stF" ${SV.add||!studs.length?"":"hidden"} class="scf"><label class="lb" for="bkList">Оқушылар тізімі: әр жолға бір оқушы, <b>Тегі Аты</b></label>
       <textarea id="bkList" style="min-height:150px" placeholder="Абишева Зара&#10;Айткали Айбек"></textarea>
+      ${multi ? `<div class="small" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;align-items:center"><b>Бұл оқушылар оқитын пән:</b>${subj.map((x,i)=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-bs="${i}" checked style="width:18px;height:18px">${esc(x)}</label>`).join("")}</div>
+      <p class="small muted">Сынып пәнге бөлінсе (мыс. тілде — бір топ, әдебиетте — бүкіл сынып): алдымен бір пәннің тізімін, сосын екінші пәннің тізімін қойыңыз. Бар оқушыға тек пәні қосылады, логині өзгермейді.</p>` : ""}
       <p class="small muted">Логин мен 4 санды пароль өздігінен жасалады. Оқушы кейін оларды өзі өзгерте алады. Тек аты-жөні сақталады: ЖСН, туған күн, мекенжай жазбаңыз.</p>
       <div class="cta" style="margin-top:8px"><button class="btn" id="bkGo">Тіркеп, логин беру</button><span class="small muted" id="bkProg"></span></div></div>
     <div id="bkRes">${BULK && BULK.cls === C ? credTable(BULK.rows) : ""}</div>
-    ${studs.length ? `<div class="tscroll" style="margin-top:14px"><table class="stt"><thead><tr><th class="n">№</th><th>Оқушы</th><th>Логин</th>${exs.map((x,i)=>`<th class="n" title="${esc(x.kind+" · "+x.title)}">${esc(x.kind)} ${i+1}</th>`).join("")}<th></th></tr></thead><tbody>
+    ${multi && studsAll.length ? `<div class="cta" style="margin-top:14px">${["", ...subj].map(x => `<button class="btn ${SV.sf===x?"":"ghost"} sm" data-sf="${esc(x)}">${x ? esc(x) + " · " + studsAll.filter(s => sHas(s, x)).length : "Барлығы · " + studsAll.length}</button>`).join("")}</div>` : ""}
+    ${studs.length ? `<div class="tscroll" style="margin-top:14px"><table class="stt"><thead><tr><th class="n">№</th><th>Оқушы</th><th>Логин</th>${multi ? subj.map(x => `<th class="n" title="${esc(x)}">${esc(x.replace("Қазақ ","").replace(/^./, c => c.toUpperCase()))}</th>`).join("") : ""}${exs.map((x,i)=>`<th class="n" title="${esc(x.kind+" · "+x.title)}">${esc(x.kind)} ${i+1}</th>`).join("")}<th></th></tr></thead><tbody>
       ${studs.map((s,i) => `<tr><td class="n">${i+1}</td><td>${esc(s.name)}</td><td><code>${esc(s.login||"")}</code>${NEWPIN[s.id]?`<br><span class="small">жаңа пароль: <b>${esc(NEWPIN[s.id])}</b></span>`:""}</td>
-        ${exs.map(x => `<td class="n">${cell(x, s)}</td>`).join("")}
+        ${multi ? subj.map(x => `<td class="n"><input type="checkbox" data-ps="${esc(s.id)}" data-pv="${esc(x)}" ${sHas(s, x)?"checked":""} aria-label="${esc(x)}" style="width:18px;height:18px"></td>`).join("") : ""}
+        ${exs.map(x => `<td class="n">${subjOk(x, s) ? cell(x, s) : '<span class="muted small">·</span>'}</td>`).join("")}
         <td class="n" style="white-space:nowrap"><button class="btn ghost sm" data-np="${esc(s.id)}">Жаңа пароль</button> <button class="btn ghost sm" data-sd="${esc(s.id)}" aria-label="Жою">×</button></td></tr>`).join("")}
       </tbody></table></div>
       ${exs.length ? `<p class="small muted" style="margin-top:8px">${exs.map((x,i)=>`<b>${esc(x.kind)} ${i+1}</b> — ${esc(x.title)}`).join(" · ")}</p>` : ""}` : ""}
@@ -1722,17 +1738,27 @@ function tStudents(box){
   if ($("#scMine")) $("#scMine").onclick = async () => { if (await saveCls([...mine, { cls:C, subj:[SUBJ[0]] }], "Менің сыныптарыма қосылды")) tStudents(box); };
   if ($("#scDel")) $("#scDel").onclick = async e => { const b = e.target; if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Растау (оқушылар өшпейді)"; return; }
     if (await saveCls(mine.filter(m => m.cls !== C), "Тізімнен алынды")) tStudents(box); };
-  box.onchange = async e => { const i = e.target.dataset.cs; if (i === undefined) return;
+  box.onchange = async e => {
+    const ps = e.target.dataset.ps;
+    if (ps) { const st = TD.students.find(s => s.id === ps); if (!st) return;
+      const v = subj.filter(x => $(`[data-ps="${CSS.escape(ps)}"][data-pv="${CSS.escape(x)}"]`).checked);
+      if (!v.length) { e.target.checked = true; toast("Кемінде бір пән болуы керек"); return; }
+      const r = await api("t_st_subj", { tkey:tkey(), sid:ps, subj:v }); if (!r.ok) { toast(r.error||"Қате"); return; }
+      st.subj = r.subj; toast("Пәні сақталды"); tStudents(box); return; }
+    const i = e.target.dataset.cs; if (i === undefined) return;
     const sj = SUBJ.filter((_,k) => $(`[data-cs="${k}"]`).checked); await saveCls(mine.map(m => m.cls === C ? { ...m, subj:sj } : m), "Пәні сақталды"); };
   $("#bkGo").onclick = async () => {
     const names = $("#bkList").value.split(/\n/).map(x => normName(x.split(/[;\t]/)[0])).filter(Boolean);
     if (!names.length) { $("#bkProg").textContent = "Тізім бос."; return; }
     const b = $("#bkGo"); b.disabled = true; $("#bkProg").textContent = `Тіркелуде: ${names.length} оқушы…`;
-    const r = await api("t_register", { tkey:tkey(), grade:g, letter:l, list:names.map(n => ({ name:n, pin:genPin() })) });
+    const bs = multi ? subj.filter((_,k) => $(`[data-bs="${k}"]`).checked) : subj;
+    if (multi && !bs.length) { $("#bkProg").textContent = "Пәнін белгілеңіз."; return; }
+    const r = await api("t_register", { tkey:tkey(), grade:g, letter:l, subj:bs, list:names.map(n => ({ name:n, pin:genPin() })) });
     b.disabled = false; if (!r.ok) { $("#bkProg").textContent = r.error || "Қате"; return; }
     BULK = { cls:C, rows:r.rows }; SV.add = false;
     const d = await api("t_data", { tkey:tkey() }); if (d.ok) TD = d;
-    tStudents(box); toast(`${r.rows.filter(x=>x.ok).length} оқушы тіркелді`);
+    const nh = r.rows.filter(x=>x.had).length;
+    tStudents(box); toast(`${r.rows.filter(x=>x.ok).length} оқушы тіркелді${nh ? ` · ${nh} оқушы бұрыннан бар` : ""}`);
     $("#bkRes")?.scrollIntoView({ behavior:"smooth", block:"start" });
   };
   if ($("#stPins")) $("#stPins").onclick = async e => { const b = e.target;
@@ -1743,7 +1769,8 @@ function tStudents(box){
     BULK = { cls:C, rows:rows.map(x => ({ ...x, ok:true })) }; tStudents(box); toast("Жаңа парольдер дайын. Карточкаларды басып шығарыңыз."); };
   box.onclick = async e => {
     if (BULK && credActions(e, BULK.rows)) return;
-    const sc = e.target.closest("[data-sc]")?.dataset.sc; if (sc) { SV = { cls:sc, add:false, newCls:false }; tStudents(box); return; }
+    const sc = e.target.closest("[data-sc]")?.dataset.sc; if (sc) { SV = { cls:sc, add:false, newCls:false, sf:"" }; tStudents(box); return; }
+    const sfb = e.target.closest("[data-sf]"); if (sfb) { SV.sf = sfb.dataset.sf; tStudents(box); return; }
     const np = e.target.closest("[data-np]")?.dataset.np;
     if (np) { const pin = genPin(), r = await api("t_pin", { tkey:tkey(), list:[{ sid:np, pin }] }); if (!r.ok) { toast(r.error||"Қате"); return; } NEWPIN[np] = pin; tStudents(box); toast("Жаңа пароль берілді"); return; }
     const sd = e.target.closest("[data-sd]"); if (sd) { if (sd.dataset.sure !== "1") { sd.dataset.sure = "1"; sd.textContent = "Жою?"; return; }
@@ -2074,7 +2101,7 @@ const xNewItem = t => ({
   info:  () => ({ t:"info", q:"Мәтінді оқы.", x:"", p:0 })
 }[t] || (() => ({ t:"mc", q:"", o:["","","",""], c:0, p:1 })))();
 const xItemsMax = items => xMaxOf(items);
-const xStudentsOf = x => TD.students.filter(s => (!x.grade || +s.grade === +x.grade) && (!x.letter || s.cls.replace(/^\d+/,"") === x.letter));
+const xStudentsOf = x => TD.students.filter(s => (!x.grade || +s.grade === +x.grade) && (!x.letter || s.cls.replace(/^\d+/,"") === x.letter) && subjOk(x, s));
 function xParse(text){ // «1. Сұрақ (2)» / «А) нұсқа» / «*Б) дұрыс нұсқа»
   const items = []; let cur = null;
   String(text).split(/\r?\n/).forEach(raw => {
