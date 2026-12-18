@@ -1,0 +1,68 @@
+/* «Ар ілімі» — ортақ дизайн-токендер (бастапқы бет + сахна) */
+@import url("fonts/fonts.css");
+
+:root{
+  /* түс */
+  --night:#0b0709; --night2:#140b0e; --night3:#1d0f14; --wine:#3a0b17; --maroon:#7a1428; --maroon2:#5a0717;
+  --gold:#e3a83f; --gold2:#f4d58d; --gold3:#fff1cf;
+  --paper:#f6f1e7; --paper2:#ece4d4; --ink:#16100e; --ink2:#3b302b; --muted:#6f625a; --line:#dcd2c0;
+  --on-night:#f3ece0; --on-night2:#c9bcab; --on-night3:#8f8275; --hair:rgb(243 236 224/.14);
+  --g:#35c97f; --y:#f2ad2e; --r:#f0563f;
+  /* қаріп */
+  --head:"Geologica","Onest",system-ui,sans-serif;
+  --body:"Onest",system-ui,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  /* қозғалыс */
+  --ease:cubic-bezier(.2,.75,.15,1);
+  --ease2:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--body);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* моно белгі */
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+
+/* жарық шамдары */
+.dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 0 18px var(--c);flex:none}
+
+/* ---------- Жазу процесі демосы ---------- */
+.wd{--bg:#120a0d;position:relative;border-radius:22px;background:linear-gradient(180deg,#1a0f13,#100a0c);border:1px solid var(--hair);box-shadow:0 40px 80px -40px rgb(0 0 0/.8),inset 0 1px 0 rgb(255 255 255/.04);color:var(--on-night);overflow:hidden}
+.wd-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--hair);font-size:13px;color:var(--on-night2)}
+.wd-top i{width:9px;height:9px;border-radius:50%;background:#3a2c30}
+.wd-top b{margin-left:6px;font-weight:500;color:var(--on-night)}
+.wd-top .rec{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--on-night2)}
+.wd-top .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.wd-body{display:grid;grid-template-columns:1.35fr 1fr;min-height:330px}
+.wd-text{padding:24px 26px;font-family:var(--serif);font-size:21px;line-height:1.55;color:#efe6d8;border-right:1px solid var(--hair);min-height:280px}
+.wd-text .t{white-space:pre-wrap}
+.wd-text .p{white-space:pre-wrap;background:linear-gradient(transparent 8%,rgb(227 168 63/.26) 8%,rgb(227 168 63/.26) 92%,transparent 92%);color:#fff3d6;animation:pasteIn .5s var(--ease)}
+@keyframes pasteIn{from{background-color:rgb(227 168 63/.6)}}
+.wd-text .caret{display:inline-block;width:2px;height:1.05em;background:var(--gold);vertical-align:-.15em;margin-left:1px;animation:blink 1s steps(1) infinite}
+.wd-side{padding:22px 22px;display:flex;flex-direction:column;gap:16px}
+.wd-m{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--hair);padding-bottom:12px}
+.wd-m span{font-size:13px;color:var(--on-night2)}
+.wd-m b{font-family:var(--mono);font-weight:500;font-size:22px;font-variant-numeric:tabular-nums;color:var(--on-night)}
+.wd-m.p b{color:var(--gold2)}
+.wd-bar{height:10px;border-radius:99px;background:rgb(255 255 255/.06);display:flex;overflow:hidden}
+.wd-bar i{display:block;height:100%;transition:width .5s var(--ease)}
+.wd-bar .bt{background:var(--g)}.wd-bar .bp{background:var(--gold)}
+.wd-leg{display:flex;gap:16px;font-size:12px;color:var(--on-night2)}
+.wd-leg span{display:flex;align-items:center;gap:6px}
+.wd-leg span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.wd-flag{margin-top:auto;border-radius:14px;padding:14px 16px;background:rgb(240 86 63/.1);border:1px solid rgb(240 86 63/.45);opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.wd-flag.on{opacity:1;transform:none}
+.wd-flag b{display:flex;align-items:center;gap:9px;font-size:15px;color:#ffd9d2}
+.wd-flag p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--on-night2)}
+@media (max-width:760px){
+  .wd-body{grid-template-columns:1fr}
+  .wd-text{border-right:0;border-bottom:1px solid var(--hair);font-size:19px;min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}

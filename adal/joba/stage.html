@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Таныстырылым — Ар ілімі</title>
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+<link rel="preload" href="fonts/geologica-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ar.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#060405;color:var(--on-night)}
+body{user-select:none;-webkit-user-select:none}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background 1.2s var(--ease);
+  background:radial-gradient(50% 60% at 72% 48%,rgb(122 20 40/.5),transparent 70%),radial-gradient(60% 80% at 0% 100%,rgb(58 11 23/.6),transparent 70%)}
+body.lightbg .glow{background:radial-gradient(60% 70% at 85% 15%,rgb(122 20 40/.18),transparent 70%)}
+.paperbg{position:fixed;inset:0;z-index:0;background:var(--paper);opacity:0;transition:opacity .8s var(--ease)}
+body.lightbg .paperbg{opacity:1}
+body.lightbg #bg{opacity:.0}
+#bg{transition:opacity .8s}
+
+/* 1920×1080 сахна, экранға сыйғызылады */
+.deck{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;z-index:1}
+.slide{position:absolute;inset:0;padding:120px 140px 130px;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility .7s;display:flex;flex-direction:column;justify-content:center}
+.slide.on{opacity:1;visibility:visible}
+.slide.light{color:var(--ink)}
+.slide .in{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.slide.on .in{opacity:1;transform:none}
+.slide.on .in.d1{transition-delay:.12s}.slide.on .in.d2{transition-delay:.24s}.slide.on .in.d3{transition-delay:.36s}.slide.on .in.d4{transition-delay:.48s}.slide.on .in.d5{transition-delay:.6s}
+.f{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.f.shown{opacity:1;transform:none}
+.dim .f.shown:not(.cur){opacity:.38}
+
+.k{font-family:var(--mono);font-weight:500;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:18px}
+.k::after{content:"";width:80px;height:1px;background:currentColor;opacity:.5}
+.light .k{color:var(--maroon)}
+.H{font-family:var(--head);font-weight:800;font-size:112px;line-height:.96;letter-spacing:-.05em;margin:34px 0 0}
+.H em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--gold2)}
+.light .H em{color:var(--maroon)}
+.P{font-size:34px;line-height:1.5;color:var(--on-night2);max-width:30em;margin:34px 0 0}
+.light .P{color:var(--ink2)}
+
+/* 01 титул */
+.s-title .eyeb{display:inline-flex;align-self:flex-start;align-items:center;gap:14px;font-family:var(--mono);font-size:18px;letter-spacing:.14em;color:var(--gold2);padding:12px 22px 12px 16px;border:1px solid rgb(244 213 141/.3);border-radius:99px}
+.s-title h1{font-family:var(--head);font-weight:900;font-size:220px;line-height:.84;letter-spacing:-.06em;margin:40px 0 0}
+.s-title h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:84px;letter-spacing:-.005em;color:var(--gold2);margin-top:28px}
+.s-title .who{display:flex;align-items:center;gap:22px;margin-top:70px;font-size:26px;color:var(--on-night2)}
+.s-title .who img{width:58px}
+.s-title .who b{display:block;color:var(--on-night);font-family:var(--head);font-weight:800;font-size:30px}
+
+/* 02 бір минут */
+.s-min{display:grid!important;grid-template-columns:1fr 760px;gap:100px;align-items:center}
+.s-min .big{font-family:var(--head);font-weight:900;font-size:300px;line-height:.8;letter-spacing:-.07em;margin:30px 0 0}
+.s-min .big small{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:52px;letter-spacing:0;color:var(--maroon);margin-top:34px;line-height:1.2}
+.s-min .ask{font-family:var(--head);font-weight:800;font-size:60px;letter-spacing:-.035em;line-height:1.05;margin-top:56px}
+.s-min .ask b{color:var(--maroon)}
+.gen{background:var(--ink);color:var(--on-night);border-radius:28px;padding:34px 38px;box-shadow:0 60px 100px -50px rgb(22 16 14/.7)}
+.gen-top{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--on-night2)}
+.gen-top b{font-family:var(--mono);font-weight:500;font-size:38px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.gen-prompt{margin:26px 0;padding:18px 22px;border-radius:16px;background:rgb(255 255 255/.06);font-size:22px;color:var(--on-night)}
+.gen-lines i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,rgb(244 213 141/.55),rgb(244 213 141/.15));margin:16px 0;transform-origin:left;transform:scaleX(0)}
+.s-min.on .gen-lines i{animation:grow .5s var(--ease) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+
+/* 03 тұйық */
+.dead{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px}
+.dead div{border-top:2px solid var(--r);padding-top:30px}
+.dead .n{font-family:var(--mono);font-size:20px;color:var(--r);letter-spacing:.12em}
+.dead b{display:block;font-family:var(--head);font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1.05;margin:18px 0 16px}
+.dead p{font-size:27px;line-height:1.45;color:var(--on-night2);margin:0}
+.dead small{display:block;margin-top:18px;font-size:19px;color:var(--on-night3);line-height:1.4}
+
+/* 04 идея */
+.s-idea{align-items:center;text-align:center}
+.s-idea .k::before{content:"";width:80px;height:1px;background:currentColor;opacity:.5}
+.vs{display:flex;align-items:baseline;justify-content:center;gap:44px;margin-top:40px}
+.vs s{font-family:var(--head);font-weight:800;font-size:150px;letter-spacing:-.05em;color:var(--on-night3);text-decoration-thickness:12px;text-decoration-color:var(--r)}
+.vs span{font-family:var(--serif);font-style:italic;font-size:76px;color:var(--on-night2)}
+.vs b{font-family:var(--head);font-weight:900;font-size:180px;letter-spacing:-.055em;background:linear-gradient(180deg,#fff7e2,#f4d58d 45%,#e3a83f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:80px;width:1500px;border-radius:30px;overflow:hidden;background:var(--hair);border:1px solid var(--hair)}
+.tri div{background:rgb(11 7 9/.7);padding:44px 40px;text-align:center}
+.tri b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:84px;line-height:1}
+.tri span{display:block;font-size:24px;color:var(--on-night2);margin-top:18px;line-height:1.4}
+.src{margin-top:40px;font-family:var(--mono);font-size:18px;letter-spacing:.12em;color:var(--on-night3);text-transform:uppercase}
+
+/* 05 цикл */
+.s-loop{display:grid!important;grid-template-columns:760px 1fr;gap:110px;align-items:center}
+.loop{position:relative;width:760px;height:760px}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.loop .c b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:64px;line-height:1.05;color:var(--maroon)}
+.loop .c span{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--muted);margin-top:14px}
+.node circle{fill:var(--paper);stroke:var(--line);stroke-width:2;transition:fill .5s,stroke .5s,r .5s}
+.node text{font-family:var(--head);font-weight:800;font-size:34px;fill:var(--maroon);text-anchor:middle;dominant-baseline:central;transition:fill .5s}
+.arc{fill:none;stroke:var(--maroon);stroke-width:3;stroke-linecap:round;stroke-dasharray:2200;stroke-dashoffset:2200;transition:stroke-dashoffset 1.4s var(--ease)}
+.hl-1 .n1 circle,.hl-2 .n2 circle,.hl-3 .n3 circle,.hl-4 .n4 circle{fill:var(--maroon);stroke:var(--maroon)}
+.hl-1 .n1 text,.hl-2 .n2 text,.hl-3 .n3 text,.hl-4 .n4 text{fill:#fff}
+.hl-2 .n1 circle,.hl-3 .n1 circle,.hl-3 .n2 circle,.hl-4 .n1 circle,.hl-4 .n2 circle,.hl-4 .n3 circle{stroke:var(--maroon);stroke-width:3}
+.hl-1 .arc{stroke-dashoffset:1650}.hl-2 .arc{stroke-dashoffset:1100}.hl-3 .arc{stroke-dashoffset:550}.hl-4 .arc{stroke-dashoffset:0}
+.steps{list-style:none;margin:56px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:70px 1fr;padding:24px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps i{font-style:normal;font-family:var(--mono);font-size:20px;color:var(--maroon);padding-top:8px}
+.steps b{font-family:var(--head);font-weight:800;font-size:40px;letter-spacing:-.025em}
+.steps p{grid-column:2;margin:8px 0 0;font-size:25px;line-height:1.45;color:var(--ink2)}
+
+/* 06 декларация */
+.s-decl{display:grid!important;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.lights{display:flex;flex-direction:column;gap:22px}
+.lt{--c:var(--g);display:grid;grid-template-columns:56px 1fr;gap:28px;align-items:start;padding:32px 36px;border-radius:26px;border:1px solid var(--hair);background:rgb(255 255 255/.02)}
+.lt.shown{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.lt .dot{width:44px;height:44px;margin-top:6px}
+.lt b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.03em}
+.lt p{margin:10px 0 0;font-size:25px;line-height:1.45;color:var(--on-night2)}
+.free{margin-top:56px;font-family:var(--serif);font-style:italic;font-size:52px;line-height:1.2;color:var(--gold2)}
+
+/* 07 жазу процесі */
+.s-proc .row{display:grid;grid-template-columns:540px 1fr;gap:80px;align-items:center;margin-top:50px}
+.s-proc .wd-top{font-size:19px;padding:20px 26px}.s-proc .wd-top .rec{font-size:15px}
+.s-proc .wd-body{min-height:500px}
+.s-proc .wd-text{font-size:33px;padding:34px 38px}
+.s-proc .wd-side{padding:30px;gap:22px}
+.s-proc .wd-m span{font-size:20px}.s-proc .wd-m b{font-size:36px}
+.s-proc .wd-bar{height:14px}.s-proc .wd-leg{font-size:17px}
+.s-proc .wd-flag{padding:20px 22px}.s-proc .wd-flag b{font-size:23px}.s-proc .wd-flag p{font-size:18px}
+.s-proc ul{list-style:none;margin:0;padding:0}
+.s-proc li{font-size:27px;line-height:1.45;color:var(--ink2);padding:18px 0;border-top:1px solid var(--line)}
+.s-proc li b{color:var(--ink)}
+
+/* 08 баға */
+.cbar{display:flex;gap:6px;height:220px;margin-top:80px;border-radius:30px;overflow:hidden}
+.cbar div{flex:var(--w);background:var(--c);color:#fff;padding:30px 30px;display:flex;flex-direction:column;justify-content:space-between}
+.cbar b{font-family:var(--head);font-weight:900;font-size:84px;line-height:.9;letter-spacing:-.04em}
+.cbar span{font-size:24px;line-height:1.2}
+.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.pair div{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px}
+.pair .mono{font-size:16px;color:var(--maroon)}
+.pair b{display:block;font-family:var(--head);font-weight:800;font-size:34px;letter-spacing:-.02em;margin:14px 0 10px;line-height:1.1}
+.pair p{margin:0;font-size:23px;line-height:1.45;color:var(--ink2)}
+
+/* 09 БЖБ */
+.s-bjb{display:grid!important;grid-template-columns:1fr 980px;gap:90px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.chips span{font-size:22px;padding:12px 20px;border-radius:99px;border:1px solid var(--hair);color:var(--on-night2)}
+.mon{border-radius:30px;border:1px solid var(--hair);background:linear-gradient(180deg,#1a0f13,#100a0c);padding:28px;box-shadow:0 60px 100px -50px #000}
+.mon-top{display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--on-night2);padding:0 6px 22px}
+.mon-top b{color:var(--on-night);font-weight:600}
+.live{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--g)}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g);animation:blink 1.4s infinite}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.st{border-radius:16px;padding:18px 18px;background:rgb(255 255 255/.035);border:1px solid var(--hair);transition:background .4s,border-color .4s,transform .4s var(--ease)}
+.st b{display:block;font-size:20px;font-weight:600}
+.st span{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--on-night3);margin-top:8px}
+.st span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--g))}
+.st.done span::before{--c:var(--on-night3)}
+.st.out{background:rgb(240 86 63/.18);border-color:rgb(240 86 63/.7);transform:scale(1.04)}
+.st.out span{color:#ffb8ab}.st.out span::before{--c:var(--r)}
+.mon-foot{display:flex;justify-content:space-between;padding:20px 6px 0;font-size:18px;color:var(--on-night3)}
+
+/* 10 әдебиет */
+.books{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:64px}
+.books .g{font-family:var(--mono);font-size:18px;color:var(--maroon);letter-spacing:.12em;border-bottom:3px solid var(--maroon);padding-bottom:14px;margin-bottom:18px}
+.bk{border-radius:22px;padding:26px 24px;margin-bottom:16px;height:230px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid var(--line)}
+.bk b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:36px;line-height:1.05}
+.bk span{font-size:18px;color:var(--muted);line-height:1.35}
+.bk.d{background:linear-gradient(160deg,var(--maroon),var(--maroon2));border:0}.bk.d b{color:#fff}.bk.d span{color:#f2c9cf}
+.libtop{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.nums{display:flex;gap:64px;padding-bottom:8px}
+.nums b{display:block;font-family:var(--head);font-weight:900;font-size:96px;letter-spacing:-.05em;line-height:1;color:var(--maroon)}
+.nums span{font-size:22px;color:var(--muted)}
+
+/* 11 өлшеу */
+.s-meas .cols{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px}
+.ind{list-style:none;margin:0;padding:0}
+.ind li{display:grid;grid-template-columns:60px 1fr;padding:22px 0;border-top:1px solid var(--line)}
+.ind li:last-child{border-bottom:1px solid var(--line)}
+.ind i{font-style:normal;font-family:var(--mono);font-size:18px;color:var(--maroon);padding-top:6px}
+.ind b{font-family:var(--head);font-weight:800;font-size:32px;letter-spacing:-.02em}
+.ind p{grid-column:2;margin:6px 0 0;font-size:22px;color:var(--muted)}
+.resgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.resgrid div{background:var(--ink);color:var(--on-night);border-radius:26px;padding:34px}
+.resgrid b{display:block;font-family:var(--head);font-weight:900;font-size:84px;letter-spacing:-.05em;line-height:1;color:var(--gold2)}
+.resgrid span{display:block;margin-top:14px;font-size:22px;color:var(--on-night2);line-height:1.35}
+.svy{background:var(--ink);color:var(--on-night);border-radius:30px;padding:40px 44px}
+.svy .mono{font-size:16px;color:var(--gold2)}
+.svy ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:q}
+.svy li{display:flex;gap:18px;font-size:22px;line-height:1.35;color:var(--on-night2);padding:11px 0;border-bottom:1px solid var(--hair)}
+.svy li::before{counter-increment:q;content:counter(q);font-family:var(--mono);color:var(--gold2);min-width:1.2em}
+
+/* 12 көрейік */
+.s-live{align-items:center;text-align:center}
+.s-live .k::before{content:"";width:80px;height:1px;background:currentColor;opacity:.5}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:80px;width:1640px;text-align:left}
+.door{position:relative;display:flex;flex-direction:column;gap:12px;padding:44px 44px 40px;border-radius:30px;border:1px solid var(--hair);text-decoration:none;color:var(--on-night);background:linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.01));transition:border-color .3s,transform .4s var(--ease),background .3s}
+.door:hover,.door:focus-visible{border-color:var(--gold2);transform:translateY(-6px);background:rgb(244 213 141/.07)}
+.door .mono{font-size:17px;color:var(--gold2)}
+.door b{font-family:var(--head);font-weight:800;font-size:50px;letter-spacing:-.03em}
+.door span{font-size:23px;color:var(--on-night2);line-height:1.4}
+.door .go{position:absolute;right:40px;top:40px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink)}
+.door .go svg{width:28px;height:28px}
+.door kbd{font-family:var(--mono);font-size:16px;color:var(--on-night3);margin-top:12px}
+
+/* 13 масштаб */
+.sc3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px}
+.sc3 div{border:1px solid var(--hair);border-radius:30px;padding:42px;background:linear-gradient(180deg,rgb(255 255 255/.04),transparent)}
+.sc3 .n{font-family:var(--head);font-weight:900;font-size:96px;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#f4d58d,#a5661e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc3 b{display:block;font-family:var(--head);font-weight:800;font-size:38px;margin:22px 0 12px;letter-spacing:-.02em}
+.sc3 p{margin:0;font-size:24px;line-height:1.45;color:var(--on-night2)}
+.zero{display:flex;gap:56px;margin-top:56px;font-size:24px;color:var(--on-night3)}
+.zero b{color:var(--on-night);font-weight:600}
+
+/* 14 финал */
+.s-end{display:grid!important;grid-template-columns:1fr 420px;gap:100px;align-items:start;padding-top:150px}
+.s-end .verse{font-family:var(--serif);font-style:italic;font-weight:500;font-size:88px;line-height:1.1;margin:36px 0 0}
+.s-end cite{display:block;margin-top:28px;font-family:var(--mono);font-style:normal;font-size:19px;letter-spacing:.14em;color:var(--on-night3);text-transform:uppercase}
+.s-end .thx{font-family:var(--head);font-weight:900;font-size:64px;letter-spacing:-.04em;margin-top:70px;color:var(--gold2)}
+.qrcard{background:#fff;border-radius:30px;padding:26px;color:var(--ink);text-align:center;box-shadow:0 40px 80px -30px rgb(0 0 0/.8)}
+.qrcard span{display:block;font-size:22px;margin-top:14px;font-weight:600}
+.qrcard small{display:block;font-size:17px;color:var(--muted);margin-top:4px}
+
+/* HUD */
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 22px;font-family:var(--mono);font-size:12.5px;color:var(--on-night3);transition:opacity .4s}
+body.lightbg .hud{color:var(--muted)}
+.hud .prog{flex:1;height:2px;background:rgb(127 127 127/.25);border-radius:2px;overflow:hidden}
+.hud .prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s var(--ease)}
+.hud button{background:rgb(127 127 127/.12);border:1px solid rgb(127 127 127/.3);color:inherit;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:14px}
+.hud button:hover{background:rgb(127 127 127/.25)}
+.timer{font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:10px;border:1px solid rgb(127 127 127/.3);cursor:pointer;min-width:72px;text-align:center}
+.timer.run{color:var(--on-night);border-color:var(--gold)}
+body.lightbg .timer.run{color:var(--ink)}
+.timer.warn{background:var(--y);color:var(--ink);border-color:var(--y)}
+.timer.over{background:var(--r);color:#fff;border-color:var(--r)}
+body.idle .hud{opacity:0}
+body.idle{cursor:none}
+.black{position:fixed;inset:0;background:#000;z-index:20;opacity:0;pointer-events:none;transition:opacity .4s}
+body.blk .black{opacity:1;pointer-events:auto}
+
+/* мәзір (O) */
+.ov{position:fixed;inset:0;z-index:30;background:rgb(6 4 5/.94);backdrop-filter:blur(10px);display:none;padding:60px;overflow:auto}
+.ov.on{display:block}
+.ov h2{font-family:var(--head);font-size:28px;margin:0 0 28px;color:var(--on-night)}
+.ov ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;counter-reset:o}
+.ov button{width:100%;text-align:left;padding:18px 20px;border-radius:14px;border:1px solid var(--hair);background:rgb(255 255 255/.03);cursor:pointer;color:var(--on-night);font-size:17px;line-height:1.3}
+.ov button:hover,.ov button.cur{border-color:var(--gold2);background:rgb(244 213 141/.08)}
+.ov button i{display:block;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--gold2);margin-bottom:6px}
+.keys{margin-top:34px;color:var(--on-night3);font-size:14px;line-height:2}
+.keys kbd{font-family:var(--mono);border:1px solid var(--hair);border-radius:6px;padding:2px 8px;color:var(--on-night2)}
+
+/* баяндамашы терезесі */
+body.presenter{overflow:auto;user-select:auto}
+.pv{display:none}
+body.presenter .pv{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;padding:32px;min-height:100vh;font-family:var(--body)}
+body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow,body.presenter .paperbg{display:none}
+.pv .card{border:1px solid var(--hair);border-radius:20px;padding:28px;background:rgb(255 255 255/.03)}
+.pv .mono{font-size:12px;color:var(--gold2)}
+.pv h1{font-family:var(--head);font-size:40px;margin:10px 0 18px;letter-spacing:-.03em}
+.pv .notes{font-size:24px;line-height:1.55;color:var(--on-night);white-space:pre-line}
+.pv .nx{font-family:var(--head);font-size:26px;margin-top:8px;color:var(--on-night2)}
+.pv .big{font-family:var(--mono);font-size:72px;font-variant-numeric:tabular-nums;margin:8px 0}
+.pv .btns{display:flex;gap:12px;margin-top:20px}
+.pv .btns button{flex:1;padding:22px;border-radius:14px;border:1px solid var(--hair);background:rgb(255 255 255/.06);color:var(--on-night);font-size:22px;cursor:pointer}
+.pv .btns button.g{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="paperbg" aria-hidden="true"></div>
+
+<main class="deck" id="deck" aria-live="polite">
+
+<!-- 01 -->
+<section class="slide s-title" data-title="Ар ілімі" data-text="Ар" data-notes="Құрметті қазылар алқасы! Мен — Алсай Мәулен Нұрқатұлы, «Жаңа ғасыр» №175 гимназиясының қазақ тілі мен әдебиеті пәнінің мұғалімімін.
+Сіздерге «Ар ілімі: адал сөз алаңы» жобасын ұсынамын.">
+  <span class="eyeb in">● «АДАЛ ҰСТАЗ – 2026» · АВТОРЛЫҚ ЖОБА</span>
+  <h1 class="in d1">Ар ілімі<em>адал сөз алаңы</em></h1>
+  <p class="P in d2" style="max-width:22em;font-size:32px">Қазақ тілі мен әдебиеті сабағындағы академиялық адалдық платформасы</p>
+  <div class="who in d3"><img src="../assets/emblem.svg" alt="" width="58" height="68"><span><b>Алсай Мәулен Нұрқатұлы</b>«Жаңа ғасыр» №175 гимназия · қазақ тілі мен әдебиеті пәнінің мұғалімі</span></div>
+</section>
+
+<!-- 02 -->
+<section class="slide light s-min" data-title="Бір минут" data-light data-notes="Бүгін ЖИ кез келген эссені бір минутта жазып береді.
+Сондықтан сұрақ ЖИ-де емес. Сұрақ: мәтіннің артында кім тұр, оқушы ма, әлде құрал ма?">
+  <div>
+    <span class="k in">01 · Мәселе</span>
+    <p class="big in d1">1 минут.<small>ЖИ кез келген эссені осынша уақытта жазып береді.</small></p>
+    <p class="ask f">Мәтіннің артында <b>кім тұр?</b></p>
+  </div>
+  <div class="gen in d2" aria-hidden="true">
+    <div class="gen-top"><span>ЖИ · эссе жазу</span><b id="sw">00:00</b></div>
+    <div class="gen-prompt">«Абайдың 19-қара сөзі бойынша эссе жаз»</div>
+    <div class="gen-lines"><i style="width:96%;animation-delay:.3s"></i><i style="width:88%;animation-delay:.6s"></i><i style="width:93%;animation-delay:.9s"></i><i style="width:70%;animation-delay:1.2s"></i><i style="width:95%;animation-delay:1.6s"></i><i style="width:90%;animation-delay:1.9s"></i><i style="width:84%;animation-delay:2.2s"></i><i style="width:60%;animation-delay:2.5s"></i><i style="width:92%;animation-delay:2.9s"></i><i style="width:78%;animation-delay:3.2s"></i></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="slide s-dead" data-title="Үш тұйық" data-notes="Мектептер әдетте үш жолды таңдайды, бірақ үшеуі де тұйыққа тіреледі.
+Детектор қателеседі: OpenAI-дың өзі 2023 жылы өз анықтағышын дәлдігі төмен болғандықтан жапты.
+Тыйым оқушыны жасыруға үйретеді. Ал дайын мәтін бағаның мәнін жояды.">
+  <span class="k in">02 · Неге тыйым жұмыс істемейді</span>
+  <h2 class="H in d1">Үш жол. <em>Үшеуі де тұйық.</em></h2>
+  <div class="dead">
+    <div class="f"><span class="n">01</span><b>Детектор сенімсіз</b><p>Адал оқушыны айыптап, көшірген оқушыны өткізіп жібереді.</p><small>OpenAI өз ЖИ-мәтін анықтағышын дәлдігі төмен болғандықтан 20.07.2023 тоқтатты.</small></div>
+    <div class="f"><span class="n">02</span><b>Тыйым жасыруға үйретеді</b><p>Тыйым салынған құралды оқушы бәрібір қолданады, бірақ енді жасырып қолданады.</p></div>
+    <div class="f"><span class="n">03</span><b>Баға мәнін жоғалтады</b><p>Баға оқушының білімін емес, құралдың мүмкіндігін көрсете бастайды.</p></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="slide s-idea" data-title="Тыйым емес, ашықтық" data-notes="Біз басқа жолды таңдадық: тыйым емес, ашықтық.
+Жобаның атауы Шәкәрімнің «ар ілімі» ұғымынан алынды. «Үш анықта» ол ұжданды мейірім, әділет және ынсап деп түсіндіреді. Платформаның әр функциясы осы үшеуіне сүйенеді.">
+  <span class="k in">03 · Идея</span>
+  <div class="vs in d1"><s>Тыйым</s><span>емес,</span><b>ашықтық</b></div>
+  <div class="tri f">
+    <div><b>мейірім</b><span>Досының қатесін мазақ етпей, көмектесу</span></div>
+    <div><b>әділет</b><span>Баға алдын ала белгілі ашық критериймен</span></div>
+    <div><b>ынсап</b><span>Бөтен сөзді өзіңдікі етпеу</span></div>
+  </div>
+  <p class="src f">Шәкәрім Құдайбердіұлы · «Үш анық», 1925 · ұжданның үш тірегі</p>
+</section>
+
+<!-- 05 -->
+<section class="slide light s-loop dim" data-title="Төрт қадам" data-light data-notes="Әр жазба жұмысы бір цикл бойынша өтеді.
+1 — мұғалім тапсырманы критерийімен бірге жариялайды.
+2 — оқушы «Өз сөзім» чек-парағымен өзі жазады.
+3 — ЖИ-ді қалай қолданғанын бағдаршаммен жариялайды.
+4 — алдымен өзін бағалайды, сосын мұғалім растайды.">
+  <div class="loop in" aria-hidden="true">
+    <svg viewBox="0 0 760 760">
+      <circle cx="380" cy="380" r="300" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 10"/>
+      <circle class="arc" cx="380" cy="380" r="300" transform="rotate(-90 380 380)" pathLength="2200"/>
+      <g class="node n1"><circle cx="380" cy="80" r="54"/><text x="380" y="80">1</text></g>
+      <g class="node n2"><circle cx="680" cy="380" r="54"/><text x="680" y="380">2</text></g>
+      <g class="node n3"><circle cx="380" cy="680" r="54"/><text x="380" y="680">3</text></g>
+      <g class="node n4"><circle cx="80" cy="380" r="54"/><text x="80" y="380">4</text></g>
+    </svg>
+    <div class="c"><div><b>бір жұмыс</b><span>ТӨРТ ҚАДАМ</span></div></div>
+  </div>
+  <div>
+    <span class="k in">04 · Әдістеме</span>
+    <ul class="steps">
+      <li class="f" data-hl="1"><i>01</i><b>Тапсырманы алады</b><p>25 дайын тапсырма немесе мұғалімнің өз тапсырмасы, критерийімен бірге.</p></li>
+      <li class="f" data-hl="2"><i>02</i><b>Өз сөзімен жазады</b><p>«Өз сөзім» чек-парағы. Жазу процесі ашық тіркеледі.</p></li>
+      <li class="f" data-hl="3"><i>03</i><b>ЖИ-ді жариялайды</b><p>Жасыл, сары немесе қызыл: не үшін, қалай қолданғанын өзі жазады.</p></li>
+      <li class="f" data-hl="4"><i>04</i><b>Өзін бағалайды</b><p>Бес критерий бойынша. Сосын мұғалімнің бағасы мен пікірін көреді.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="slide s-decl" data-title="ЖИ декларациясы" data-notes="Жобаның жүрегі — ЖИ декларациясы.
+Жасыл: ЖИ қолданылмады. Сары: идея не тексеру үшін. Қызыл: мәтіннің бір бөлігін ЖИ жазды.
+Ең маңыздысы: ашық айтқан оқушы ешқашан жазаланбайды. Адалдықты тек жасыру бұзады.">
+  <div>
+    <span class="k in">05 · ЖИ декларациясы</span>
+    <h2 class="H in d1">Үш түс.<br><em>Бір шарт:</em> шын айту.</h2>
+    <p class="free f">Ашық айтқан оқушы ешқашан жазаланбайды.</p>
+  </div>
+  <div class="lights">
+    <div class="lt f" style="--c:var(--g)"><span class="dot"></span><div><b>Жасыл</b><p>Жұмысты толық өзім жаздым, ЖИ қолданылмады.</p></div></div>
+    <div class="lt f" style="--c:var(--y)"><span class="dot"></span><div><b>Сары</b><p>ЖИ-ді идея іздеу, сұрақ қою немесе емлені тексеру үшін қолдандым. Мәтін өзімдікі.</p></div></div>
+    <div class="lt f" style="--c:var(--r)"><span class="dot"></span><div><b>Қызыл</b><p>Мәтіннің бір бөлігін ЖИ жазды, сол бөлікті белгілеймін. Ол бөлікке балл қойылмайды.</p></div></div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="slide light s-proc" data-title="Жазу процесі" data-light data-notes="Платформа ЖИ-ді «ұстамайды», ол еңбекті көрсетеді.
+Жазу уақыты, терілген және қойылған таңбалар саналады. Мәтіннің жартысынан көбі дайын күйінде қойылса, мұғалімге «Ауызша тексеру» белгісі шығады.
+Бұл айып емес: оқушы черновигін Word-тан көшірген болуы мүмкін. Шешімді мұғалім әңгімеден кейін қабылдайды.">
+  <span class="k in">06 · Жазу процесі</span>
+  <h2 class="H in d1" style="font-size:96px">Мәтінді емес, <em>еңбекті</em> көреміз</h2>
+  <div class="row">
+    <ul class="in d2">
+      <li><b>Жазу уақыты</b> — 60 секундтан ұзақ үзіліс есептелмейді</li>
+      <li><b>Терілген</b> және <b>қойылған</b> таңбалар бөлек саналады</li>
+      <li><b>50%-дан астамы қойылса</b> — «Ауызша тексеру» белгісі</li>
+      <li>Оқушы мұны <b>алдын ала біледі</b></li>
+    </ul>
+    <div id="wd" class="in d3"></div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="slide light s-crit" data-title="Ашық баға" data-light data-notes="Баға 10 балдық, бес критерий бойынша қойылады және тапсырмамен бірге жарияланады.
+Оқушы алдымен өзін бағалайды, мұғалім кейін растайды. Екі бағаның айырмасы азайған сайын бағалау әділ бола түседі.">
+  <span class="k in">07 · Ашық баға</span>
+  <h2 class="H in d1">10 балл. <em>Жасырын ештеңе жоқ.</em></h2>
+  <div class="cbar in d2">
+    <div style="--w:3;--c:var(--maroon)"><b>3</b><span>Тақырыпты ашу</span></div>
+    <div style="--w:2;--c:#94243a"><b>2</b><span>Құрылым</span></div>
+    <div style="--w:2;--c:#b0472f"><b>2</b><span>Тіл сауаттылығы</span></div>
+    <div style="--w:2;--c:#c47a2a"><b>2</b><span>Дәйек пен дереккөз</span></div>
+    <div style="--w:1.2;--c:var(--gold);color:var(--ink)"><b>1</b><span>Адалдық</span></div>
+  </div>
+  <div class="pair">
+    <div class="f"><span class="mono">ӨЗІН БАҒАЛАУ</span><b>Алдымен оқушы</b><p>Бес критерий бойынша өз жұмысына өзі балл қояды.</p></div>
+    <div class="f"><span class="mono">МҰҒАЛІМ РАСТАЙДЫ</span><b>Сосын мұғалім</b><p>Баға мен пікір. Қажет болса — ауызша қорғауға шақыру.</p></div>
+    <div class="f"><span class="mono">АТА-АНАҒА</span><b>Бәріне ашық</b><p>Баға сұралмайды, сыйлықпен шешілмейді. Сынып адалдық келісімі.</p></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="slide s-bjb" data-title="БЖБ / ТЖБ" data-notes="Жиынтық бағалау да платформада өтеді: 9 тапсырма түрі, тест бөлігі автоматты тексеріледі.
+Оқушы басқа бетке не қосымшаға өтсе, мұғалімнің «Тікелей бақылау» экранында карточкасы қызарады, уақыты тіркеледі.
+Бұл да ұстап алу емес — әңгімеге себеп.">
+  <div>
+    <span class="k in">08 · БЖБ және ТЖБ</span>
+    <h2 class="H in d1" style="font-size:92px">Жиынтық бағалау <em>тікелей</em> бақылауда</h2>
+    <div class="chips in d2"><span>Бір дұрыс жауап</span><span>Бірнеше жауап</span><span>Дұрыс / бұрыс</span><span>Сәйкестендіру</span><span>Ретке келтіру</span><span>Бос орын</span><span>Қысқа жауап</span><span>Эссе</span><span>Оқу мәтіні</span></div>
+  </div>
+  <div class="mon in d2" aria-hidden="true">
+    <div class="mon-top"><span><b>Тікелей бақылау</b> · БЖБ · 7-сынып</span><span class="live">LIVE</span></div>
+    <div class="grid" id="mon"></div>
+    <div class="mon-foot"><span>Интерфейс үлгісі</span><span id="monC">Беттен шығу: 0</span></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide light s-lib" data-title="Әдебиет арқылы" data-light data-notes="Адалдықты әдебиет арқылы үйретеміз: 5–9 сыныптарға 10 шығарма — Байтұрсынұлы, Алтынсарин, Абай, Шәкәрім.
+Оған қоса 25 дайын тапсырма және «Адал азамат» бағдарламасы бойынша 12 өмірлік жағдаят.">
+  <span class="k in">09 · Әдебиет арқылы</span>
+  <div class="libtop"><h2 class="H in d1" style="font-size:100px">Ар туралы <em>ұлылар</em> айтқан</h2>
+  <div class="nums in d2"><div><b>10</b><span>әдеби кейс</span></div><div><b>25</b><span>тапсырма</span></div><div><b>12</b><span>жағдаят</span></div></div></div>
+  <div class="books in d3">
+    <div><div class="g">5-СЫНЫП</div><div class="bk"><b>Қарға мен түлкі</b><span>А. Байтұрсынұлы, 1909</span></div><div class="bk"><b>Кел, балалар, оқылық!</b><span>Ы. Алтынсарин, 1879</span></div></div>
+    <div><div class="g">6-СЫНЫП</div><div class="bk"><b>Өрмекші, құмырсқа, қарлығаш</b><span>Ы. Алтынсарин</span></div><div class="bk"><b>Аққу, шортан һәм шаян</b><span>А. Байтұрсынұлы, 1909</span></div></div>
+    <div><div class="g">7-СЫНЫП</div><div class="bk"><b>Ғылым таппай мақтанба</b><span>Абай, 1886</span></div><div class="bk"><b>Он тоғызыншы қара сөз</b><span>Абай</span></div></div>
+    <div><div class="g">8-СЫНЫП</div><div class="bk d"><b>Үш анық: ар ілімі</b><span>Шәкәрім, 1925</span></div><div class="bk"><b>Отыз екінші қара сөз</b><span>Абай</span></div></div>
+    <div><div class="g">9-СЫНЫП</div><div class="bk"><b>Он жетінші қара сөз</b><span>Абай</span></div><div class="bk d"><b>Ар мен ұждан</b><span>Шәкәрім мен Абай сабақтастығы</span></div></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide light s-meas" data-title="Өлшеу" data-light data-notes="Нәтижені сезіммен емес, дерекпен өлшейміз. Бес көрсеткіштің бәрі мұғалім панелінде автоматты есептеледі.
+Ең бастысы — «дейін» және «кейін» сауалнама индексі.">
+  <span class="k in">10 · Өлшеу</span>
+  <h2 class="H in d1">Нәтиже <em>сезіммен</em> емес, дерекпен</h2>
+  <div class="cols">
+    <ul class="ind in d2">
+      <li><i>01</i><b>Сауалнама индексі</b><p>«дейін» → «кейін», 8 сұрақ, 1–5 шкала</p></li>
+      <li><i>02</i><b>Бағдаршам түстерінің үлесі</b><p>ЖИ қолданысын ашық айтатын оқушылар</p></li>
+      <li><i>03</i><b>Өзін бағалау мен мұғалім бағасы</b><p>бағалаудың әділдігі</p></li>
+      <li><i>04</i><b>«Өз сөзім» чек-парағы</b><p>жазу мәдениеті</p></li>
+      <li><i>05</i><b>Жағдаяттардағы дұрыс шешім</b><p>этикалық шешім қабылдау</p></li>
+    </ul>
+    <div class="in d3" id="measR">
+      <div class="svy"><span class="mono">САУАЛНАМА · «ДЕЙІН» ЖӘНЕ «КЕЙІН»</span><ol>
+        <li>Басқаның мәтінін өз атымнан тапсыру – ұят іс.</li><li>ЖИ-ді қолдансам, мұны мұғалімге ашық айтуым керек.</li><li>Бақылау жұмысында көшірмеу маған маңызды.</li><li>Мен эссені өз сөзіммен жаза аламын.</li><li>Бағалау критерийлері маған түсінікті.</li><li>Мұғалім бағаны әділ қояды.</li><li>Досым көшірсе, оған айтуға батылым барады.</li><li>Адал еңбекпен алған баға маған қуаныш береді.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide s-live" data-title="Көрейік: платформа" data-notes="Енді платформаның өзін көрейік. Карточканы бассаңыз, платформа ашылады.
+Браузердің «Артқа» батырмасы немесе Alt+← презентацияның осы слайдына қайтарады.">
+  <span class="k in">11 · Платформа</span>
+  <h2 class="H in d1">Көрейік.</h2>
+  <div class="doors">
+    <a class="door f" href="../#/kiru"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">ОҚУШЫ</span><b>Оқушы кабинеті</b><span>Тапсырма, жазу процесі, декларация, мұғалім пікірі</span><kbd>1</kbd></a>
+    <a class="door f" href="../#/mugalim"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">МҰҒАЛІМ</span><b>Мұғалім панелі</b><span>Тексеру кезегі, «Ауызша тексеру», статистика</span><kbd>2</kbd></a>
+    <a class="door f" href="../#/keys"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">БАРЛЫҒЫНА</span><b>Кейстер мен жағдаяттар</b><span>10 шығарма, 12 «Адал азамат» жағдаяты</span><kbd>3</kbd></a>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide s-scale" data-title="Кез келген мектепке" data-notes="Жоба кез келген мектепке тегін таратылады. Мектептің өз Google кестесі мен GitHub Pages жеткілікті, іске қосуға шамамен 15 минут кетеді.
+Деректер мектептен шықпайды, оқушы PIN-дері шифрланып сақталады.">
+  <span class="k in">12 · Тарату</span>
+  <h2 class="H in d1">Кез келген мектепке. <em>Тегін.</em></h2>
+  <div class="sc3">
+    <div class="f"><span class="n">01</span><b>Кесте ашу</b><p>Google кесте ашып, дайын серверлік кодты Apps Script-ке қою.</p></div>
+    <div class="f"><span class="n">02</span><b>Мұғалім PIN-і</b><p>«Баптау» мәзірі. Оқушы PIN-дері шифрланып сақталады.</p></div>
+    <div class="f"><span class="n">03</span><b>QR тарату</b><p>Сыныптарға QR-код. Логин мен парольді мұғалім береді.</p></div>
+  </div>
+  <div class="zero in d2"><span><b>≈15 мин</b> іске қосу</span><span><b>0 ₸</b> құны</span><span><b>Деректер</b> мектептің өз кестесінде</span><span><b>Телефон</b>, планшет, компьютер</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide s-end" data-title="Рақмет" data-text="Рақмет" data-notes="Абай айтқан «талап, еңбек, терең ойды» ешбір құрал алмастыра алмайды. Платформаның мақсаты — оқушының өз еңбегіне деген құрметін қалыптастыру.
+Назарларыңызға рақмет!">
+  <div>
+    <span class="k in">Абай Құнанбайұлы</span>
+    <p class="verse in d1">Талап, еңбек, терең ой,<br>Қанағат, рақым ойлап қой –<br>Бес асыл іс, көнсеңіз.</p>
+    <cite class="in d2">«Ғылым таппай мақтанба», 1886</cite>
+  </div>
+  <div class="qrcard in d3"><div id="qr"></div><span>olimpiadkz.github.io/adal</span><small>Платформаға кіру</small></div>
+</section>
+</main>
+
+<div class="hud" id="hud">
+  <button id="prev" aria-label="Алдыңғы слайд">←</button>
+  <button id="next" aria-label="Келесі слайд">→</button>
+  <span id="cnt">01 / 14</span>
+  <div class="prog"><i id="bar"></i></div>
+  <span class="timer" id="tm" title="T — таймер, R — қайта бастау" role="timer">10:00</span>
+  <button id="ovb" aria-label="Слайдтар тізімі (O)">☰</button>
+  <button id="pres" aria-label="Баяндамашы терезесі (P)">P</button>
+  <button id="fs" aria-label="Толық экран (F)">⛶</button>
+</div>
+<div class="black" aria-hidden="true"></div>
+<div class="ov" id="ov" role="dialog" aria-label="Слайдтар тізімі"><h2>Слайдтар</h2><ol id="ovl"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>Space</kbd> келесі · <kbd>←</kbd> алдыңғы · <kbd>F</kbd> толық экран · <kbd>T</kbd> таймер · <kbd>R</kbd> таймерді қайта бастау · <kbd>P</kbd> баяндамашы терезесі · <kbd>B</kbd> қара экран · <kbd>O</kbd> осы тізім · <kbd>Esc</kbd> жабу</p></div>
+
+<div class="pv" id="pv">
+  <div class="card"><span class="mono" id="pvN">СЛАЙД 1 / 14</span><h1 id="pvT"></h1><div class="notes" id="pvNotes"></div></div>
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <div class="card"><span class="mono">ТАЙМЕР</span><div class="big" id="pvTm">10:00</div><span class="mono" id="pvClock"></span></div>
+    <div class="card"><span class="mono">КЕЛЕСІ СЛАЙД</span><div class="nx" id="pvNext"></div></div>
+    <div class="btns"><button id="pvPrev">← Алдыңғы</button><button class="g" id="pvNextB">Келесі →</button></div>
+    <div class="btns"><button id="pvTimer">Таймер: бастау / тоқтату</button></div>
+  </div>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="ar.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const D = window.AR_DATA || {};
+  const slides = $$(".slide"), N = slides.length;
+  const PRESENTER = new URLSearchParams(location.search).has("presenter");
+  const ch = "BroadcastChannel" in window ? new BroadcastChannel("ar-ilimi-stage") : null;
+  let i = 0, step = 0;
+
+  /* ---------- таймер ---------- */
+  const qT = parseFloat(new URLSearchParams(location.search).get("t"));
+  const TOTAL = (qT > 0 ? qT : (D.minutes || 10)) * 60;
+  let left = TOTAL, running = false, last = 0;
+  const fmt = s => (s < 0 ? "−" : "") + String(Math.floor(Math.abs(s) / 60)).padStart(2, "0") + ":" + String(Math.floor(Math.abs(s) % 60)).padStart(2, "0");
+  function paintTimer() {
+    const el = $("#tm"); el.textContent = fmt(left);
+    el.classList.toggle("run", running); el.classList.toggle("warn", left <= 60 && left > 0); el.classList.toggle("over", left <= 0);
+    $("#pvTm").textContent = fmt(left);
+  }
+  function toggleTimer(sync) { running = !running; last = performance.now(); paintTimer(); if (sync !== false) send({ t: "timer", running, left }); }
+  function resetTimer(sync) { running = false; left = TOTAL; paintTimer(); if (sync !== false) send({ t: "timer", running, left }); }
+  (function tick(now) { if (running) { left -= (now - last) / 1000; last = now; paintTimer(); } else last = now; requestAnimationFrame(tick); })(performance.now());
+
+  function send(m) { if (ch) ch.postMessage(m); }
+
+  /* ---------- баяндамашы терезесі ---------- */
+  if (PRESENTER) {
+    document.body.classList.add("presenter");
+    const show = (k, s) => {
+      i = k; const sl = slides[k];
+      $("#pvN").textContent = "СЛАЙД " + (k + 1) + " / " + N + (s ? " · ҚАДАМ " + s : "");
+      $("#pvT").textContent = sl.dataset.title; $("#pvNotes").textContent = sl.dataset.notes || "";
+      $("#pvNext").textContent = k + 1 < N ? (k + 2) + ". " + slides[k + 1].dataset.title : "Соңы";
+    };
+    show(0, 0);
+    if (ch) ch.onmessage = e => { const m = e.data; if (m.t === "state") show(m.i, m.step); if (m.t === "timer") { running = m.running; left = m.left; paintTimer(); } };
+    send({ t: "hello" });
+    $("#pvPrev").onclick = () => send({ t: "go", d: -1 });
+    $("#pvNextB").onclick = () => send({ t: "go", d: 1 });
+    $("#pvTimer").onclick = () => toggleTimer();
+    addEventListener("keydown", e => {
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); send({ t: "go", d: 1 }); }
+      if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); send({ t: "go", d: -1 }); }
+      if (e.key.toLowerCase() === "t") toggleTimer();
+    });
+    setInterval(() => $("#pvClock").textContent = "Сағат: " + new Date().toLocaleTimeString("kk-KZ", { hour: "2-digit", minute: "2-digit" }), 1000);
+    paintTimer();
+    return;
+  }
+
+  /* ---------- масштаб ---------- */
+  const deck = $("#deck");
+  let S = 1, OX = 0, OY = 0;
+  function fit() {
+    S = Math.min(innerWidth / 1920, innerHeight / 1080);
+    OX = (innerWidth - 1920 * S) / 2; OY = (innerHeight - 1080 * S) / 2;
+    deck.style.transform = `translate(${-innerWidth / 2 + OX}px,${-innerHeight / 2 + OY}px) scale(${S})`;
+  }
+  addEventListener("resize", fit); fit();
+
+  /* ---------- бөлшектер ---------- */
+  const field = Ar.ArField($("#bg"), {
+    text: "Ар", font: "italic 500 {s}px 'Cormorant Garamond'", fit: .9, max: 7000, ambient: 1400, pointerTarget: document.body,
+    box: (w, h) => { const s = Math.min(w / 1920, h / 1080), ox = (w - 1920 * s) / 2, oy = (h - 1080 * s) / 2;
+      const b = boxFor(i); return { x: ox + b[0] * s, y: oy + b[1] * s, w: b[2] * s, h: b[3] * s }; }
+  });
+  function boxFor(k) { return slides[k].classList.contains("s-end") ? [130, 700, 1150, 300] : [980, 90, 880, 860]; }
+
+  /* ---------- слайд ішіндегі тірі бөліктер ---------- */
+  const wd = Ar.writingDemo($("#wd"));
+  const mon = $("#mon"); let outs = 0, monT = 0, swT = 0;
+  mon.innerHTML = Array.from({ length: 12 }, (_, k) => `<div class="st${k === 3 || k === 9 ? " done" : ""}"><b>Оқушы ${String(k + 1).padStart(2, "0")}</b><span>${k === 3 || k === 9 ? "тапсырды" : "жазып жатыр"}</span></div>`).join("");
+  const cards = [...mon.children];
+  function monTick() {
+    const live = cards.filter(c => !c.classList.contains("done") && !c.classList.contains("out"));
+    if (!live.length) return; const c = live[(Math.random() * live.length) | 0];
+    c.classList.add("out"); c.querySelector("span").textContent = "беттен шықты"; outs++; $("#monC").textContent = "Беттен шығу: " + outs;
+    setTimeout(() => { c.classList.remove("out"); c.querySelector("span").textContent = "оралды · 00:" + String(5 + (Math.random() * 20 | 0)).padStart(2, "0"); }, 2400);
+  }
+  function stopwatch() { let s = 0; clearInterval(swT); $("#sw").textContent = "00:00"; swT = setInterval(() => { s += 2; if (s >= 58) { s = 58; clearInterval(swT); } $("#sw").textContent = "00:" + String(s).padStart(2, "0"); }, 60); }
+
+  const R = D.results || [];
+  if (R.length) $("#measR").innerHTML = '<div class="resgrid">' + R.slice(0, 4).map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("") + "</div>";
+  Ar.qr($("#qr"), D.site || "https://olimpiadkz.github.io/adal/");
+
+  function enter(k) {
+    const sl = slides[k];
+    document.body.classList.toggle("lightbg", sl.hasAttribute("data-light"));
+    field.setText(sl.dataset.text || "");
+    if (sl.querySelector("#wd")) wd.start(); else wd.stop();
+    clearInterval(monT); if (sl.querySelector("#mon") && !Ar.RM) monT = setInterval(monTick, 2600);
+    if (sl.classList.contains("s-min")) stopwatch(); else clearInterval(swT);
+  }
+
+  /* ---------- навигация ---------- */
+  const frags = k => $$(".f", slides[k]);
+  function render(sync) {
+    slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k !== i); s.inert = k !== i; });
+    const fr = frags(i);
+    fr.forEach((f, k) => { f.classList.toggle("shown", k < step); f.classList.toggle("cur", k === step - 1); });
+    const sl = slides[i]; [1, 2, 3, 4].forEach(n => sl.classList.remove("hl-" + n));
+    const hl = fr.slice(0, step).map(f => f.dataset.hl).filter(Boolean).pop(); if (hl) sl.classList.add("hl-" + hl);
+    $("#cnt").textContent = String(i + 1).padStart(2, "0") + " / " + N;
+    $("#bar").style.width = ((i + (fr.length ? step / fr.length : 1)) / N * 100) + "%";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+    $$("#ovl button").forEach((b, k) => b.classList.toggle("cur", k === i));
+    if (sync !== false) send({ t: "state", i, step });
+  }
+  function go(d) {
+    const fr = frags(i);
+    if (d > 0) { if (step < fr.length) { step++; render(); return; } if (i < N - 1) { i++; step = 0; enter(i); render(); } }
+    else { if (step > 0) { step--; render(); return; } if (i > 0) { i--; step = frags(i).length; enter(i); render(); } }
+  }
+  function jump(k, all) { i = Math.max(0, Math.min(N - 1, k)); step = all ? frags(i).length : 0; enter(i); render(); }
+  if (ch) ch.onmessage = e => { const m = e.data; if (m.t === "go") go(m.d); if (m.t === "hello") send({ t: "state", i, step }), send({ t: "timer", running, left }); if (m.t === "timer") { running = m.running; left = m.left; last = performance.now(); paintTimer(); } };
+
+  function fullscreen() { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || function () {}).call(document.documentElement); else document.exitFullscreen(); }
+  function presenter() { window.open(location.pathname + "?presenter" + (qT > 0 ? "&t=" + qT : ""), "ar-presenter", "width=1100,height=720"); }
+  const ov = $("#ov");
+  $("#ovl").innerHTML = slides.map((s, k) => `<li><button data-k="${k}"><i>${String(k + 1).padStart(2, "0")}</i>${s.dataset.title}</button></li>`).join("");
+  $("#ovl").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { jump(+b.dataset.k); ov.classList.remove("on"); } });
+
+  addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (ov.classList.contains("on") && k !== "Escape" && k.toLowerCase() !== "o") return;
+    if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(k)) { if (k === "Enter" && document.activeElement && document.activeElement.tagName === "A") return; e.preventDefault(); go(1); }
+    else if (["ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(k)) { e.preventDefault(); go(-1); }
+    else if (k === "Home") jump(0); else if (k === "End") jump(N - 1, true);
+    else if (k.toLowerCase() === "f") fullscreen();
+    else if (k.toLowerCase() === "t") toggleTimer();
+    else if (k.toLowerCase() === "r") resetTimer();
+    else if (k.toLowerCase() === "p") presenter();
+    else if (k.toLowerCase() === "b" || k === ".") document.body.classList.toggle("blk");
+    else if (k.toLowerCase() === "o") ov.classList.toggle("on");
+    else if (k === "Escape") ov.classList.remove("on");
+    else if (/^[1-3]$/.test(k) && slides[i].classList.contains("s-live")) { const a = $$(".door", slides[i])[+k - 1]; if (a) location.href = a.href; }
+  });
+  $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
+  $("#fs").onclick = fullscreen; $("#pres").onclick = presenter; $("#ovb").onclick = () => ov.classList.toggle("on");
+  $("#tm").onclick = () => toggleTimer();
+  // сенсорлы экран
+  let tx = 0; addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+  addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); }, { passive: true });
+  // курсор тыныш тұрса, HUD жасырылады
+  let idleT; const wake = () => { document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add("idle"), 2600); };
+  addEventListener("mousemove", wake); wake();
+
+  const start = Math.max(0, Math.min(N - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  i = start; enter(i); render(); paintTimer();
+})();
+</script>
+</body>
+</html>
