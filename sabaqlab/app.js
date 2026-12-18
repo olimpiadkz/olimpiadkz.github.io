@@ -208,79 +208,154 @@ ROUTES[""] = async (main) => {
   const subjReady = new Set(L.map(l => l.g + l.s)).size;
   const visN = Object.values(PUB.visual_counts || {}).reduce((a, b) => a + b, 0);
   main.innerHTML = `
-  <section class="hero"><div class="wrap hero-g">
-    <div>
-      <span class="eyebrow">5–9-сынып · 3–4-тоқсан</span>
-      <h1>Ертеңгі сабаққа <span class="serif">бәрі дайын</span>: слайд, ҚМЖ, көрнекілік, БЖБ</h1>
-      <p class="lead">Қазақ тілі мен қазақ әдебиетінің әр сабағы Арман-ПВ оқулықтары бойынша жасалған. Ашасыз да, сабақ өткізесіз. Жүктеп алып, өз қалауыңызша өңдей аласыз.</p>
-      <div class="hero-cta">
-        <button class="btn gold lg" data-scroll="price">${ICON.cart} Пакет таңдау</button>
-        ${L.some(l => l.f) ? `<button class="btn ghost lg" id="heroDemo">${ICON.play} Тегін сабақты көру</button>` : `<button class="btn ghost lg" data-scroll="catalog">${ICON.book} Сабақтар тізімі</button>`}
+  <div class="lp">
+  <section class="lp-hero">
+    <div class="lp-glow" aria-hidden="true"></div>
+    <div class="wrap lp-hero-in">
+      <a class="lp-chip" href="#" data-scroll="catalog"><span class="lp-chip-dot"></span>Арман-ПВ және Атамұра оқулықтары бойынша <span class="lp-chip-go">Сыныптар →</span></a>
+      <h1 class="lp-h1">Ертеңгі сабаққа<br><em>бәрі дайын.</em></h1>
+      <p class="lp-sub">5–9-сыныптың қазақ тілі мен әдебиетіне арналған толық сабақ жинағы: интерактивті слайд, ҚМЖ, көрнекілік және БЖБ — бір кабинетте.</p>
+      <div class="lp-cta">
+        <button class="btn gold lg" data-scroll="price">Пакет таңдау ${ICON.right}</button>
+        ${L.some(l => l.f) ? `<button class="btn lp-btn-line lg" id="heroDemo">${ICON.play} Тегін сабақты көру</button>` : `<button class="btn lp-btn-line lg" data-scroll="catalog">${ICON.book} Сабақтар тізімі</button>`}
       </div>
-      <div class="hero-stats">
-        <div><b>${ready || "—"}</b><span>дайын сабақ</span></div>
-        <div><b>${subjReady || "—"}</b><span>сынып-пән</span></div>
-        <div><b>${money((prodById("g5-kt") || subjProducts()[0] || { price: 3000 }).price).replace(" ₸", "")}<small style="font-size:.55em"> ₸</small></b><span>бір пәннің 2 тоқсаны</span></div>
+      <p class="lp-micro">${ICON.check} Kaspi арқылы төлем <span>·</span> ${ICON.check} Логин сол күні <span>·</span> ${ICON.check} Word-та өңделеді</p>
+    </div>
+
+    <div class="wrap lp-stage-w">
+      <div class="lp-stage" id="lpStage">
+        <div class="lp-win">
+          <div class="lp-win-bar"><i></i><i></i><i></i><span class="lp-url">ертең · 5-сынып · Қазақ тілі</span><span class="lp-live"><b></b>3-тоқсан</span></div>
+          <div class="lp-win-body">
+            <aside class="lp-win-side" aria-hidden="true">
+              <small>3-тоқсан · 6-бөлім</small>
+              <div class="on"><b>3.10</b>Зат есімнің мағыналық түрлері</div>
+              <div><b>3.11</b>Жалпы және жалқы есімдер</div>
+              <div><b>3.12</b>Деректі және дерексіз</div>
+              <div><b>3.13</b>Зат есімнің көптелуі</div>
+              <div class="bj"><b>БЖБ</b>6-бөлім бойынша</div>
+            </aside>
+            <div class="lp-win-main">
+              <div class="lp-tabs" role="tablist" aria-label="Сабақ құрамы">
+                <button role="tab" aria-selected="true" data-t="0">Слайд</button><button role="tab" aria-selected="false" data-t="1">ҚМЖ</button><button role="tab" aria-selected="false" data-t="2">Көрнекілік</button><button role="tab" aria-selected="false" data-t="3">БЖБ</button><span class="lp-tab-ink"></span>
+              </div>
+              <div class="lp-panes" aria-hidden="true">
+                <div class="lp-pane on">
+                  <div class="lp-slide">
+                    <div class="lp-slide-top"><span>Жаңа тақырып</span><span class="lp-timer">⏱ 04:59</span></div>
+                    <div class="lp-slide-t">Зат есімнің<br>мағыналық түрлері</div>
+                    <div class="lp-slide-q">Сөздерді топқа бөл:</div>
+                    <div class="lp-words"><span class="a">адам</span><span class="b">кітап</span><span class="a">ұстаз</span><span class="b">қалам</span><span class="c">Алматы</span><span class="b">тақта</span></div>
+                    <div class="lp-bins"><div><i class="a"></i>Кім?</div><div><i class="b"></i>Не?</div><div><i class="c"></i>Жалқы есім</div></div>
+                  </div>
+                </div>
+                <div class="lp-pane">
+                  <div class="lp-doc">
+                    <div class="lp-doc-h"><span class="w">W</span><b>ҚМЖ · 3.10-сабақ</b><small>.docx</small></div>
+                    <div class="lp-doc-r"><span>Оқу мақсаты</span><p>5.4.2.2 зат есімнің мағыналық түрлерін ажырату</p></div>
+                    <div class="lp-doc-r"><span>Бағалау критерийі</span><p>Зат есімді «кім?», «не?» сұрағына қарай топтайды</p></div>
+                    <div class="lp-doc-r"><span>Дескриптор</span><p>— адамды білдіретін сөзді табады<br>— затты білдіретін сөзді табады</p></div>
+                    <div class="lp-doc-r"><span>Саралау</span><p>Деңгейлік тапсырмалар · А / В / С</p></div>
+                  </div>
+                </div>
+                <div class="lp-pane">
+                  <div class="lp-gal">
+                    <div class="g1"><small>Плакат</small><b>Зат есім</b><span>кім? не?</span></div>
+                    <div class="g2"><small>Кесте</small><b>Жалпы · Жалқы</b></div>
+                    <div class="g3"><small>Сурет</small><b>Тірек сызба</b></div>
+                    <div class="g4"><small>Карточка</small><b>Деректі / Дерексіз</b></div>
+                  </div>
+                </div>
+                <div class="lp-pane">
+                  <div class="lp-test">
+                    <div class="lp-test-h"><b>БЖБ №1 · 6-бөлім</b><span>10 балл</span></div>
+                    <p class="q">1. Жалқы есімді белгіле.</p>
+                    <div class="o"><i></i>қала</div><div class="o on"><i></i>Алматы</div><div class="o"><i></i>өзен</div>
+                    <p class="q">2. Сөйлемнен деректі зат есімді тап.</p>
+                    <div class="lp-test-f"><span>Жауап кілті ✓</span><span>Дескриптор ✓</span><span>Word ✓</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lp-float f1" aria-hidden="true"><b>✓</b>ҚМЖ сабақпен сәйкес</div>
+        <div class="lp-float f2" aria-hidden="true"><span>Дайындыққа</span><b>5 минут</b></div>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="mk-badge"><b>●</b> Сабақ 12 / 86</div>
-      <div class="mk mk-slide"><div class="bar"><i></i><i></i><i></i><span>ЕРТЕҢ · 5-СЫНЫП</span></div>
-        <div class="in"><div><div class="k">Жаңа тақырып</div><div class="t">Зат есімнің мағыналық түрлері</div><div class="ln"></div><div class="ln s"></div><div class="ln"></div></div><div class="pic"></div></div></div>
-      <div class="mk mk-doc"><div class="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>ҚМЖ · Word</div>
-        <table><tr><td>Оқу мақсаты</td><td>5.4.2.2</td></tr><tr><td>Бағалау</td><td>дескриптор</td></tr><tr><td>Саралау</td><td></td></tr><tr><td>Рефлексия</td><td></td></tr></table></div>
-      <div class="mk mk-bjb"><div class="h"><span>БЖБ №1 · 6-бөлім</span><span>10 балл</span></div>
-        <div class="q">1. Зат есімді белгіле.</div>
-        <div class="o"><i></i>жүгірді</div><div class="o on"><i></i>қиял</div><div class="o"><i></i>көгілдір</div></div>
+  </section>
+
+  <section class="lp-metrics"><div class="wrap lp-metrics-g">
+    ${[[ready, "дайын сабақ"], [subjReady, "сынып · пән"], [visN, "көрнекілік"], ["5–9", "сынып"]].filter(m => m[0]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
+  </div></section>
+
+  <section class="section lp-cmp-s"><div class="wrap">
+    <div class="lp-head c"><span class="eyebrow">Неге Ертең</span><h2 class="h-sec">Кешкі дайындық — <em>бес минут</em></h2><p class="lead">Сабаққа дайындалуға кететін уақытыңызды отбасыңызға, демалысқа қалдырыңыз.</p></div>
+    <div class="lp-cmp">
+      <div class="lp-cmp-c old"><small>Әдеттегі кеш</small>
+        <ul><li><span>Слайд жасау</span><b>~60 мин</b></li><li><span>ҚМЖ толтыру</span><b>~40 мин</b></li><li><span>Сурет, плакат іздеу</span><b>~30 мин</b></li><li><span>БЖБ құрастыру</span><b>~60 мин</b></li></ul>
+        <div class="tot"><span>Барлығы</span><b>≈ 3 сағат</b></div></div>
+      <div class="lp-cmp-c new"><small>Ертеңмен</small>
+        <ul><li><span>Сабақты ашу</span><b>1 мин</b></li><li><span>ҚМЖ жүктеу</span><b>1 мин</b></li><li><span>Көрнекілікті шығару</span><b>1 мин</b></li><li><span>БЖБ жинау</span><b>2 мин</b></li></ul>
+        <div class="tot"><span>Барлығы</span><b>5 минут</b></div></div>
     </div>
   </div></section>
 
-  <section class="section" id="inside" style="padding-top:20px"><div class="wrap">
-    <span class="eyebrow">Ішінде не бар</span>
-    <h2 class="h-sec">Әр сабақ — толық жинақ</h2>
-    <p class="lead">Сабаққа дайындалуға кететін кешкі уақытыңызды өзіңізге қалдырыңыз. Материалдар оқулықтың мәтінімен салыстырылып тексерілген.</p>
-    <div class="grid4" style="margin-top:36px">
-      <div class="feat"><div class="ic c1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Интерактивті слайд</h3><p>Браузерде ашылатын HTML-сабақ: тапсырмалар, таймер, ойындар, кері байланыс.</p><ul><li>Интернетсіз де ашылады</li><li>Компьютерге жүктеп алуға болады</li></ul></div>
-      <div class="feat"><div class="ic c2"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h3>ҚМЖ (Word)</h3><p>Қысқа мерзімді жоспар: оқу мақсаты, бағалау критерийі, дескриптор, саралау.</p><ul><li>Word-та өңделеді</li><li>Сабақпен толық сәйкес</li></ul></div>
-      <div class="feat"><div class="ic c3"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div><h3>Көрнекілік</h3><p>Әр тақырыпқа арналған суреттер мен плакаттар: тақтаға шығаруға, басып шығаруға.</p><ul><li>Жоғары сапалы сурет</li><li>Тақырып бойынша топталған</li></ul></div>
-      <div class="feat"><div class="ic c4"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 13 2 2 4-4"/></svg></div><h3>БЖБ / ТЖБ құрастырғыш</h3><p>Бөлім бойынша жиынтық бағалауды бірнеше минутта жинайсыз.</p><ul><li>Дайын үлгілер банкі</li><li>Дескриптор мен жауап кілті</li><li>Оқушыға Word-пен таратасыз</li></ul></div>
+  <section class="section" id="inside"><div class="wrap">
+    <div class="lp-head"><span class="eyebrow">Ішінде не бар</span><h2 class="h-sec">Әр сабақ — <em>толық жинақ</em></h2><p class="lead">Материалдар оқулықтың мәтінімен салыстырылып тексерілген. Ашасыз да, сабақ өткізесіз.</p></div>
+    <div class="lp-bento">
+      <article class="bx b-slide"><div class="bx-t"><span class="bx-k">01 · Слайд</span><h3>Интерактивті сабақ</h3><p>Браузерде ашылатын HTML-сабақ: тапсырма, таймер, ойын, кері байланыс. Компьютерге жүктесеңіз — интернетсіз де ашылады.</p></div>
+        <div class="bx-art" aria-hidden="true"><div class="ms"><div class="ms-b"><i></i><i></i><i></i></div><div class="ms-t">Сөзді сәйкестендір</div><div class="ms-g"><span>адам</span><span class="ok">кім?</span><span>кітап</span><span class="ok">не?</span></div><div class="ms-p"><i style="width:62%"></i></div></div></div></article>
+      <article class="bx b-doc"><div class="bx-t"><span class="bx-k">02 · ҚМЖ</span><h3>Word-та дайын жоспар</h3><p>Оқу мақсаты, бағалау критерийі, дескриптор, саралау — сабақпен толық сәйкес.</p></div>
+        <div class="bx-art" aria-hidden="true"><div class="dd"><span class="w">W</span><i></i><i class="s"></i><i></i><i class="s"></i></div></div></article>
+      <article class="bx b-vis"><div class="bx-t"><span class="bx-k">03 · Көрнекілік</span><h3>Тақтаға, баспаға</h3><p>Әр тақырыпқа сурет, плакат, кесте.</p></div>
+        <div class="bx-art" aria-hidden="true"><div class="mo"><i></i><i></i><i></i><i></i></div></div></article>
+      <article class="bx b-bjb"><div class="bx-t"><span class="bx-k">04 · БЖБ / ТЖБ</span><h3>Жиынтық бағалау бірнеше минутта</h3><p>Дайын тапсырмалар банкінен таңдайсыз — дескриптор мен жауап кілті өзі қосылады. Оқушыға Word-пен таратасыз.</p></div>
+        <div class="bx-art" aria-hidden="true"><div class="qb2"><div><b>1</b>Жалқы есімді белгіле<span>2 балл</span></div><div class="on"><b>2</b>Деректі зат есімді тап<span>3 балл</span></div><div><b>3</b>Сөйлем құра<span>5 балл</span></div></div></div></article>
+      <article class="bx b-off"><div class="bx-ic">${ICON.dl}</div><h3>Интернетсіз ашылады</h3><p>Сабақты бір файл етіп жүктеп аласыз.</p></article>
+      <article class="bx b-new"><div class="bx-ic">${ICON.plus}</div><h3>Жаңа сабақтар өзі қосылады</h3><p>Сатып алған пәніңізге жаңа сабақ кабинетте пайда болады.</p></article>
     </div>
   </div></section>
 
-  <section class="section dark" id="catalog"><div class="wrap">
-    <span class="eyebrow">Сыныптар мен пәндер</span>
-    <h2 class="h-sec">Сыныбыңызды таңдаңыз</h2>
-    <p class="lead">Қазақ тілі мен әдебиет бөлек сатылады. Сатып алған пәндеріңіз ғана кабинетіңізде ашылады.</p>
+  <section class="section lp-anat-s"><div class="wrap">
+    <div class="lp-head"><span class="eyebrow">Сабақ анатомиясы</span><h2 class="h-sec">45 минуттың <em>әр сәті</em> ойластырылған</h2><p class="lead">Слайд сабақтың барлық кезеңін қамтиды — сізге тек сыныпқа кіру қалады.</p></div>
+    <div class="lp-anat">
+      <div style="--w:2"><b>2′</b><h4>Ұйымдастыру</h4><p>Сәлемдесу, топқа бөлу</p></div>
+      <div style="--w:5"><b>5′</b><h4>Қызығушылықты ояту</h4><p>Сурет, сұрақ, жұмбақ</p></div>
+      <div style="--w:15"><b>15′</b><h4>Жаңа тақырып</h4><p>Ереже, мысал, тірек сызба</p></div>
+      <div style="--w:15"><b>15′</b><h4>Бекіту</h4><p>Деңгейлік тапсырма, ойын</p></div>
+      <div style="--w:8"><b>8′</b><h4>Бағалау · рефлексия</h4><p>Дескриптор, кері байланыс</p></div>
+    </div>
+  </div></section>
+
+  <section class="section dark lp-cat" id="catalog"><div class="wrap">
+    <div class="lp-head"><span class="eyebrow">Сыныптар мен пәндер</span><h2 class="h-sec">Сыныбыңызды <em>таңдаңыз</em></h2><p class="lead">Қазақ тілі мен әдебиет бөлек сатылады. Сатып алған пәндеріңіз ғана кабинетіңізде ашылады.</p></div>
     <div class="gtabs" role="tablist" id="gTabs">${GRADES.map((g, i) => `<button class="gtab" role="tab" aria-selected="${i === 0}" data-g="${g}">${g}-сынып</button>`).join("")}</div>
     <div class="grid2" id="gCards"></div>
   </div></section>
 
   <section class="section" id="price"><div class="wrap">
-    <span class="eyebrow">Баға</span>
-    <h2 class="h-sec">Қажет пәндеріңізді белгілеңіз</h2>
-    <p class="lead">Бір пән — 3–4-тоқсанның барлық сабағы. Бір сыныптың екі пәнін немесе толық пакетті алсаңыз, жеңілдік өзі есептеледі.</p>
+    <div class="lp-head"><span class="eyebrow">Баға</span><h2 class="h-sec">Қажет пәндеріңізді <em>белгілеңіз</em></h2><p class="lead">Бір пән — 3–4-тоқсанның барлық сабағы. Бір сыныптың екі пәнін немесе толық пакетті алсаңыз, жеңілдік өзі есептеледі.</p></div>
     <div class="price-g">
       <div class="card pick" id="pickBox"></div>
       <aside class="card cart" id="cartBox" aria-live="polite"></aside>
     </div>
   </div></section>
 
-  <section class="section" style="padding-top:0"><div class="wrap">
-    <span class="eyebrow">Қалай сатып аламын</span>
-    <h2 class="h-sec">Төрт қадам</h2>
-    <div class="steps">
-      <div class="step"><h4>Пәнді таңдайсыз</h4><p>Жоғарыдан қажет сынып пен пәнді белгілеп, өтінім қалдырасыз.</p></div>
-      <div class="step"><h4>Kaspi арқылы төлейсіз</h4><p>Көрсетілген нөмірге Kaspi аударымымен төлейсіз.</p></div>
-      <div class="step"><h4>Чекті жібересіз</h4><p>Төлем чегін WhatsApp-қа бір батырмамен жібересіз.</p></div>
-      <div class="step"><h4>Логин аласыз</h4><p>Төлем тексерілген соң жеке логин мен құпиясөз жіберіледі.</p></div>
-    </div>
+  <section class="section lp-steps-s"><div class="wrap">
+    <div class="lp-head c"><span class="eyebrow">Қалай сатып аламын</span><h2 class="h-sec">Төрт қадам — <em>бір күн</em></h2></div>
+    <ol class="lp-steps">
+      <li><span>01</span><h4>Пәнді таңдайсыз</h4><p>Сынып пен пәнді белгілеп, өтінім қалдырасыз.</p></li>
+      <li><span>02</span><h4>Kaspi арқылы төлейсіз</h4><p>Көрсетілген нөмірге аударым жасайсыз.</p></li>
+      <li><span>03</span><h4>Чекті жібересіз</h4><p>Бір батырмамен WhatsApp-қа жібересіз.</p></li>
+      <li><span>04</span><h4>Логин аласыз</h4><p>Тексерілген соң жеке логин мен құпиясөз келеді.</p></li>
+    </ol>
   </div></section>
 
-  <section class="section" id="faq" style="padding-top:0"><div class="wrap">
-    <span class="eyebrow">Сұрақтар</span>
-    <h2 class="h-sec">Жиі қойылатын сұрақтар</h2>
+  <section class="section" id="faq"><div class="wrap lp-faq">
+    <div class="lp-head"><span class="eyebrow">Сұрақтар</span><h2 class="h-sec">Жиі қойылатын <em>сұрақтар</em></h2><p class="lead">Жауап таппасаңыз, WhatsApp арқылы жазыңыз.</p></div>
     <div class="faq">
-      <details><summary>Қай оқулықтар бойынша жасалған?</summary><p>Барлық сынып Арман-ПВ баспасының оқулықтары мен ҚТЖ бойынша жасалған. Сабақтар оқулықтың мәтіні мен тапсырмаларына сүйенеді.</p></details>
+      <details><summary>Қай оқулықтар бойынша жасалған?</summary><p>Сабақтар Арман-ПВ баспасының оқулықтары мен ҚТЖ бойынша жасалған; кей сыныптарда Атамұра баспасының нұсқасы да бар. Каталогта әр пәннің баспасы көрсетілген.</p></details>
       <details><summary>Сабақты қалай өткіземін?</summary><p>Кабинетте «Ашу» батырмасын басасыз. Сабақ толық экранда ашылады. Оны компьютерге HTML файл ретінде жүктеп алсаңыз, интернетсіз де ашылады.</p></details>
       <details><summary>ҚМЖ-ны өзгертуге бола ма?</summary><p>Иә. ҚМЖ Word (.docx) форматында беріледі, оны өз сыныбыңызға қарай өңдей аласыз.</p></details>
       <details><summary>Барлық сабақ бірден дайын ба?</summary><p>Дайын сабақтардың саны каталогта көрсетілген. «Дайындалуда» деген пәндердің сабақтары кезең-кезеңімен қосылады. Пәнді сатып алсаңыз, жаңа сабақтар кабинетіңізде өзі пайда болады.</p></details>
@@ -288,6 +363,15 @@ ROUTES[""] = async (main) => {
       <details><summary>Төлегеннен кейін қанша уақытта ашылады?</summary><p>Әкімші чекті тексерген соң логин мен құпиясөзді WhatsApp арқылы жібереді. Әдетте бұл сол күні орындалады.</p></details>
     </div>
   </div></section>
+
+  <section class="lp-final"><div class="wrap"><div class="lp-final-c">
+    <div class="lp-glow" aria-hidden="true"></div>
+    <span class="eyebrow">Ертең</span>
+    <h2>Ертеңгі сабаққа<br><em>бүгін дайын болыңыз.</em></h2>
+    <p>Пәнді таңдаңыз — логин сол күні келеді.</p>
+    <div class="lp-cta"><button class="btn gold lg" data-scroll="price">Пакет таңдау ${ICON.right}</button><button class="btn lp-btn-line lg" data-go="login">Кабинетке кіру</button></div>
+  </div></div></section>
+  </div>
   ${footer()}`;
   // сынып қойындылары
   const drawGrade = g => {
@@ -296,10 +380,34 @@ ROUTES[""] = async (main) => {
   };
   $$("#gTabs .gtab").forEach(b => b.onclick = () => drawGrade(+b.dataset.g));
   drawGrade(5);
+  lpStage();
   drawPicker(new Set(LS.get("sl-cart") || []));
   const demo = $("#heroDemo"); if (demo) demo.onclick = () => { const f = PUB.lessons.find(l => l.f); if (f) openFree(f); };
   if (PUB.offline) toast(PUB.offline, "bad");
 };
+
+/* басты беттегі өнім терезесі: қойындылар өзі ауысады */
+function lpStage() {
+  clearInterval(window._lpT);
+  const st = $("#lpStage"); if (!st) return;
+  const tabs = $$(".lp-tabs [role=tab]", st), panes = $$(".lp-pane", st), ink = $(".lp-tab-ink", st);
+  let cur = 0;
+  const show = i => {
+    cur = i;
+    tabs.forEach((t, k) => t.setAttribute("aria-selected", k === i));
+    panes.forEach((p, k) => p.classList.toggle("on", k === i));
+    const t = tabs[i]; if (ink && t) { ink.style.width = t.offsetWidth + "px"; ink.style.transform = `translateX(${t.offsetLeft}px)`; }
+  };
+  const auto = () => { clearInterval(window._lpT); if (!matchMedia("(prefers-reduced-motion:reduce)").matches) window._lpT = setInterval(() => { if (!document.body.contains(st)) return clearInterval(window._lpT); show((cur + 1) % tabs.length) }, 3800) };
+  tabs.forEach((t, k) => t.onclick = () => { show(k); auto(); });
+  requestAnimationFrame(() => show(0)); auto();
+  // бөлімдер ақырын пайда болады
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".lp .lp-head, .lp-metrics-g, .lp-cmp-c, .bx, .lp-anat, .lp-steps li, .lp-final-c").forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(el) });
+  }
+  addEventListener("resize", () => show(cur), { passive: true });
+}
 
 function subjCard(p) {
   const g = p.grade, s = p.subject;
@@ -397,13 +505,16 @@ function payModal(r, args) {
 function footer() {
   const st = (PUB && PUB.settings) || {};
   const wa = waLink(st.contact_phone, "Сәлеметсіз бе! Ертең туралы сұрағым бар.");
-  return `<footer class="foot"><div class="wrap"><div class="row">
-    <div style="max-width:380px"><div class="logo" style="margin-bottom:10px">${$(".logo-word").outerHTML}</div>
-      <p>Қазақ тілі мен әдебиеті мұғалімдеріне арналған дайын сабақтар платформасы.</p></div>
-    <span class="sp"></span>
-    <div><b style="color:#fff">Байланыс</b><p style="margin-top:8px">${st.contact_phone ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp: ${esc(fmtPhone(st.contact_phone))}</a>` : "WhatsApp нөмірі жақында қосылады"}</p><p>${esc(st.contact_text || "")}</p></div>
-    <div><b style="color:#fff">Кабинет</b><p style="margin-top:8px"><a href="#login">Кіру</a></p></div>
-  </div><p style="margin-top:28px;color:#7d8bb0;font-size:13px">© ${new Date().getFullYear()} Ертең. Материалдарды рұқсатсыз таратуға болмайды.</p></div></footer>`;
+  return `<footer class="foot"><div class="wrap">
+    <div class="ft-g">
+      <div class="ft-brand"><div class="logo">${$(".logo-word").outerHTML}</div>
+        <p>Қазақ тілі мен әдебиеті мұғалімдеріне арналған дайын сабақтар платформасы.</p></div>
+      <div><b>Бөлімдер</b><a href="#" data-scroll="inside">Ішінде не бар</a><a href="#" data-scroll="catalog">Сыныптар</a><a href="#" data-scroll="price">Баға</a><a href="#" data-scroll="faq">Сұрақтар</a></div>
+      <div><b>Кабинет</b><a href="#login">Кіру</a><a href="#" data-scroll="price">Сатып алу</a></div>
+      <div><b>Байланыс</b>${st.contact_phone ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp: ${esc(fmtPhone(st.contact_phone))}</a>` : "<span>WhatsApp нөмірі жақында қосылады</span>"}${st.contact_text ? `<span>${esc(st.contact_text)}</span>` : ""}</div>
+    </div>
+    <div class="ft-b"><span>© ${new Date().getFullYear()} Ертең</span><span>Материалдарды рұқсатсыз таратуға болмайды.</span></div>
+  </div></footer>`;
 }
 
 /* ---------- пәннің ашық тізімі ---------- */
