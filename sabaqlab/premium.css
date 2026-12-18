@@ -1,0 +1,149 @@
+/* Ертең — VIP премиум қабат
+   app.css-тің үстінен қосылады: JS белгілеуі өзгермейді.
+   Палитра: түнгі көк #070f24 / #0c1a3a, шампан алтын #e9c77b → #b8862b, піл сүйегі #f8f5ee
+   Қаріп: Lora (тақырыптар), Onest (интерфейс) — екеуі де қазақ әріптерін қолдайды */
+:root{
+  --bg:#f8f5ee; --paper:#fffdf8; --line:#ebe3d0; --line2:#dccfae;
+  --navy:#0c1a3a; --navy2:#16295a; --night:#070f24;
+  --gold:#e3b964; --gold2:#b8862b; --gold-hi:#f6e2a8;
+  --gold-grad:linear-gradient(135deg,#f6e2a8 0%,#e3b964 38%,#c8963a 70%,#f0d48e 100%);
+  --sh:0 1px 2px rgba(7,15,36,.05),0 18px 40px -24px rgba(7,15,36,.28);
+  --sh2:0 2px 6px rgba(7,15,36,.08),0 40px 80px -36px rgba(7,15,36,.55);
+  --r2:22px;
+}
+body{background:var(--bg)}
+::selection{background:#f3dfa6;color:var(--night)}
+
+/* ---------- тақырыптар: серифті, салмақты ---------- */
+.hero h1,.h-sec,.auth-box h1,.auth-side h2,.page-h h1,.modal h2{font-family:Lora,Georgia,serif;font-weight:700;letter-spacing:-.02em}
+.h-sec{font-size:clamp(32px,4.4vw,52px)}
+.eyebrow{color:var(--gold2);letter-spacing:.22em;font-size:12px}
+.eyebrow::before{width:28px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.eyebrow::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,currentColor,transparent)}
+
+/* ---------- батырмалар ---------- */
+.btn{border-radius:999px;letter-spacing:.01em}
+.btn.sm{border-radius:999px}
+.btn.gold{background:var(--gold-grad);background-size:200% 100%;color:#241703;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px -12px rgba(184,134,43,.9);transition:background-position .5s,transform .12s,box-shadow .2s}
+.btn.gold:hover{background:var(--gold-grad);background-size:200% 100%;background-position:100% 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px -12px rgba(184,134,43,1)}
+.btn:not(.gold):not(.ghost):not(.light):not(.danger):not(.ok){background:var(--navy)}
+.btn:not(.gold):not(.ghost):not(.light):not(.danger):not(.ok):hover{background:var(--navy2)}
+.btn.ghost{box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--gold2);background:#fffdf8}
+
+/* ---------- жоғарғы жолақ: түнгі әйнек ---------- */
+.topbar{background:rgba(7,15,36,.82);border-bottom:1px solid rgba(227,185,100,.16)}
+.topbar.scrolled{border-bottom-color:rgba(227,185,100,.28)}
+.topbar .logo-word{color:#fff}
+.tb-nav a{color:#c8d0e4;font-weight:500;letter-spacing:.01em}
+.tb-nav a:hover{background:rgba(255,255,255,.06);color:var(--gold-hi)}
+.topbar .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.topbar .btn.ghost:hover{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--gold)}
+.topbar .icon-btn{color:#fff}
+.topbar .icon-btn:hover{background:rgba(255,255,255,.08)}
+.tb-who b{color:#fff}
+.tb-who small{color:#93a0c0}
+.avatar{background:var(--gold-grad);color:var(--night)}
+
+/* ---------- HERO: түнгі сахна ---------- */
+.hero{background:
+  radial-gradient(900px 520px at 82% 18%,rgba(227,185,100,.20),transparent 62%),
+  radial-gradient(700px 500px at 8% 100%,rgba(60,96,190,.28),transparent 65%),
+  linear-gradient(180deg,var(--night) 0%,#0b1838 100%);
+  color:#fff;padding-top:clamp(48px,7vw,96px);isolation:isolate}
+.hero::before{inset:0;width:auto;height:auto;border-radius:0;z-index:-1;opacity:.5;
+  background:
+   linear-gradient(rgba(227,185,100,.07) 1px,transparent 1px) 0 0/56px 56px,
+   linear-gradient(90deg,rgba(227,185,100,.07) 1px,transparent 1px) 0 0/56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,185,100,.6),transparent)}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(36px,4.5vw,60px);line-height:1.06}
+.hero h1 .serif{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero .lead{color:#c3cbe0}
+.hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--gold)}
+.hero-stats{border-top:1px solid rgba(227,185,100,.22);gap:14px}
+.hero-stats > div{flex:1;min-width:120px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.hero-stats b{color:var(--gold-hi);font-family:Lora,Georgia,serif}
+.hero-stats span{color:#9aa6c4}
+.hero-art .mk{border-color:rgba(227,185,100,.35);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(227,185,100,.12)}
+.hero-art .mk{color:var(--ink)}
+.mk-slide .bar{background:linear-gradient(90deg,#070f24,#16295a)}
+.mk-badge{background:rgba(7,15,36,.9);border:1px solid rgba(227,185,100,.45);backdrop-filter:blur(8px)}
+.mk-badge b{color:var(--gold)}
+
+/* ---------- мүмкіндіктер ---------- */
+#inside{padding-top:clamp(64px,8vw,104px)!important}
+.feat{background:linear-gradient(180deg,#fffdf8,#fbf7ee);border-color:var(--line);padding:30px 26px;counter-increment:ft}
+.grid4{counter-reset:ft}
+.feat::before{content:"0" counter(ft);position:absolute;right:22px;top:18px;font:600 italic 34px/1 Lora,Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--line2)}
+.feat::after{content:"";position:absolute;left:26px;right:26px;top:0;height:2px;background:var(--gold-grad);transform:scaleX(.18);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:#e6d5ad}
+.feat:hover::after{transform:scaleX(1)}
+.feat .ic{background:var(--night)!important;color:var(--gold)!important;box-shadow:inset 0 0 0 1px rgba(227,185,100,.35)}
+.feat h3{font-family:Lora,Georgia,serif;font-weight:700}
+.feat li::before{background:var(--gold2);width:5px;height:5px;transform:rotate(45deg);border-radius:1px}
+
+/* ---------- каталог: терең түн ---------- */
+.dark{background:
+  radial-gradient(800px 400px at 100% 0,rgba(227,185,100,.14),transparent 60%),
+  linear-gradient(180deg,#0b1838,var(--night))}
+.dark::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,185,100,.55),transparent)}
+.gtab{border:1px solid rgba(227,185,100,.28);color:#d6dcec;font-weight:600}
+.gtab[aria-selected=true]{background:var(--gold-grad);border-color:transparent;color:#241703;box-shadow:0 10px 24px -12px rgba(227,185,100,.8)}
+.gtab:hover:not([aria-selected=true]){border-color:var(--gold);color:#fff}
+.subj{background:#fffdf8;border:1px solid rgba(227,185,100,.35);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.subj h3{font-family:Lora,Georgia,serif}
+.subj .price{font-family:Lora,Georgia,serif;color:var(--night)}
+.qb{border-color:var(--line);background:#fff}
+
+/* ---------- баға ---------- */
+.card{background:var(--paper);border-color:var(--line)}
+.pick-all{background:
+  radial-gradient(400px 120px at 100% 0,rgba(227,185,100,.25),transparent 70%),
+  linear-gradient(120deg,var(--night),#16295a);border:1px solid rgba(227,185,100,.4)}
+.pick-all .pr{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Lora,Georgia,serif}
+.pick-all input:checked ~ .box{background:var(--gold-grad)}
+.cart{border-top:3px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--gold-grad) border-box;border:1px solid transparent}
+.cart h3{font-family:Lora,Georgia,serif}
+.cart-tot b{font-family:Lora,Georgia,serif;color:var(--night)}
+.chk{border-width:1px}
+
+/* ---------- қадамдар ---------- */
+.step{background:linear-gradient(180deg,#fffdf8,#fbf7ee);border-color:var(--line);padding:26px}
+.step::before{width:44px;height:44px;background:var(--night);color:var(--gold);font:700 italic 19px/1 Lora,Georgia,serif;box-shadow:0 0 0 4px #fbf7ee,0 0 0 5px rgba(227,185,100,.5)}
+.step h4{font-family:Lora,Georgia,serif;font-size:18px}
+
+/* ---------- FAQ ---------- */
+.faq details{background:var(--paper);border-color:var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:#e2cf9f;box-shadow:var(--sh)}
+.faq summary{font-weight:600}
+.faq summary::after{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--line2);font-size:20px;color:var(--gold2)}
+
+/* ---------- footer ---------- */
+footer.foot{background:var(--night);color:#9aa6c4;position:relative}
+footer.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,185,100,.6),transparent)}
+footer.foot a{color:var(--gold-hi)}
+
+/* ---------- кіру / кабинет ---------- */
+.auth-side{background:
+  radial-gradient(600px 400px at 100% 0,rgba(227,185,100,.2),transparent 60%),
+  linear-gradient(160deg,var(--night),#16295a)}
+.side a[aria-current=page]{background:var(--night);box-shadow:inset 0 0 0 1px rgba(227,185,100,.35)}
+.side .side-card{background:radial-gradient(300px 140px at 100% 0,rgba(227,185,100,.25),transparent 70%),linear-gradient(140deg,var(--night),#16295a);border:1px solid rgba(227,185,100,.3)}
+.lock-card{background:linear-gradient(120deg,#fbf1d8,#fffdf8);border-color:#ead7a6}
+.lock-card .ic{background:var(--gold-grad)}
+.inp:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(227,185,100,.18)}
+:focus-visible{outline-color:var(--gold2)}
+
+/* ---------- ақырын пайда болу ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .hero-g > div:first-child > *{animation:pv-up .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-g > div:first-child > *:nth-child(2){animation-delay:.08s}
+  .hero-g > div:first-child > *:nth-child(3){animation-delay:.16s}
+  .hero-g > div:first-child > *:nth-child(4){animation-delay:.24s}
+  .hero-g > div:first-child > *:nth-child(5){animation-delay:.32s}
+  .hero-art{animation:pv-up 1s .2s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes pv-up{from{opacity:0;transform:translateY(18px)}}
