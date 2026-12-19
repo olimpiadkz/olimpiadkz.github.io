@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236" role="img" aria-label="«Жаңа ғасыр» №175 гимназия эмблемасы">
+  <defs>
+    <linearGradient id="emG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c068"/><stop offset="1" stop-color="#d99a35"/></linearGradient>
+    <linearGradient id="emM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1426"/><stop offset="1" stop-color="#5a0717"/></linearGradient>
+  </defs>
+  <path d="M22 6 Q22 2 27 2 H173 Q178 2 178 6 V176 L100 230 L22 176 Z" fill="url(#emM)"/>
+  <path d="M32 15 H168 V170 L100 217 L32 170 Z" fill="#fff"/>
+  <path d="M39 22 H161 V166 L100 208 L39 166 Z" fill="none" stroke="#6b0d1f" stroke-width="1.6"/>
+  <path d="M52 54 V86 Q76 79 100 88 Q124 79 148 86 V54" fill="none" stroke="#6b0d1f" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M58 82 Q80 76 100 84 Q120 76 142 82" fill="none" stroke="#6b0d1f" stroke-width="2"/>
+  <rect x="62" y="34" width="76" height="44" rx="3" fill="url(#emM)"/>
+  <text x="100" y="70" text-anchor="middle" fill="#fff" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="40" textLength="62" lengthAdjust="spacingAndGlyphs">175</text>
+  <path d="M20 106 L3 108 L11 121 L3 135 L24 133 Z" fill="#b97b22"/>
+  <path d="M180 106 L197 108 L189 121 L197 135 L176 133 Z" fill="#b97b22"/>
+  <path d="M15 98 Q100 89 185 98 V127 Q100 118 15 127 Z" fill="url(#emG)"/>
+  <text x="100" y="119" text-anchor="middle" fill="#fff" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="23" textLength="136" lengthAdjust="spacingAndGlyphs">ГИМНАЗИЯ</text>
+  <text x="100" y="157" text-anchor="middle" fill="#6b0d1f" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="21" textLength="58" lengthAdjust="spacingAndGlyphs">ЖАҢА</text>
+  <text x="100" y="180" text-anchor="middle" fill="#6b0d1f" font-family="'Inter Tight','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="21" textLength="66" lengthAdjust="spacingAndGlyphs">ҒАСЫР</text>
+</svg>
