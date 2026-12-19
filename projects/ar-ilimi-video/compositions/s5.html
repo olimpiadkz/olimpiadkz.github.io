@@ -60,6 +60,7 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [1.22, 1.003], [1.82, 1.51], [2.26, 1.91], [2.66, 2.27], [3.5, 2.897], [4.02, 3.31], [4.42, 3.67], [5.647, 4.51], [6.1, 4.95], [6.22, 5.07], [6.58, 5.43], [7.3, 6.11], [7.74, 6.47], [8.26, 6.95], [9.3, 7.83], [10.02, 8.75]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
 
     tl.fromTo("#s5-cap",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},0.05);
     tl.fromTo("#s5-note",{opacity:0},{opacity:1,duration:0.4},0.4);

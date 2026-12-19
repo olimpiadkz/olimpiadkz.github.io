@@ -1,6 +1,7 @@
-import sys, os
+import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fonts import css as fontcss
+import retime as RT
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS=fontcss()
 BASE="""
@@ -13,7 +14,11 @@ BASE="""
 """
 SCENES=[]
 def scene(sid, dur, css, html, js):
+    i=len(SCENES); PP,dur=RT.pairs(i)
     SCENES.append((sid,dur))
+    mp="const _P="+json.dumps(PP)+";const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};"
+    mp+='["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});'
+    js="    "+mp+"\n"+js
     doc=f"""<template>
   <style>
 {FONTS}
@@ -156,7 +161,7 @@ scene("s3", 8.8, """
     tl.set(["#s3-d1","#s3-d2","#s3-d3","#s3-stamp"],{opacity:0},0);
     tl.fromTo("#s3-timer",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},3.3);
     const o={v:60};
-    tl.fromTo(o,{v:60},{v:0,duration:3.9,ease:"none",onUpdate:()=>{document.querySelector("#s3-sec").textContent=String(Math.round(o.v)).padStart(2,"0");}},3.4);
+    tl.fromTo(o,{v:60},{v:0,duration:T(7.3)-T(3.4),ease:"none",onUpdate:()=>{document.querySelector("#s3-sec").textContent=String(Math.round(o.v)).padStart(2,"0");}},3.4);
     const deal=(d,t,r)=>tl.fromTo(d,{opacity:0,y:-500,rotation:r*3},{opacity:1,y:0,rotation:r,duration:0.55,ease:"power3.out"},t);
     deal("#s3-d1",3.6,-4); deal("#s3-d2",4.5,2); deal("#s3-d3",5.75,-1);
     tl.fromTo("#s3-w1",{color:"#5b4a46"},{color:"#f3ece0",duration:0.2},3.62);
@@ -354,8 +359,8 @@ scene("s9", 7.8, """
 """)
 
 # ---------- root ----------
-starts=[0,8.82,11.78,20.58,28.46,38.48,45.84,56.92,65.4]
-TOTAL=73.2
+starts=RT.NEW_START
+TOTAL=RT.NEW_TOTAL
 hosts=""
 for (sid,dur),st in zip(SCENES,starts):
     hosts+=f'''      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>\n'''
@@ -376,7 +381,7 @@ root=f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1920" data-height="1080">
-{hosts}      <audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-duration="73.12" data-track-index="2" data-volume="1"></audio>
+{hosts}      <audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-duration="{TOTAL}" data-track-index="2" data-volume="1"></audio>
       <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{TOTAL}" data-track-index="3" data-volume="0.14" data-fade-in="1.5" data-fade-out="3"></audio>
     </div>
     <script>

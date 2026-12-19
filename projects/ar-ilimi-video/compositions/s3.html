@@ -50,12 +50,13 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [0.94, 0.89], [1.34, 1.25], [1.82, 1.65], [1.94, 1.77], [2.82, 2.57], [3.1, 2.823], [3.66, 3.37], [4.26, 3.93], [4.54, 4.263], [5.34, 4.93], [5.82, 5.33], [6.3, 5.81], [6.86, 6.37], [7.1, 6.53], [7.34, 6.69], [7.86, 7.17], [8.02, 7.29], [8.78, 7.89], [8.8, 8.123]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
 
     tl.fromTo("#s3-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.0);
     tl.set(["#s3-d1","#s3-d2","#s3-d3","#s3-stamp"],{opacity:0},0);
     tl.fromTo("#s3-timer",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},3.3);
     const o={v:60};
-    tl.fromTo(o,{v:60},{v:0,duration:3.9,ease:"none",onUpdate:()=>{document.querySelector("#s3-sec").textContent=String(Math.round(o.v)).padStart(2,"0");}},3.4);
+    tl.fromTo(o,{v:60},{v:0,duration:T(7.3)-T(3.4),ease:"none",onUpdate:()=>{document.querySelector("#s3-sec").textContent=String(Math.round(o.v)).padStart(2,"0");}},3.4);
     const deal=(d,t,r)=>tl.fromTo(d,{opacity:0,y:-500,rotation:r*3},{opacity:1,y:0,rotation:r,duration:0.55,ease:"power3.out"},t);
     deal("#s3-d1",3.6,-4); deal("#s3-d2",4.5,2); deal("#s3-d3",5.75,-1);
     tl.fromTo("#s3-w1",{color:"#5b4a46"},{color:"#f3ece0",duration:0.2},3.62);

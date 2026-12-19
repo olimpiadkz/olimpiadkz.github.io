@@ -43,6 +43,7 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [0.067, 0.067], [0.867, 0.787], [1.16, 1.067], [2.04, 1.987], [2.84, 2.707], [3.36, 3.267], [4.2, 3.987], [7.8, 7.557]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
 
     tl.fromTo("#s9-em",{opacity:0,y:-30,scale:0.9},{opacity:1,y:0,scale:1,duration:0.6,ease:"power3.out"},0.1);
     tl.fromTo("#s9-name",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.55,ease:"expo.out"},0.85);

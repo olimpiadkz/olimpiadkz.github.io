@@ -42,6 +42,7 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [0.02, 0.02], [0.3, 0.3], [0.78, 0.567], [1.06, 0.82], [1.46, 1.22], [2.42, 1.86], [2.94, 2.3], [3.58, 2.86], [4.14, 3.26], [4.407, 3.7], [5.02, 4.3], [5.14, 4.42], [5.74, 4.94], [6.54, 5.66], [7.36, 6.68]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
 
     tl.fromTo("#s6-stamp",{opacity:0.5,scale:1.5,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:0.2,ease:"back.out(2.2)"},0);
     const C=[[120, 140, -1], [1340, 120, 1], [160, 820, -1], [1250, 860, 1], [620, 70, -1], [1420, 480, 1], [90, 470, -1], [760, 920, 1], [1050, 260, 1], [380, 300, -1], [1030, 700, 1], [330, 650, -1]];

@@ -43,6 +43,7 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [0.02, 0.02], [0.7, 0.5], [1.26, 1.02], [1.82, 1.42], [2.18, 1.767], [2.62, 2.167], [3.34, 2.74], [3.9, 3.22], [4.74, 3.98], [5.06, 4.3], [5.7, 4.833], [6.78, 5.78], [7.02, 5.94], [7.54, 6.42], [8.18, 7.06], [8.86, 7.66], [9.02, 7.82], [9.26, 8.06], [10.14, 8.94], [11.08, 10.04]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
 
     tl.fromTo("#s7-k",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
     tl.to("#s7-k",{scale:0.36,transformOrigin:"0% 0%",y:-60,color:"#e3a83f",duration:0.5,ease:"power3.inOut"},3.4);

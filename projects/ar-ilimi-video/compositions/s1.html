@@ -84,6 +84,7 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [1.0, 1.0], [1.64, 1.52], [2.12, 2.04], [2.36, 2.307], [2.68, 2.52], [3.4, 3.24], [3.72, 3.52], [4.44, 4.2], [4.88, 4.56], [5.64, 5.2], [6.44, 5.92], [6.72, 6.2], [7.04, 6.48], [7.36, 6.8], [8.28, 7.72], [8.82, 8.42]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
 
     tl.fromTo("#s1-title",{x:-40},{x:0,duration:1.2,ease:"power3.out"},0);
     tl.fromTo("#s1-phone",{y:60,rotation:3},{y:0,rotation:0,duration:1.1,ease:"power3.out"},0);

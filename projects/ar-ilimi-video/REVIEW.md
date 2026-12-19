@@ -1,6 +1,10 @@
 # REVIEW — «Ар ілімі»: ЖИ және оқудағы адалдық
 
-Рендер: `exports/ar-ilimi-zhi-adaldyk.mp4` (1920×1080, 30 fps, 73.2 с, 9.4 МБ; репоға кірмейді, .gitignore).
+Рендер (негізгі): `exports/ar-ilimi-zhi-adaldyk-myrza.mp4` — диктор «Мырза» (ElevenLabs c0273iLbo4RlHYLPZZcD, eleven_v4), 67.8 с, −17.1 LUFS, TP −1.0 dBTP.
+Алғашқы нұсқа: `exports/ar-ilimi-zhi-adaldyk.mp4` — Азхар, 73.2 с. Екеуі де репоға кірмейді (.gitignore).
+
+## Дауыс ауыстыру
+`tools/retime.py` ескі (Азхар) және жаңа (Мырза) сөз уақыттарынан әр сахнаға бөлікті-сызықтық уақыт картасын құрады; `tools/gen.py` әр сахнадағы GSAP позицияларын осы карта арқылы жаңа сөздерге келтіреді. assets/vo.mp3 — Мырза (үзілістермен), vo_azhar.mp3 — бұрынғысы.
 
 ## Тексерістер
 - `hyperframes check`: ok (қате жоқ). Парақтар мен хабарламалардың бір-бірін жабуы әдейі — `data-layout-allow-overlap`.
