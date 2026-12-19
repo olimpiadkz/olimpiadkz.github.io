@@ -389,6 +389,7 @@ body.exam-red .xpage{box-shadow:inset 0 0 0 6px var(--r);min-height:100vh}
 .ximp{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}.ximp summary{cursor:pointer;font-weight:600}
 .xsum{display:flex;gap:8px 20px;flex-wrap:wrap;margin:14px 0;font-size:15px}.xsum .red{color:var(--r);font-weight:600}
 .live{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.subjfix{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:14px;background:#fff8e6;border:1px solid #f0cf73}.subjfix>div{flex:1 1 320px}
 .lc{display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .lc .small{color:var(--muted)}.lc .lw{font-size:13px;font-weight:700;color:var(--r)}
 .lc.act{border-color:#9fb4ff}.lc.done{border-color:var(--g);background:#f2fbf5}.lc.lost{border-color:var(--y);background:#fff8ea}.lc.idle{opacity:.55}
@@ -1989,6 +1990,9 @@ function tStudents(box){
       <div class="cta"><button class="btn sm" id="stAdd">+ Оқушы қосу</button>${studs.length?`<button class="btn ghost sm" id="stPins">Барлығына жаңа пароль + карточка</button>`:""}</div></div>
     ${isMine ? `<div class="small" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:center">Пәні: ${SUBJ.map((x,i)=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-cs="${i}" ${subj.includes(x)?"checked":""} style="width:18px;height:18px">${x}</label>`).join("")}<button class="btn ghost sm" id="scDel">Менің сыныптарымнан алып тастау</button></div>`
       : `<p class="small" style="margin-top:10px">Бұл сынып «Менің сыныптарымда» жоқ. <button class="btn ghost sm" id="scMine">Менің сыныптарыма қосу</button></p>`}
+    ${(() => { const miss = isMine && subj.length ? studsAll.filter(s => !subj.some(x => sHas(s, x))) : [];
+      return miss.length ? `<div class="subjfix" role="alert"><div><b>${miss.length} оқушыда сыныптың пәні («${esc(subj.join("», «"))}») белгіленбеген.</b> Бұл пән бойынша тапсырмалар мен БЖБ/ТЖБ оларға көрінбейді.<span class="small muted" style="display:block;margin-top:2px">${esc(miss.slice(0, 6).map(s => s.name).join(", "))}${miss.length > 6 ? ` және тағы ${miss.length - 6}` : ""}</span></div>
+        <button class="btn gold sm" id="subjFix" data-n="${miss.length}">Барлығына «${esc(subj.join(", "))}» белгілеу</button><span class="small" id="subjFixP" aria-live="polite"></span></div>` : ""; })()}
     <div id="stF" ${SV.add||!studs.length?"":"hidden"} class="scf"><label class="lb" for="bkList">Оқушылар тізімі: әр жолға бір оқушы, <b>Тегі Аты</b></label>
       <textarea id="bkList" style="min-height:150px" placeholder="Абишева Зара&#10;Айткали Айбек"></textarea>
       ${multi ? `<div class="small" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;align-items:center"><b>Бұл оқушылар оқитын пән:</b>${subj.map((x,i)=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-bs="${i}" checked style="width:18px;height:18px">${esc(x)}</label>`).join("")}</div>
@@ -2022,6 +2026,11 @@ function tStudents(box){
   if ($("#scMine")) $("#scMine").onclick = async () => { if (await saveCls([...mine, { cls:C, subj:[SUBJ[0]] }], "Менің сыныптарыма қосылды")) tStudents(box); };
   if ($("#scDel")) $("#scDel").onclick = async e => { const b = e.target; if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Растау (оқушылар өшпейді)"; return; }
     if (await saveCls(mine.filter(m => m.cls !== C), "Тізімнен алынды")) tStudents(box); };
+  if ($("#subjFix")) $("#subjFix").onclick = async e => {
+    const b = e.target, miss = studsAll.filter(s => !subj.some(x => sHas(s, x))); b.disabled = true; let ok = 0, bad = 0;
+    for (const st of miss) { $("#subjFixP").textContent = `Сақталуда: ${ok + bad + 1} / ${miss.length}…`;
+      const r = await api("t_st_subj", { tkey:tkey(), sid:st.id, subj:subj }); if (r.ok) { st.subj = r.subj; ok++; } else bad++; }
+    toast(bad ? `${ok} оқушы түзетілді, ${bad} оқушыда қате шықты` : `${ok} оқушыға пән белгіленді`); tStudents(box); };
   box.onchange = async e => {
     const ps = e.target.dataset.ps;
     if (ps) { const st = TD.students.find(s => s.id === ps); if (!st) return;
