@@ -2369,7 +2369,9 @@ const xOpenPanel = x => `<div class="xopen" data-op="${esc(x.id)}"><div><label c
   <button class="btn gold sm" data-xgo="${esc(x.id)}">Ашу</button><p class="err" data-ope style="flex-basis:100%;margin:0"></p></div>`;
 async function xDoOpen(x, panel){
   const t = $("[data-opt]", panel).value, [h, m] = t.split(":").map(Number), d = new Date(); d.setHours(h, m, 0, 0);
-  if (!t || d.getTime() <= Date.now() + 60000) { $("[data-ope]", panel).textContent = "Жабылу уақыты қазіргі уақыттан кейін болуы керек."; return false; }
+  // түн ортасынан ауса (мысалы, 23:40-та 00:06 таңдалса) — ертеңгі уақыт деп есептейміз
+  if (t && d.getTime() <= Date.now() + 60000) d.setDate(d.getDate() + 1);
+  if (!t || d.getTime() - Date.now() > 12 * 3600e3) { $("[data-ope]", panel).textContent = "Жабылу уақыты қазіргі уақыттан кейін, 12 сағат ішінде болуы керек."; return false; }
   const r = await api("t_exam_open", { tkey:tkey(), id:x.id, open:true, until:d.getTime(), noCode:!$("[data-opc]", panel).checked });
   if (!r.ok) { $("[data-ope]", panel).textContent = r.error || "Қате"; return false; }
   x.open = true; x.code = r.code; x.until = r.until; toast(r.code ? `Жұмыс ашылды. Тақтаға кодты жазыңыз: ${r.code}` : "Жұмыс ашылды"); return true;
