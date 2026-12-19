@@ -20,7 +20,7 @@
   --night:#0b0709; --night2:#140b0e; --night3:#1d0f14;
   --ink:#16100e; --ink2:#3b302b; --paper:#f8f4ec; --mist:#f1ebe0; --mist2:#e9e1d2; --line:#ded4c3; --muted:#6b5f57;
   --maroon:#7a1428; --maroon2:#5a0717; --gold:#e3a83f; --gold2:#f4d58d; --hair:rgb(243 236 224/.14);
-  --g:#1fb45a; --y:#f5a524; --r:#ec4436;
+  --g:#1fb45a; --y:#f2c40f; --r:#ec4436;
   --head:"Geologica","Onest",system-ui,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,monospace; --body:"Onest",system-ui,sans-serif; --serif:"Cormorant Garamond",Georgia,serif;
   --sh:0 1px 2px rgba(20,15,13,.05),0 10px 30px -18px rgba(74,9,22,.25);
   --sh2:0 2px 4px rgba(20,15,13,.06),0 30px 60px -28px rgba(74,9,22,.45);
@@ -60,8 +60,8 @@ h1,h2,h3{font-family:var(--head);line-height:1.06;letter-spacing:-.025em;text-wr
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;padding:12px 22px;font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:.005em;cursor:pointer;text-decoration:none;min-height:46px;background:var(--ink);color:#fff;transition:transform .18s,box-shadow .2s,background .2s;box-shadow:0 10px 22px -14px rgba(20,15,13,.8)}
 .btn:hover{background:var(--maroon);transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
-.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1700;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px -12px rgba(226,166,59,.85)}
-.btn.gold:hover{background:linear-gradient(180deg,#ffe0a0,var(--gold2))}
+.btn.gold{background:var(--gold);color:#1c1006;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px -16px rgba(90,7,23,.6)}
+.btn.gold:hover{background:#ecb653}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink2)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--maroon);background:var(--mist);color:var(--maroon)}
 .btn.light{background:rgba(255,255,255,.04);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(243,207,122,.55)}
@@ -76,7 +76,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.06;letter-spacing:-.025em;text-wr
 .pill.wait{background:#fff3dc;color:#7a4b00}
 .pill.bad{background:#fde7e4;color:#9e2418}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.dot.g{background:var(--g);box-shadow:0 0 0 3px rgba(31,180,90,.15)}.dot.y{background:var(--y);box-shadow:0 0 0 3px rgba(245,165,36,.18)}.dot.r{background:var(--r);box-shadow:0 0 0 3px rgba(236,68,54,.15)}
+.dot.g{background:var(--g);box-shadow:0 0 0 3px rgba(31,180,90,.15)}.dot.y{background:var(--y);box-shadow:0 0 0 3px rgba(242,196,15,.18)}.dot.r{background:var(--r);box-shadow:0 0 0 3px rgba(236,68,54,.15)}
 .muted{color:var(--muted)}
 .small{font-size:13.5px}
 .grid{display:grid;gap:16px}
@@ -257,12 +257,12 @@ footer .femb{width:30px;flex:none}
 @media(max-width:900px){.b-big,.b-sm,.b-md{grid-column:span 6}}
 
 /* Абай бөлігі */
-.verse{background:radial-gradient(60% 80% at 100% 50%,rgba(226,166,59,.18),transparent 60%),var(--maroon2);color:#fff;position:relative;overflow:hidden}
-.verse::before{content:"";position:absolute;inset:0;background:var(--orn) 0 0/72px 40px;opacity:.07;pointer-events:none}
+.verse{background:var(--mist);color:var(--ink);position:relative;overflow:hidden;border-block:1px solid var(--line)}
+.verse::before{content:"";position:absolute;inset:0;background:var(--orn) 0 0/72px 40px;opacity:.09;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 40%,#000);mask:linear-gradient(90deg,transparent 40%,#000)}
 .verse .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
-.verse blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(30px,4.2vw,56px);line-height:1.15;font-weight:500;letter-spacing:-.01em;color:#fff}
-.verse cite{display:block;margin-top:22px;font-style:normal;color:var(--gold2);font-size:15px;font-weight:600}
-.verse p{color:#e6d3cc;font-size:17px}
+.verse blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(30px,4.2vw,56px);line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--maroon2)}
+.verse cite{display:block;margin-top:22px;font-style:normal;color:var(--maroon);font-size:15px;font-weight:600}
+.verse p{color:var(--ink2);font-size:17px}
 @media(max-width:900px){.verse .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
 
 /* CTA */
@@ -461,19 +461,19 @@ body.ovl-on{overflow:hidden}
 .rp-m small{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .rp-m.p{border-color:#f1cf78;background:#fffaf0}.rp-m.d{border-color:#f2c1bc;background:#fff6f5}
 .rp-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--mist);gap:2px}
-.rp-bar i{display:block;height:100%;transition:width .2s}#rpBt,.rp-leg .lt{background:#0f7a45}#rpBp,.rp-leg .lp{background:#e6a81e}
+.rp-bar i{display:block;height:100%;transition:width .2s}#rpBt,.rp-leg .lt{background:#0f7a45}#rpBp,.rp-leg .lp{background:#d9b20b}
 .rp-leg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px}.rp-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .rp-mo{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .rp-mo button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font:600 13px var(--body);cursor:pointer;min-height:36px}
 .rp-mo button:hover{border-color:var(--maroon)}
-.rp-mo button i{width:8px;height:8px;border-radius:50%;flex:none}.rp-mo button.p i{background:#e6a81e}.rp-mo button.d i{background:#c42e3a}
+.rp-mo button i{width:8px;height:8px;border-radius:50%;flex:none}.rp-mo button.p i{background:#d9b20b}.rp-mo button.d i{background:#c42e3a}
 .rp-mo button span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .rp-f{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 .rp-play{width:52px;height:52px;border-radius:50%;border:0;background:var(--maroon);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(110,16,34,.35)}
 .rp-play:hover{background:#8a1830}
 .rp-track{position:relative;height:40px}
 .rp-track svg{position:absolute;left:0;right:0;top:6px;width:100%;height:28px;border-radius:8px;background:var(--mist)}
-.rp-track svg .mt{fill:#0f7a45;opacity:.35}.rp-track svg .mp{fill:#e6a81e}.rp-track svg .md{fill:#c42e3a}
+.rp-track svg .mt{fill:#0f7a45;opacity:.35}.rp-track svg .mp{fill:#d9b20b}.rp-track svg .md{fill:#c42e3a}
 .rp-track input{position:absolute;inset:0;width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
 .rp-track input::-webkit-slider-runnable-track{height:40px;background:transparent}
 .rp-track input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:40px;background:var(--maroon);border-radius:2px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
@@ -1300,7 +1300,7 @@ async function oralOpen(w){
 }
 
 /* ---------- 3. Нәтиже орталығы ---------- */
-const CH = { g:"#0f7a45", y:"#e6a81e", r:"#c42e3a", pre:"#a59a90", post:"#6e1022", bar:"#6e1022" }; // тексерілген палитра (dataviz validator)
+const CH = { g:"#0f7a45", y:"#d9b20b", r:"#c42e3a", pre:"#a59a90", post:"#6e1022", bar:"#6e1022" }; // тексерілген палитра (dataviz validator)
 let RC = { cls:"", per:"all" };
 const weekKey = ms => { const d = new Date(ms); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
 const fmtW = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0"); };
@@ -1933,7 +1933,7 @@ const genPin = () => { const a = new Uint32Array(1); let p;
 function printCards(list){
   let pa = $("#printArea"); if (!pa) { pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
   const url = location.origin + location.pathname;
-  pa.innerHTML = `<div class="pcards">${list.map(b=>`<div class="pcard"><div class="t"><i><b style="background:#1fb45a"></b><b style="background:#f5a524"></b><b style="background:#ec4436"></b></i>Ар ілімі · оқушы кабинеті</div>
+  pa.innerHTML = `<div class="pcards">${list.map(b=>`<div class="pcard"><div class="t"><i><b style="background:#1fb45a"></b><b style="background:#f2c40f"></b><b style="background:#ec4436"></b></i>Ар ілімі · оқушы кабинеті</div>
     <div class="u">${esc(url)}</div>
     <dl><dt>Оқушы</dt><dd>${esc(b.name)} · ${esc(b.cls)}</dd><dt>Логин</dt><dd class="pin">${esc(b.login)}</dd><dt>Пароль</dt><dd class="pin">${esc(b.pin)}</dd></dl>
     <small>Сайтқа кіріп, «Оқушы кабинеті» бетінде логин мен парольді жаз. Кіргеннен кейін «Логин / пароль» батырмасымен өзгерте аласың. Парольді ешкімге айтпа.</small></div>`).join("")}</div>`;
