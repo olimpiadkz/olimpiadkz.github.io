@@ -410,6 +410,109 @@ body.t-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .xok{color:#14753a;font-weight:800}.xno{color:var(--r);font-weight:800}
 .xdone{margin-top:10px;display:grid;gap:6px}
 .xra .txt{white-space:pre-wrap;background:var(--mist);border-radius:10px;padding:12px;font-size:15.5px;font-family:var(--serif)}
+
+/* ===== Оверлей (қайта ойнату, ауызша қорғау) ===== */
+body.ovl-on{overflow:hidden}
+.ovl{position:fixed;inset:0;z-index:200;background:rgba(20,8,12,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:max(12px,2vw);animation:ovlIn .22s ease}
+@keyframes ovlIn{from{opacity:0}to{opacity:1}}
+.ovl-box{background:#fffdf9;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);width:min(1180px,100%);max-height:100%;overflow:auto;padding:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
+.rp-load{padding:30px;text-align:center}
+.rp-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.rp-h h2{margin:4px 0 2px;font-size:clamp(20px,2.4vw,28px)}
+.rp-k{font:700 11.5px/1.2 var(--body);letter-spacing:.14em;color:var(--maroon);text-transform:uppercase}
+.rp-x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.rp-x:hover{border-color:var(--maroon);color:var(--maroon)}
+.rp-main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;min-height:0}
+.rp-doc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;font:17px/1.7 var(--serif);white-space:pre-wrap;word-wrap:break-word;height:min(52vh,520px);overflow:auto}
+.rp-doc .p{background:#fde9b5;border-radius:3px;box-shadow:0 0 0 1px #f1cf78}
+.rp-doc .dl{color:#b3261e;text-decoration:line-through;background:#fde4e1;border-radius:3px}
+.rp-doc .cr{display:inline-block;width:2px;height:1.15em;margin:0 -1px;vertical-align:-.2em;background:var(--maroon);animation:crB 1s steps(1) infinite}
+@keyframes crB{50%{opacity:0}}
+.rp-side{display:flex;flex-direction:column;gap:10px}
+.rp-m{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px}
+.rp-m span{font-size:13px;color:var(--muted)}.rp-m b{font:800 22px var(--head);font-variant-numeric:tabular-nums}
+.rp-m small{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.rp-m.p{border-color:#f1cf78;background:#fffaf0}.rp-m.d{border-color:#f2c1bc;background:#fff6f5}
+.rp-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--mist);gap:2px}
+.rp-bar i{display:block;height:100%;transition:width .2s}#rpBt,.rp-leg .lt{background:#0f7a45}#rpBp,.rp-leg .lp{background:#e6a81e}
+.rp-leg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px}.rp-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rp-mo{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.rp-mo button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font:600 13px var(--body);cursor:pointer;min-height:36px}
+.rp-mo button:hover{border-color:var(--maroon)}
+.rp-mo button i{width:8px;height:8px;border-radius:50%;flex:none}.rp-mo button.p i{background:#e6a81e}.rp-mo button.d i{background:#c42e3a}
+.rp-mo button span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.rp-f{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.rp-play{width:52px;height:52px;border-radius:50%;border:0;background:var(--maroon);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(110,16,34,.35)}
+.rp-play:hover{background:#8a1830}
+.rp-track{position:relative;height:40px}
+.rp-track svg{position:absolute;left:0;right:0;top:6px;width:100%;height:28px;border-radius:8px;background:var(--mist)}
+.rp-track svg .mt{fill:#0f7a45;opacity:.35}.rp-track svg .mp{fill:#e6a81e}.rp-track svg .md{fill:#c42e3a}
+.rp-track input{position:absolute;inset:0;width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.rp-track input::-webkit-slider-runnable-track{height:40px;background:transparent}
+.rp-track input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:40px;background:var(--maroon);border-radius:2px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.rp-track input::-moz-range-thumb{width:4px;height:40px;background:var(--maroon);border:0;border-radius:2px}
+.rp-ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.rp-ctl select{min-height:36px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--line)}
+.rp-ck{display:flex;gap:6px;align-items:center}
+.rp-note{border-top:1px solid var(--line);padding-top:10px;margin:0}
+.wk-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* Ауызша қорғау */
+.oc-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+.oc-q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.oc-q li{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.oc-t{display:flex;gap:12px}
+.oc-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font:800 14px var(--head)}
+.oc-t p{margin:3px 0 0;font-size:16.5px;line-height:1.5}.oc-t small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.oc-s{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0 42px}
+.oc-s button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13.5px var(--body);cursor:pointer;min-height:36px}
+.oc-s button.ok[aria-pressed=true]{background:#e6f5ec;border-color:#0f7a45;color:#0b5c34}
+.oc-s button.mid[aria-pressed=true]{background:#fff4dc;border-color:#c8901a;color:#7a5408}
+.oc-s button.no[aria-pressed=true]{background:#fde8e6;border-color:#c42e3a;color:#9e2418}
+.oc-side{display:flex;flex-direction:column;gap:16px}
+.oc-tm{border-radius:16px;background:var(--night,#1a0d10);color:#fff;padding:16px;text-align:center}
+.oc-tm .rp-k{color:#f3cf7a}.oc-tm b{display:block;font:800 46px/1.1 var(--head);font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.oc-tm b.over{color:#ff8a7f}.oc-tb{display:flex;gap:8px;justify-content:center}.oc-tm .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.oc-v{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.oc-v label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:600}
+.oc-v label.ok:has(input:checked){border-color:#0f7a45;background:#e6f5ec}
+.oc-v label.wait:has(input:checked){border-color:#c8901a;background:#fff4dc}
+.oc-v label.bad:has(input:checked){border-color:#c42e3a;background:#fde8e6}
+/* Нәтиже орталығы */
+.rc{display:flex;flex-direction:column;gap:18px;background:var(--bg,#fbf7f2)}
+.rc:fullscreen{padding:28px;overflow:auto;background:#fbf7f2}
+.rc-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.rc-top h2{margin:4px 0;font-size:clamp(22px,2.6vw,32px)}
+.rc-f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rc-f select{width:auto;max-width:100%;min-height:40px;border-radius:10px;border:1.5px solid var(--line);padding:6px 10px;background:#fff}
+.rc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.rc-tile{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.rc-n{font:800 34px/1.1 var(--head);color:var(--maroon);font-variant-numeric:tabular-nums}.rc-n small{font-size:20px;color:var(--muted);margin:0 3px}
+.rc-l{font-weight:700;font-size:14.5px}.rc-s{font-size:12.5px;color:var(--muted)}
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rc-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
+.rc-card.w2{grid-column:1/-1}.rc-card header{margin-bottom:10px}.rc-card h3{font-size:17px;margin:0 0 2px}
+.rc-svg{width:100%;height:auto;display:block;overflow:visible}
+.rc-svg .gl{stroke:#ece5de;stroke-width:1}.rc-svg .ax{fill:#6f6660;font:12px var(--body)}
+.rc-svg .lbl{fill:#2b2220;font:700 12px var(--body)}.rc-svg .ql{fill:#2b2220;font:13px var(--body)}
+.rc-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0}
+.rc-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rc-hbar{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px;margin:8px 0}
+.rc-hbar i{display:block;height:100%}
+.rc-t{width:100%;border-collapse:collapse;font-size:14px}.rc-t th,.rc-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.rc-t th{font-size:12.5px;color:var(--muted);font-weight:700}.rc-t .n{text-align:right;font-variant-numeric:tabular-nums}
+.rc-mini{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--mist);margin-right:6px;vertical-align:middle;overflow:hidden}.rc-mini i{display:block;height:100%;background:var(--maroon)}
+.rc-empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:14px;border:1.5px dashed var(--line);border-radius:12px}
+.rc-data{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}.rc-data summary{cursor:pointer;font-weight:700}
+.ch-tip{position:fixed;z-index:300;pointer-events:none;background:#1a0d10;color:#fff;border-radius:10px;padding:8px 11px;font:13px/1.4 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:260px}
+.ch-tip.on{opacity:1;transform:none}
+@media(max-width:600px){.rc-card{overflow-x:auto}.rc-card .rc-svg{min-width:600px}}
+@media(max-width:860px){.rp-main,.oc-main{grid-template-columns:minmax(0,1fr)}.rp-doc{height:42vh}.rc-grid{grid-template-columns:minmax(0,1fr)}.rp-f{grid-template-columns:auto minmax(0,1fr)}.rp-ctl{grid-column:1/-1}.oc-s{margin-left:0}.ovl{padding:0}.ovl-box{border-radius:0;height:100%}}
+@media print{
+  body.print-rc *{visibility:hidden}
+  body.print-rc #rc,body.print-rc #rc *{visibility:visible}
+  body.print-rc #rc{position:absolute;left:0;top:0;width:100%}
+  body.print-rc .rc-f,body.print-rc .ch-tip{display:none!important}
+  @page{size:A4 landscape;margin:10mm}
+  .rc-card,.rc-tile{break-inside:avoid}.rc-data[open],.rc-data{display:block}
+}
 @media print{
   body.printing>*:not(#printArea){display:none!important}
   body.printing #printArea{display:block}
@@ -787,7 +890,9 @@ const Mock = {
         const old = d.id ? db.works.find(w => w.id === d.id && w.sid === st.id) : null;
         if (old && old.status === "graded") return { ok:false, error:"Мұғалім бағалап қойған, өзгертуге болмайды." };
         const w = { id: old ? old.id : "w"+Date.now(), sid:st.id, name:st.name, cls:st.cls, taskId:d.taskId, title:d.title, text:d.text, light:d.light,
-          aiHow: d.light==="g" ? "" : d.aiHow, checks:(d.checks||[]).map(x=>x?"1":"0").join(""), oral:!!d.oral, self:d.self, proc:d.proc||null, crit:null, score:null, comment:"", oralCall:false, status:"new", at:Date.now(), gradedAt:0 };
+          aiHow: d.light==="g" ? "" : d.aiHow, checks:(d.checks||[]).map(x=>x?"1":"0").join(""), oral:!!d.oral, self:d.self, proc:d.proc||null, crit:null, score:null, comment:"", oralCall:false, status:"new", at:Date.now(), gradedAt:0,
+          rec: d.rec && d.rec.ops && recFinal(d.rec).trim() === String(d.text).trim() ? d.rec : null, oralRes: old ? old.oralRes || null : null };
+        w.hasRec = !!w.rec;
         if (old) Object.assign(old, w); else db.works.push(w);
         this.save(db); return { ok:true, id:w.id };
       }
@@ -867,7 +972,11 @@ const Mock = {
       case "t_login": return d.pin === "2026" ? { ok:true, tkey:"demo" } : { ok:false, error:"PIN қате." };
       case "t_data": if (!tOk()) return { ok:false, error:"AUTH" };
         logins(); this.save(db);
-        return { ok:true, phase:db.phase, classes:db.classes, students:db.students.map(({token,pin,...s})=>s), tasks:db.tasks, works:db.works, survey:db.survey, quiz:db.quiz, exams:db.exams, attempts:db.attempts };
+        return { ok:true, phase:db.phase, classes:db.classes, students:db.students.map(({token,pin,...s})=>s), tasks:db.tasks, works:db.works.map(({rec,...w})=>({ ...w, hasRec:!!rec })), survey:db.survey, quiz:db.quiz, exams:db.exams, attempts:db.attempts };
+      case "my_rec": { const st = me(); if (!st) return { ok:false, error:"AUTH" }; const w = db.works.find(x => x.id === d.id && x.sid === st.id); return w ? { ok:true, rec:w.rec||null } : { ok:false, error:"Жұмыс табылмады." }; }
+      case "t_rec": { if (!tOk()) return { ok:false, error:"AUTH" }; const w = db.works.find(x => x.id === d.id); return w ? { ok:true, rec:w.rec||null } : { ok:false, error:"Жұмыс табылмады." }; }
+      case "t_oral": { if (!tOk()) return { ok:false, error:"AUTH" }; const w = db.works.find(x => x.id === d.id); if (!w) return { ok:false, error:"Жұмыс табылмады." };
+        const o = d.res || {}; w.oralRes = { v: /^(ok|more|no)$/.test(o.v) ? o.v : "more", m:(o.m||[]).slice(0,8), q:(o.q||[]).slice(0,8), note:String(o.note||"").slice(0,800), ms:+o.ms||0, at:Date.now() }; this.save(db); return { ok:true, oralRes:w.oralRes }; }
       case "t_grade": {
         if (!tOk()) return { ok:false, error:"AUTH" };
         const w = db.works.find(x=>x.id===d.id); if (!w) return { ok:false, error:"Жұмыс табылмады." };
@@ -929,6 +1038,355 @@ function procHTML(p, w){
   return `<dt>Жазу уақыты</dt><dd>${fmtMin(p.ms)}</dd><dt>Пернетақтамен терілгені</dt><dd>${p.typed} таңба</dd><dt>Қойылған мәтін</dt><dd>${p.pasted} таңба${p.pastes?` (${p.pastes} рет, ең үлкені ${p.maxPaste})`:""} · ${pasteShare(p)}%</dd>`;
 }
 const statusPill = w => w.status === "graded" ? `<span class="pill ok">Бағаланды: ${w.score}/10</span>` : `<span class="pill wait">Тексеруде</span>`;
+
+/* =====================================================================
+   ЖАЗУ ПРОЦЕСІН ҚАЙТА ОЙНАТУ · АУЫЗША ҚОРҒАУ · НӘТИЖЕ ОРТАЛЫҒЫ
+   rec = { v:1, base:"бастапқы мәтін", ops:[[үзіліс_дс, орын, өшірілген, қосылған, ұзақтығы_дс, қойылды01], ...] }
+   ===================================================================== */
+const REC_MAX = 45000;
+const recNew = base => ({ v:1, base: base || "", ops: [] });
+function recDiff(a, b){
+  let s = 0; const la = a.length, lb = b.length;
+  while (s < la && s < lb && a[s] === b[s]) s++;
+  let e = 0; while (e < la - s && e < lb - s && a[la-1-e] === b[lb-1-e]) e++;
+  return [s, la - s - e, b.slice(s, lb - e)];
+}
+function recApply(t, o){ return t.slice(0, o[1]) + o[3] + t.slice(o[1] + o[2]); }
+function recFinal(rec){ let t = rec.base || ""; for (const o of rec.ops) t = recApply(t, o); return t; }
+// Бір өзгерісті жазбаға қосу: қатар терілген әріптер мен қатар өшірулер бір операцияға біріктіріледі
+function recPush(rec, clock, prev, next, paste){
+  const [pos, del, ins] = recDiff(prev, next); if (!del && !ins) return;
+  const now = Date.now(), gap = clock.last ? Math.min(600, Math.round((now - clock.last) / 100)) : 0; clock.last = now;
+  const L = rec.ops[rec.ops.length - 1];
+  if (L && !paste && !L[5] && gap <= 30) {
+    if (!del && !L[2] && pos === L[1] + L[3].length) { L[3] += ins; L[4] += gap; return; }       // жазуды жалғастыру
+    if (!ins && !L[3] && pos + del === L[1]) { L[1] = pos; L[2] += del; L[4] += gap; return; }    // артқа өшіру
+  }
+  rec.ops.push([gap, pos, del, ins, 0, paste ? 1 : 0]);
+}
+function recPack(rec){
+  if (!rec || !rec.ops.length) return null;
+  let s = JSON.stringify(rec); if (s.length <= REC_MAX) return rec;
+  const ops = []; // қысқарту: терілген бөліктерді үзіліске қарамай біріктіреміз
+  rec.ops.forEach(o => { const L = ops[ops.length-1];
+    if (L && !o[5] && !L[5] && !o[2] && !L[2] && o[1] === L[1] + L[3].length) { L[3] += o[3]; L[4] += o[0] + o[4]; } else ops.push(o.slice()); });
+  const r2 = { v:1, base: rec.base, ops }; s = JSON.stringify(r2);
+  return s.length <= REC_MAX ? r2 : null;
+}
+
+/* ---------- Ортақ қабат (overlay) ---------- */
+function ovlOpen(html, cls){
+  const prevFocus = document.activeElement;
+  const d = document.createElement("div"); d.className = "ovl " + (cls || ""); d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true");
+  d.innerHTML = `<div class="ovl-box">${html}</div>`;
+  document.body.append(d); document.body.classList.add("ovl-on");
+  const close = () => { d.dispatchEvent(new Event("close")); d.remove(); if (!$(".ovl")) document.body.classList.remove("ovl-on"); prevFocus && prevFocus.focus && prevFocus.focus(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) close(); });
+  setTimeout(() => { const f = d.querySelector("[data-autofocus]") || d.querySelector("button"); f && f.focus(); }, 30);
+  d.close = close; return d;
+}
+const fmtClock = ds => { const s = Math.round(ds / 10); return String(Math.floor(s / 60)).padStart(2,"0") + ":" + String(s % 60).padStart(2,"0"); };
+
+/* ---------- 1. Жазу процесін қайта ойнату ---------- */
+async function replayOpen(w, who){
+  const d = ovlOpen(`<div class="rp-load"><p class="muted">Жазба жүктелуде…</p></div>`, "rp");
+  const r = who === "student" ? await api("my_rec", { token:token(), id:w.id }) : await api("t_rec", { tkey:tkey(), id:w.id });
+  if (!document.body.contains(d)) return;
+  const rec = r.ok && r.rec && Array.isArray(r.rec.ops) && r.rec.ops.length ? r.rec : null;
+  if (!rec) { $(".ovl-box", d).innerHTML = `<div class="rp-load"><h3>Жазу процесінің жазбасы жоқ</h3><p class="muted" style="margin:8px 0 16px">Бұл жұмыс жазбаны сақтау функциясы қосылғанға дейін тапсырылған немесе басқа құрылғыда жазылған.</p><button class="btn sm" data-close>Жабу</button></div>`; return; }
+  replayRender(d, w, rec, who);
+}
+function replayRender(d, w, rec, who){
+  const ops = rec.ops, N = ops.length;
+  let skipIdle = true, speed = 8, playing = false, t = 0, raf = 0, lastNow = 0;
+  // уақыт шкаласы
+  let T = [], D = [], TOT = 0, REAL = [];
+  const build = () => { T = []; D = []; REAL = []; let c = 0, real = 0;
+    ops.forEach(o => { const g = skipIdle ? Math.min(o[0], 20) : o[0]; c += g; real += o[0]; T.push(c); REAL.push(real); D.push(o[4]); c += o[4]; real += o[4]; });
+    TOT = Math.max(1, c); };
+  build();
+  // маңызды сәттер
+  const moments = ops.map((o, k) => ({ k, o })).filter(x => x.o[5] && x.o[3].length >= 20 || x.o[2] >= 40)
+    .map(x => ({ k:x.k, kind: x.o[5] ? "p" : "d", n: x.o[5] ? x.o[3].length : x.o[2] }));
+  const realTotal = ops.reduce((s, o) => s + o[0] + o[4], 0);
+  const finalText = recFinal(rec);
+  $(".ovl-box", d).innerHTML = `
+    <header class="rp-h"><div><span class="rp-k">ЖАЗУ ПРОЦЕСІ · ҚАЙТА ОЙНАТУ</span><h2>${esc(w.title || "Еркін жазба")}</h2><p class="muted small">${who==="student"?"Менің жұмысым":esc(w.name)+" · "+esc(w.cls)} · ${fmtD(w.at)} · ${words(finalText)} сөз · <span class="dot ${w.light}"></span> ${LIGHT[w.light]?.n||""}</p></div>
+      <button class="rp-x" data-close aria-label="Жабу">✕</button></header>
+    <div class="rp-main">
+      <div class="rp-doc" id="rpDoc" aria-live="off"></div>
+      <aside class="rp-side">
+        <div class="rp-m"><span>Уақыт</span><b id="rpTime">00:00</b><small>барлығы ${fmtClock(realTotal)}</small></div>
+        <div class="rp-m"><span>Терілді</span><b id="rpTyped">0</b><small>таңба</small></div>
+        <div class="rp-m p"><span>Дайын күйінде қойылды</span><b id="rpPasted">0</b><small id="rpPastes">0 рет</small></div>
+        <div class="rp-m d"><span>Өшірілді</span><b id="rpDel">0</b><small>таңба</small></div>
+        <div class="rp-mix"><div class="rp-bar"><i id="rpBt"></i><i id="rpBp"></i></div><div class="rp-leg"><span><i class="lt"></i>терілген</span><span><i class="lp"></i>қойылған</span></div></div>
+        ${moments.length ? `<div class="rp-mo"><span class="rp-k">МАҢЫЗДЫ СӘТТЕР</span>${moments.slice(0,8).map(m=>`<button data-k="${m.k}" class="${m.kind}"><i></i>${m.kind==="p"?`${m.n} таңба қойылды`:`${m.n} таңба өшірілді`}<span>${fmtClock(REAL[m.k])}</span></button>`).join("")}</div>` : `<p class="small muted">Үлкен көлемде қойылған немесе өшірілген мәтін жоқ.</p>`}
+      </aside>
+    </div>
+    <div class="rp-f">
+      <button class="rp-play" id="rpPlay" aria-label="Ойнату" data-autofocus>▶</button>
+      <div class="rp-track"><svg id="rpMarks" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="rpSeek" min="0" max="1000" step="1" value="0" aria-label="Уақыт шкаласы"></div>
+      <div class="rp-ctl">
+        <label class="small">Жылдамдық <select id="rpSpeed">${[1,4,8,16,32].map(v=>`<option value="${v}" ${v===speed?"selected":""}>${v}×</option>`).join("")}</select></label>
+        <label class="small rp-ck"><input type="checkbox" id="rpIdle" checked> Үзілістерді қысқарту</label>
+      </div>
+    </div>
+    <p class="rp-note small muted">Сары фон — дайын күйінде қойылған мәтін, қызыл сызылған — өшірілген мәтін. Бұл дерек айып емес: шешімді мұғалім оқушымен әңгімелескен соң қабылдайды.</p>`;
+  const doc = $("#rpDoc", d), seek = $("#rpSeek", d), playB = $("#rpPlay", d);
+  // күй (кэш)
+  let cK = 0, cText = rec.base || "", cMarks = Array(cText.length).fill(0), cnt = { typed:0, pasted:0, pastes:0, del:0 }, ghost = null;
+  const reset = () => { cK = 0; cText = rec.base || ""; cMarks = Array(cText.length).fill(0); cnt = { typed:0, pasted:0, pastes:0, del:0 }; };
+  const applyFull = o => {
+    cText = recApply(cText, o); cMarks.splice(o[1], o[2], ...Array(o[3].length).fill(o[5]));
+    if (o[5]) { cnt.pasted += o[3].length; cnt.pastes++; } else cnt.typed += o[3].length; cnt.del += o[2];
+  };
+  const drawMarks = () => {
+    const svg = $("#rpMarks", d); svg.setAttribute("viewBox", "0 0 1000 40");
+    svg.innerHTML = ops.map((o, k) => { const x = T[k] / TOT * 1000;
+      if (o[5]) return `<rect x="${x.toFixed(1)}" y="4" width="${Math.max(3, Math.min(14, o[3].length / 20))}" height="32" rx="1.5" class="mp"/>`;
+      if (o[2] >= 15) return `<rect x="${x.toFixed(1)}" y="10" width="3" height="20" rx="1.5" class="md"/>`;
+      return o[3].length ? `<rect x="${x.toFixed(1)}" y="17" width="${Math.max(1, (D[k] || 1) / TOT * 1000).toFixed(1)}" height="6" class="mt"/>` : "";
+    }).join("");
+  };
+  drawMarks();
+  const render = () => {
+    let k = 0; while (k < N && T[k] + D[k] <= t) k++;
+    if (k < cK) reset();
+    while (cK < k) { const o = ops[cK]; if (playing && o[2] >= 3 && cK === k - 1) ghost = { pos:o[1], txt:cText.substr(o[1], o[2]), until: performance.now() + 900 }; applyFull(o); cK++; }
+    let text = cText, marks = cMarks, caret = -1, typed = cnt.typed, del = cnt.del;
+    if (k < N && t >= T[k]) { // жартылай орындалып жатқан операция
+      const o = ops[k], f = D[k] ? Math.min(1, (t - T[k]) / D[k]) : 1;
+      if (o[3] && !o[2]) { const n = Math.ceil(o[3].length * f), part = o[3].slice(0, n); text = cText.slice(0, o[1]) + part + cText.slice(o[1]); marks = cMarks.slice(); marks.splice(o[1], 0, ...Array(n).fill(o[5])); caret = o[1] + n; typed += o[5] ? 0 : n; }
+      else if (o[2] && !o[3]) { const n = Math.ceil(o[2] * f); text = cText.slice(0, o[1] + o[2] - n) + cText.slice(o[1] + o[2]); marks = cMarks.slice(); marks.splice(o[1] + o[2] - n, n); caret = o[1] + o[2] - n; del += n; }
+    } else if (cK > 0) { const o = ops[cK-1]; caret = o[1] + o[3].length; }
+    // HTML
+    let html = "", i = 0; const L = text.length;
+    const gh = ghost && performance.now() < ghost.until ? ghost : null;
+    const piece = (a, b) => { let out = ""; let j = a; while (j < b) { const m = marks[j] || 0; let e = j; while (e < b && (marks[e] || 0) === m) e++; out += m ? `<span class="p">${esc(text.slice(j, e))}</span>` : esc(text.slice(j, e)); j = e; } return out; };
+    const cuts = [caret, gh ? gh.pos : -1].filter(x => x >= 0).sort((a, b) => a - b);
+    for (const c of cuts) { html += piece(i, Math.min(c, L)); i = Math.min(c, L);
+      if (c === caret) html += `<span class="cr"></span>`; if (gh && c === gh.pos && gh.txt) html += `<span class="dl">${esc(gh.txt)}</span>`; }
+    html += piece(i, L);
+    doc.innerHTML = html || `<span class="muted">Оқушы әлі жаза бастаған жоқ…</span>`;
+    const cr = $(".cr", doc); if (cr && playing) { const r1 = cr.getBoundingClientRect(), r2 = doc.getBoundingClientRect(); if (r1.top < r2.top + 30 || r1.bottom > r2.bottom - 30) doc.scrollTop += r1.top - r2.top - r2.height / 2; }
+    let realNow = realTotal;
+    if (k < N) { const g = ops[k][0], gv = skipIdle ? Math.min(g, 20) : g, base = REAL[k] - g;
+      realNow = t >= T[k] ? REAL[k] + (t - T[k]) : base + (gv ? Math.max(0, t - (T[k] - gv)) * g / gv : 0); }
+    $("#rpTime", d).textContent = fmtClock(Math.max(0, realNow));
+    $("#rpTyped", d).textContent = typed; $("#rpPasted", d).textContent = cnt.pasted; $("#rpPastes", d).textContent = cnt.pastes + " рет"; $("#rpDel", d).textContent = del;
+    const tot = Math.max(1, typed + cnt.pasted); $("#rpBt", d).style.width = typed / tot * 100 + "%"; $("#rpBp", d).style.width = cnt.pasted / tot * 100 + "%";
+    seek.value = Math.round(t / TOT * 1000);
+  };
+  const loop = now => { if (!playing) return; t += (now - lastNow) / 100 * speed; lastNow = now; if (t >= TOT) { t = TOT; playing = false; playB.textContent = "↺"; playB.setAttribute("aria-label","Қайта ойнату"); } render(); if (playing) raf = requestAnimationFrame(loop); };
+  const play = () => { if (t >= TOT) t = 0; playing = true; playB.textContent = "❚❚"; playB.setAttribute("aria-label","Тоқтату"); lastNow = performance.now(); raf = requestAnimationFrame(loop); };
+  const pause = () => { playing = false; cancelAnimationFrame(raf); playB.textContent = "▶"; playB.setAttribute("aria-label","Ойнату"); render(); };
+  playB.addEventListener("click", () => playing ? pause() : play());
+  seek.addEventListener("input", () => { t = seek.value / 1000 * TOT; render(); });
+  $("#rpSpeed", d).addEventListener("change", e => speed = +e.target.value);
+  $("#rpIdle", d).addEventListener("change", e => { const frac = t / TOT; skipIdle = e.target.checked; build(); t = frac * TOT; drawMarks(); reset(); render(); });
+  $$(".rp-mo button", d).forEach(b => b.addEventListener("click", () => { const k = +b.dataset.k; t = Math.max(0, T[k] - 5); pause(); render(); setTimeout(play, 250); }));
+  const onKey = e => { if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT" && e.target.type !== "range") return;
+    if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); } };
+  d.addEventListener("keydown", onKey);
+  d.addEventListener("close", () => { playing = false; cancelAnimationFrame(raf); });
+  render(); setTimeout(play, 500);
+}
+
+/* ---------- 2. Ауызша қорғау карточкасы ---------- */
+const ORAL_V = { ok:["Авторлығы расталды","ok"], more:["Қосымша әңгіме керек","wait"], no:["Расталмады","bad"] };
+const oralPill = w => w.oralRes ? `<span class="pill ${ORAL_V[w.oralRes.v]?.[1]||""}">Ауызша: ${ORAL_V[w.oralRes.v]?.[0]||""}</span>` : "";
+function oralQuestions(w, rec, shift){
+  const text = w.text || "";
+  // қойылған таңбалардың белгісі (жазба болса)
+  let marks = null;
+  if (rec) { let tt = rec.base || "", mm = Array(tt.length).fill(0); rec.ops.forEach(o => { tt = recApply(tt, o); mm.splice(o[1], o[2], ...Array(o[3].length).fill(o[5])); }); if (tt === text) marks = mm; }
+  const sents = []; const re = /[^.!?…\n]+[.!?…]*/g; let m;
+  while ((m = re.exec(text))) { const s = m[0].trim(); if (s.length >= 35 && s.length <= 320) {
+    const a = m.index + m[0].indexOf(s); const pShare = marks ? marks.slice(a, a + s.length).reduce((x, y) => x + y, 0) / s.length : 0;
+    const longW = (s.match(/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІіЁё-]{9,}/g) || []).length;
+    sents.push({ s, score: pShare * 4 + longW * .4 + Math.min(s.length, 220) / 220, p: pShare }); } }
+  sents.sort((a, b) => b.score - a.score);
+  const pick = sents.length ? [sents[(0 + shift * 2) % sents.length], sents[(1 + shift * 2) % sents.length]].filter((x, i, a) => x && a.indexOf(x) === i) : [];
+  const wordsAll = [...new Set((text.match(/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІіЁё-]{9,}/g) || []).map(x => x.toLowerCase()))].sort((a, b) => b.length - a.length);
+  const word = wordsAll.length ? wordsAll[shift % wordsAll.length] : "";
+  const q = [];
+  if (pick[0]) q.push({ t:`«${pick[0].s}» — осы ойды өз сөзіңмен түсіндіріп бер.`, hint: pick[0].p >= .5 ? "Бұл сөйлем дайын күйінде қойылған бөліктен алынды." : "" });
+  if (pick[1]) q.push({ t:`«${pick[1].s}» — мұны шығармадан қандай мысалмен дәлелдейсің?`, hint: pick[1].p >= .5 ? "Бұл сөйлем дайын күйінде қойылған бөліктен алынды." : "" });
+  if (word) q.push({ t:`«${word}» сөзінің мағынасы не? Оны мәтінге неге таңдадың?`, hint:"" });
+  if (w.light && w.light !== "g") q.push({ t:`Декларацияда ЖИ көмегін көрсеттің${w.aiHow ? ` («${w.aiHow.slice(0, 90)}${w.aiHow.length > 90 ? "…" : ""}»)` : ""}. Нақты қай жерде көмектесті, ал қай бөлігі өзіңдікі?`, hint:"" });
+  q.push({ t:"Жұмысты жазғанда ең қиын болған жері қайсы? Оны қалай шештің?", hint:"" });
+  return q.slice(0, 4);
+}
+async function oralOpen(w){
+  const d = ovlOpen(`<div class="rp-load"><p class="muted">Карточка дайындалып жатыр…</p></div>`, "oc");
+  let rec = null;
+  if (w.hasRec) { const r = await api("t_rec", { tkey:tkey(), id:w.id }); if (r.ok && r.rec && r.rec.ops) rec = r.rec; }
+  if (!document.body.contains(d)) return;
+  let shift = 0, Q = oralQuestions(w, rec, 0), marks = Q.map(() => -1), left = 180, run = false, tmr = 0, spent = 0, verdictTouched = false;
+  const draw = () => {
+    const ps = w.proc ? pasteShare(w.proc) : null;
+    $(".ovl-box", d).innerHTML = `
+      <header class="rp-h"><div><span class="rp-k">АУЫЗША ҚОРҒАУ КАРТОЧКАСЫ</span><h2>${esc(w.title || "Еркін жазба")}</h2>
+        <p class="muted small">${esc(w.name)} · ${esc(w.cls)} · ${words(w.text)} сөз · <span class="dot ${w.light}"></span> ${LIGHT[w.light]?.n||""}${ps!=null?` · қойылған мәтін ${ps}%`:""}${procFlag(w)?` · <b style="color:#9e2418">Ауызша тексеру ұсынылған</b>`:""}</p></div>
+        <button class="rp-x" data-close aria-label="Жабу">✕</button></header>
+      <div class="oc-main">
+        <ol class="oc-q">${Q.map((q, i) => `<li><div class="oc-t"><span class="oc-n">${i+1}</span><p>${esc(q.t)}${q.hint?`<small>${esc(q.hint)}</small>`:""}</p></div>
+          <div class="oc-s" role="group" aria-label="${i+1}-сұраққа жауап">${[[2,"Өз сөзімен түсіндірді","ok"],[1,"Ішінара","mid"],[0,"Түсіндіре алмады","no"]].map(([v,l,c])=>`<button data-i="${i}" data-v="${v}" class="${c}" aria-pressed="${marks[i]===v}">${l}</button>`).join("")}</div></li>`).join("")}</ol>
+        <aside class="oc-side">
+          <div class="oc-tm"><span class="rp-k">ӘҢГІМЕ УАҚЫТЫ</span><b id="ocT" role="timer">${fmtClock(left*10)}</b><div class="oc-tb"><button class="btn sm" id="ocRun">${run?"Тоқтату":"Бастау"}</button><button class="btn ghost sm" id="ocRst">Қайта</button></div></div>
+          <div><span class="rp-k">ҚОРЫТЫНДЫ</span>
+            <div class="oc-v" role="radiogroup" aria-label="Қорытынды">${Object.entries(ORAL_V).map(([k,[l,c]])=>`<label class="${c}"><input type="radio" name="ocv" value="${k}"> ${l}</label>`).join("")}</div>
+            <label class="lb" for="ocN" style="margin-top:10px">Ескертпе</label><textarea id="ocN" style="min-height:70px" placeholder="Әңгіме барысы, келісілген шешім…">${esc(w.oralRes?.note||"")}</textarea>
+            <p class="err" id="ocE"></p>
+            <button class="btn gold" style="width:100%" id="ocSave">Қорытындыны сақтау</button>
+            <button class="btn ghost sm" style="width:100%;margin-top:8px" id="ocNew">Басқа сұрақтар</button>
+            ${w.hasRec?`<button class="btn ghost sm" style="width:100%;margin-top:8px" id="ocRp">▶ Жазу процесін көру</button>`:""}
+          </div>
+        </aside>
+      </div>
+      <p class="rp-note small muted">Сұрақтар оқушының өз мәтінінен алынды${rec?", дайын күйінде қойылған сөйлемдер бірінші тұрады":""}. Мақсаты — ұстап алу емес, оқушыға өз еңбегін көрсетуге мүмкіндік беру.</p>`;
+    const cur = verdictTouched ? $("input[name=ocv]:checked", d)?.value : null;
+    const auto = () => { const a = marks.filter(v => v >= 0); if (!a.length) return w.oralRes?.v || ""; const avg = a.reduce((x, y) => x + y, 0) / a.length; return avg >= 1.5 ? "ok" : avg >= .8 ? "more" : "no"; };
+    const setV = v => { const el = $(`input[name=ocv][value="${v}"]`, d); if (el) el.checked = true; };
+    setV(cur || auto());
+    $$(".oc-s button", d).forEach(b => b.addEventListener("click", () => { marks[+b.dataset.i] = +b.dataset.v; const n = $("#ocN", d).value; draw(); $("#ocN", d).value = n; }));
+    $$("input[name=ocv]", d).forEach(r => r.addEventListener("change", () => verdictTouched = true));
+    $("#ocRun", d).addEventListener("click", () => { run = !run; clearInterval(tmr); if (run) tmr = setInterval(() => { left--; spent++; const el = $("#ocT", d); if (el) { el.textContent = (left < 0 ? "−" : "") + fmtClock(Math.abs(left) * 10); el.classList.toggle("over", left < 0); } }, 1000); $("#ocRun", d).textContent = run ? "Тоқтату" : "Бастау"; });
+    $("#ocRst", d).addEventListener("click", () => { left = 180; $("#ocT", d).textContent = fmtClock(1800); $("#ocT", d).classList.remove("over"); });
+    $("#ocNew", d).addEventListener("click", () => { shift++; Q = oralQuestions(w, rec, shift); marks = Q.map(() => -1); draw(); });
+    $("#ocRp", d)?.addEventListener("click", () => replayOpen(w, "teacher"));
+    $("#ocSave", d).addEventListener("click", async () => {
+      const v = $("input[name=ocv]:checked", d)?.value; if (!v) { $("#ocE", d).textContent = "Қорытындыны таңдаңыз."; return; }
+      const b = $("#ocSave", d); b.disabled = true;
+      const r = await api("t_oral", { tkey:tkey(), id:w.id, res:{ v, m:marks, q:Q.map(x => x.t), note:$("#ocN", d).value, ms:spent * 1000 } });
+      b.disabled = false; if (!r.ok) { $("#ocE", d).textContent = r.error === "UNKNOWN" ? "Серверді жаңарту керек (api.gs → New version)." : (r.error || "Қате"); return; }
+      const t0 = TD.works.find(x => x.id === w.id); if (t0) t0.oralRes = r.oralRes;
+      toast("Ауызша қорғау қорытындысы сақталды"); clearInterval(tmr); d.close(); drawTeacher();
+    });
+  };
+  d.addEventListener("close", () => clearInterval(tmr));
+  draw();
+}
+
+/* ---------- 3. Нәтиже орталығы ---------- */
+const CH = { g:"#0f7a45", y:"#e6a81e", r:"#c42e3a", pre:"#a59a90", post:"#6e1022", bar:"#6e1022" }; // тексерілген палитра (dataviz validator)
+let RC = { cls:"", per:"all" };
+const weekKey = ms => { const d = new Date(ms); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+const fmtW = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0"); };
+function tipBind(root){
+  let tip = $("#chTip"); if (!tip) { tip = document.createElement("div"); tip.id = "chTip"; tip.className = "ch-tip"; tip.setAttribute("role","tooltip"); document.body.append(tip); }
+  root.addEventListener("pointermove", e => { const el = e.target.closest("[data-tip]"); if (!el) { tip.classList.remove("on"); return; }
+    tip.innerHTML = el.dataset.tip; tip.classList.add("on");
+    const x = Math.min(innerWidth - tip.offsetWidth - 12, e.clientX + 14), y = Math.max(8, e.clientY - tip.offsetHeight - 12); tip.style.transform = `translate(${x}px,${y}px)`; });
+  root.addEventListener("pointerleave", () => tip.classList.remove("on"));
+}
+function tResults(box){
+  const now = Date.now(), from = RC.per === "30" ? now - 30*864e5 : RC.per === "7" ? now - 7*864e5 : 0;
+  const inC = x => !RC.cls || x.cls === RC.cls;
+  const W = TD.works.filter(w => inC(w) && w.at >= from), G = W.filter(w => w.status === "graded");
+  const ST = TD.students.filter(inC);
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const f1 = v => v == null ? "–" : v.toFixed(1).replace(".", ",");
+  const pc = (a, b) => b ? Math.round(a / b * 100) : null;
+  const open = W.filter(w => w.light !== "g").length;
+  const near = G.filter(w => Math.abs(sum(w.self) - w.score) <= 1).length;
+  const SV = TD.survey.filter(inC), pre = SV.filter(s => s.phase === "pre"), post = SV.filter(s => s.phase === "post");
+  const idx = arr => avg(arr.flatMap(s => s.answers).filter(Boolean));
+  const iPre = idx(pre), iPost = idx(post);
+  const OR = W.filter(w => w.oralRes), ORok = OR.filter(w => w.oralRes.v === "ok").length;
+  const msA = avg(W.filter(w => w.proc && w.proc.ms).map(w => w.proc.ms));
+  // апталар
+  const wk = {}; W.forEach(w => { const k = weekKey(w.at); (wk[k] = wk[k] || { g:0, y:0, r:0, gap:[], n:0 }); wk[k][w.light]++; wk[k].n++; if (w.status === "graded") wk[k].gap.push(Math.abs(sum(w.self) - w.score)); });
+  const weeks = Object.keys(wk).map(Number).sort((a, b) => a - b).slice(-12);
+  const tile = (n, l, s) => `<div class="rc-tile"><span class="rc-l">${l}</span><b class="rc-n">${n}</b><span class="rc-s">${s}</span></div>`;
+  const empty = t => `<div class="rc-empty">${t || "Дерек әлі жоқ: оқушылар жұмыс тапсырған сайын график өздігінен толады."}</div>`;
+
+  // 1) аптадағы декларация — жиналған бағандар
+  const chartWeeks = () => { if (!weeks.length) return empty();
+    const st4 = Math.max(1, Math.ceil(Math.max(...weeks.map(k => wk[k].n)) / 4)), max = st4 * 4, H = 200, bw = Math.min(56, 640 / weeks.length - 14), step = 680 / weeks.length;
+    let svg = `<svg viewBox="0 0 720 250" class="rc-svg" role="img" aria-label="Апта бойынша декларация түстері">`;
+    for (let v = 0; v <= 4; v++) { const y = 20 + H - H * v / 4; svg += `<line x1="34" x2="716" y1="${y}" y2="${y}" class="gl"/><text x="28" y="${y + 4}" class="ax" text-anchor="end">${st4 * v}</text>`; }
+    weeks.forEach((k, i) => { const x = 40 + i * step + (step - bw) / 2; let y = 20 + H;
+      ["g","y","r"].forEach(c => { const v = wk[k][c]; if (!v) return; const h = H * v / max; y -= h;
+        svg += `<rect x="${x}" y="${y + 1}" width="${bw}" height="${Math.max(0, h - 2)}" rx="${c === "r" || (c === "y" && !wk[k].r) || (c === "g" && !wk[k].y && !wk[k].r) ? 4 : 0}" fill="${CH[c]}" data-tip="<b>${fmtW(k)} аптасы</b><br>${LIGHT[c].n}: ${v} жұмыс (${pc(v, wk[k].n)}%)"/>`; });
+      svg += `<text x="${x + bw / 2}" y="${20 + H + 18}" class="ax" text-anchor="middle">${fmtW(k)}</text>`;
+    });
+    return svg + `</svg>`; };
+  // 2) бағалау айырмасы — сызық
+  const chartGap = () => { const pts = weeks.filter(k => wk[k].gap.length).map(k => [k, avg(wk[k].gap)]); if (pts.length < 2) return empty(pts.length ? "Сызық салу үшін кемінде екі аптаның бағаланған жұмысы керек." : "");
+    const mx = Math.max(2, ...pts.map(p => p[1])), H = 170, xs = i => 50 + i * (640 / (pts.length - 1)), ys = v => 20 + H - H * v / mx;
+    let svg = `<svg viewBox="0 0 720 220" class="rc-svg" role="img" aria-label="Өзін бағалау мен мұғалім бағасының орташа айырмасы">`;
+    for (let v = 0; v <= mx; v += mx > 4 ? 2 : 1) svg += `<line x1="44" x2="716" y1="${ys(v)}" y2="${ys(v)}" class="gl"/><text x="38" y="${ys(v) + 4}" class="ax" text-anchor="end">${v}</text>`;
+    svg += `<polyline points="${pts.map((p, i) => xs(i) + "," + ys(p[1])).join(" ")}" fill="none" stroke="${CH.bar}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p, i) => { svg += `<circle cx="${xs(i)}" cy="${ys(p[1])}" r="5" fill="${CH.bar}" stroke="#fff" stroke-width="2"/><circle cx="${xs(i)}" cy="${ys(p[1])}" r="16" fill="transparent" data-tip="<b>${fmtW(p[0])} аптасы</b><br>Орташа айырма: ${f1(p[1])} балл"/><text x="${xs(i)}" y="${20 + H + 22}" class="ax" text-anchor="middle">${fmtW(p[0])}</text>`; });
+    const lst = pts[pts.length - 1]; svg += `<text x="${xs(pts.length - 1)}" y="${ys(lst[1]) - 12}" class="lbl" text-anchor="end">${f1(lst[1])} балл</text>`;
+    return svg + `</svg>`; };
+  // 3) сауалнама — гантель
+  const chartSurvey = () => { if (!pre.length && !post.length) return empty("Сауалнама әлі толтырылған жоқ. «Баптау» бөлімінде кезеңді ашыңыз.");
+    const qm = (arr, i) => avg(arr.map(s => s.answers[i]).filter(Boolean)), X = v => 330 + (v - 1) / 4 * 340;
+    let svg = `<svg viewBox="0 0 720 ${SURVEY.length * 44 + 40}" class="rc-svg" role="img" aria-label="Сауалнама дейін және кейін">`;
+    [1,2,3,4,5].forEach(v => svg += `<line x1="${X(v)}" x2="${X(v)}" y1="8" y2="${SURVEY.length * 44 + 10}" class="gl"/><text x="${X(v)}" y="${SURVEY.length * 44 + 30}" class="ax" text-anchor="middle">${v}</text>`);
+    SURVEY.forEach((q, i) => { const y = 30 + i * 44, a = qm(pre, i), b = qm(post, i), short = q.length > 44 ? q.slice(0, 43) + "…" : q;
+      svg += `<text x="0" y="${y + 4}" class="ql">${i + 1}. ${esc(short)}</text>`;
+      if (a != null && b != null) svg += `<line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="#d8cfc4" stroke-width="4" stroke-linecap="round"/>`;
+      if (a != null) svg += `<circle cx="${X(a)}" cy="${y}" r="7" fill="${CH.pre}" stroke="#fff" stroke-width="2" data-tip="<b>${esc(q)}</b><br>Дейін: ${f1(a)}"/>`;
+      if (b != null) svg += `<circle cx="${X(b)}" cy="${y}" r="7" fill="${CH.post}" stroke="#fff" stroke-width="2" data-tip="<b>${esc(q)}</b><br>Кейін: ${f1(b)}${a != null ? ` (${b - a >= 0 ? "+" : ""}${f1(b - a)})` : ""}"/>`;
+      svg += `<text x="716" y="${y + 4}" class="lbl" text-anchor="end">${f1(a)} → ${f1(b)}</text>`; });
+    return svg + `</svg>`; };
+  // 4) қойылған мәтін үлесі — гистограмма
+  const chartPaste = () => { const P = W.filter(w => w.proc && (w.proc.typed + w.proc.pasted) > 0).map(w => pasteShare(w.proc)); if (!P.length) return empty();
+    const bins = Array(10).fill(0); P.forEach(v => bins[Math.min(9, Math.floor(v / 10))]++); const mx = Math.max(...bins), H = 160;
+    let svg = `<svg viewBox="0 0 720 220" class="rc-svg" role="img" aria-label="Жұмыстардағы қойылған мәтін үлесі">`;
+    bins.forEach((v, i) => { const x = 40 + i * 66, h = mx ? H * v / mx : 0;
+      if (v) svg += `<rect x="${x}" y="${20 + H - h}" width="60" height="${h}" rx="4" fill="${i >= 5 ? CH.r : CH.bar}" opacity="${i >= 5 ? 1 : .85}" data-tip="<b>${i * 10}–${i * 10 + 10}% қойылған</b><br>${v} жұмыс"/>`;
+      svg += `<text x="${x + 30}" y="${20 + H + 18}" class="ax" text-anchor="middle">${i * 10}%</text>`; });
+    svg += `<line x1="${40 + 5 * 66 - 3}" x2="${40 + 5 * 66 - 3}" y1="10" y2="${20 + H}" stroke="#16100e" stroke-dasharray="4 4"/><text x="${40 + 5 * 66 + 4}" y="22" class="lbl">50% — ауызша тексеру шегі</text>`;
+    return svg + `</svg>`; };
+  // 5) ауызша қорғау нәтижесі — бір жолақ
+  const flagged = W.filter(procFlag).length, oralNo = W.filter(w => procFlag(w) && !w.oralRes).length;
+  const oralBar = () => { const parts = [["ok", OR.filter(w => w.oralRes.v === "ok").length, CH.g], ["more", OR.filter(w => w.oralRes.v === "more").length, CH.y], ["no", OR.filter(w => w.oralRes.v === "no").length, CH.r]];
+    const tot = parts.reduce((s, p) => s + p[1], 0); if (!tot) return empty("Ауызша қорғау әлі өткізілмеген. Тексеру кезегіндегі «Ауызша қорғау» батырмасын басыңыз.");
+    return `<div class="rc-hbar">${parts.filter(p => p[1]).map(p => `<i style="flex:${p[1]};background:${p[2]}" data-tip="<b>${ORAL_V[p[0]][0]}</b><br>${p[1]} жұмыс (${pc(p[1], tot)}%)"></i>`).join("")}</div>
+      <div class="rc-legend">${parts.map(p => `<span><i style="background:${p[2]}"></i>${ORAL_V[p[0]][0]} <b>${p[1]}</b></span>`).join("")}</div>`; };
+  const legendDecl = `<div class="rc-legend">${["g","y","r"].map(c => `<span><i style="background:${CH[c]}"></i>${LIGHT[c].n} <b>${W.filter(w => w.light === c).length}</b></span>`).join("")}</div>`;
+  const cls = [...new Set(TD.students.map(s => s.cls))].sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b));
+  const rowsC = (RC.cls ? [RC.cls] : cls).map(c => { const ws = W.filter(w => w.cls === c), gs = ws.filter(w => w.status === "graded"), a = idx(pre.filter(s => s.cls === c)), b = idx(post.filter(s => s.cls === c));
+    const op = pc(ws.filter(w => w.light !== "g").length, ws.length), nr = pc(gs.filter(w => Math.abs(sum(w.self) - w.score) <= 1).length, gs.length);
+    const mini = v => v == null ? "–" : `<span class="rc-mini"><i style="width:${v}%"></i></span>${v}%`;
+    return `<tr><td><b>${esc(c)}</b></td><td class="n">${TD.students.filter(s => s.cls === c).length}</td><td class="n">${ws.length}</td><td>${mini(op)}</td><td>${mini(nr)}</td><td class="n">${f1(avg(gs.map(w => w.score)))}</td><td class="n">${a != null && b != null ? (b - a >= 0 ? "+" : "") + f1(b - a) : "–"}</td></tr>`; }).join("");
+
+  box.innerHTML = `<section class="rc" id="rc">
+    <div class="rc-top"><div><span class="rp-k">«АР ІЛІМІ» · НӘТИЖЕ ОРТАЛЫҒЫ</span><h2>Жобаның нәтижесі — нақты дерекпен</h2><p class="muted small">${CONFIG.school ? esc(CONFIG.school) + " · " : ""}жаңартылды: ${fmtD(Date.now())} · барлық көрсеткіш оқушылардың нақты жұмыстарынан автоматты есептеледі</p></div>
+      <div class="rc-f"><select id="rcC" aria-label="Сынып"><option value="">Барлық сынып</option>${cls.map(c => `<option ${RC.cls === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+        <select id="rcP" aria-label="Кезең"><option value="all">Барлық уақыт</option><option value="30" ${RC.per === "30" ? "selected" : ""}>Соңғы 30 күн</option><option value="7" ${RC.per === "7" ? "selected" : ""}>Соңғы 7 күн</option></select>
+        <button class="btn ghost sm" id="rcFs">Толық экран</button><button class="btn ghost sm" id="rcPr">Басып шығару</button></div></div>
+    <div class="rc-tiles">
+      ${tile(ST.length, "Оқушы", `${W.length} жұмыс тапсырылды`)}
+      ${tile(W.length ? pc(open, W.length) + "%" : "–", "ЖИ көмегі ашық жарияланды", `${open} жұмыста сары не қызыл түс`)}
+      ${tile(G.length ? pc(near, G.length) + "%" : "–", "Өзін дәл бағалады", "өз бағасы мұғалім бағасынан ±1 балл")}
+      ${tile(iPre != null || iPost != null ? `${f1(iPre)}<small>→</small>${f1(iPost)}` : "–", "Сауалнама индексі", iPre != null && iPost != null ? `өзгеріс ${iPost - iPre >= 0 ? "+" : ""}${f1(iPost - iPre)} · ${pre.length}/${post.length} оқушы` : "«дейін» → «кейін», 1–5 шкала")}
+      ${tile(OR.length ? `${ORok}<small>/${OR.length}</small>` : "–", "Ауызша қорғауда расталды", `${flagged} жұмысқа белгі шықты${oralNo ? ` · ${oralNo} әлі тексерілмеген` : ""}`)}
+      ${tile(msA ? fmtMin(msA) : "–", "Орташа жазу уақыты", "60 с-тан ұзақ үзіліссіз")}
+    </div>
+    <div class="rc-grid">
+      <article class="rc-card w2"><header><h3>Декларация түстері апта сайын</h3><p class="muted small">Сары мен қызылдың өсуі — бұзушылық емес, ашықтықтың белгісі.</p></header>${legendDecl}${chartWeeks()}</article>
+      <article class="rc-card"><header><h3>Бағалаудың әділдігі</h3><p class="muted small">Өзін бағалау мен мұғалім бағасының орташа айырмасы, балл. Төмендегені — жақсы.</p></header>${chartGap()}</article>
+      <article class="rc-card"><header><h3>Жазу процесі</h3><p class="muted small">Жұмыстағы дайын күйінде қойылған мәтін үлесі. Қызыл бағандар ауызша тексеруге ұсынылды.</p></header>${chartPaste()}</article>
+      <article class="rc-card w2"><header><h3>Сауалнама: «дейін» және «кейін»</h3><div class="rc-legend"><span><i style="background:${CH.pre}"></i>дейін · ${pre.length} оқушы</span><span><i style="background:${CH.post}"></i>кейін · ${post.length} оқушы</span></div></header>${chartSurvey()}</article>
+      <article class="rc-card"><header><h3>Ауызша қорғау</h3><p class="muted small">Қорғау қорытындысы: ауызша тексерілген жұмыстар.</p></header>${oralBar()}</article>
+      <article class="rc-card"><header><h3>Сыныптар бойынша</h3></header>${cls.length ? `<div class="tscroll"><table class="rc-t"><thead><tr><th>Сынып</th><th class="n">Оқушы</th><th class="n">Жұмыс</th><th>ЖИ ашық</th><th>Дәл бағалау</th><th class="n">Баға</th><th class="n">Сауалнама Δ</th></tr></thead><tbody>${rowsC}</tbody></table></div>` : empty()}</article>
+    </div>
+    <details class="rc-data"><summary>Деректер кестесі (апталар бойынша)</summary>${weeks.length ? `<table class="rc-t"><thead><tr><th>Апта</th><th class="n">Жұмыс</th><th class="n">Жасыл</th><th class="n">Сары</th><th class="n">Қызыл</th><th class="n">Орташа айырма</th></tr></thead><tbody>${weeks.map(k => `<tr><td>${fmtW(k)}</td><td class="n">${wk[k].n}</td><td class="n">${wk[k].g}</td><td class="n">${wk[k].y}</td><td class="n">${wk[k].r}</td><td class="n">${f1(avg(wk[k].gap))}</td></tr>`).join("")}</tbody></table>` : `<p class="muted small">Дерек жоқ.</p>`}</details>
+  </section>`;
+  $("#rcC").addEventListener("change", e => { RC.cls = e.target.value; tResults(box); });
+  $("#rcP").addEventListener("change", e => { RC.per = e.target.value; tResults(box); });
+  $("#rcFs").addEventListener("click", () => { const el = $("#rc"); if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen && el.requestFullscreen().catch(() => {}); });
+  $("#rcPr").addEventListener("click", () => { document.body.classList.add("print-rc"); window.print(); setTimeout(() => document.body.classList.remove("print-rc"), 500); });
+  tipBind($("#rc"));
+}
 
 /* ================= БЕТТЕР ================= */
 /* ================= 3D: HERO САХНАСЫ (three.js) ================= */
@@ -1426,7 +1884,7 @@ async function pWrite(arg){
   const dr = LS.get(draftKey, null);
   const st = { title: old?.title ?? dr?.title ?? task?.title ?? "", text: old?.text ?? dr?.text ?? "", light: old?.light ?? dr?.light ?? "", aiHow: old?.aiHow ?? dr?.aiHow ?? "",
     checks: old ? old.checks.split("").map(x=>x==="1") : dr?.checks ?? CHECKS.map(()=>false), oral: old?.oral ?? dr?.oral ?? false, self: old?.self ?? dr?.self ?? MAX.map(()=>0),
-    proc: { ...PROC0(), ...(old?.proc || dr?.proc || {}) } };
+    proc: { ...PROC0(), ...(old?.proc || dr?.proc || {}) }, rec: null };
   app.innerHTML = `<div class="page"><div class="wrap">
     <p><a href="#/kabinet">← Кабинетке оралу</a></p>
     <h1>${old?"Жұмысты өзгерту":task?esc(task.title):"Еркін жазба"}</h1>
@@ -1473,9 +1931,13 @@ async function pWrite(arg){
     if (!old) LS.set(draftKey, st);
   };
   // Жазу процесі: уақыт, терілген және қойылған таңбалар (тек негізгі мәтін өрісі)
-  const tx = $("#wx"); let prevLen = tx.value.length, last = 0;
+  const tx = $("#wx"); let prevLen = tx.value.length, last = 0, prevVal = tx.value; const clock = { last:0 };
+  // Жазу процесінің жазбасы: мұғалім кейін қайта ойната алады (оқушы да өз жұмысында көреді)
+  st.rec = dr?.rec && !old && dr.rec.ops && recFinal(dr.rec) === tx.value ? dr.rec : recNew(tx.value);
+  if (old && old.hasRec) api("my_rec", { token:token(), id:old.id }).then(r => { if (r.ok && r.rec && r.rec.ops && !st.rec.ops.length && recFinal(r.rec) === tx.value) st.rec = r.rec; });
   tx.addEventListener("input", e => {
     const now = Date.now(), len = tx.value.length, delta = len - prevLen; prevLen = len;
+    recPush(st.rec, clock, prevVal, tx.value, /^insertFrom(Paste|Drop)/.test(e.inputType || "") || delta > 60); prevVal = tx.value;
     if (last && now - last < 60000) st.proc.ms += now - last;
     last = now;
     if (delta <= 0) return;
@@ -1489,7 +1951,7 @@ async function pWrite(arg){
     const err = !st.text.trim() || st.text.trim().length < 20 ? "Мәтін тым қысқа." : !st.light ? "Бағдаршам түсін таңда." : (st.light !== "g" && st.aiHow.trim().length < 10) ? "ЖИ-ді қалай қолданғаныңды жаз." : !task && st.title.trim().length < 3 ? "Тақырыбын жаз." : "";
     if (err) { $("#we").textContent = err; return; }
     $("#wsend").disabled = true;
-    const r2 = await api("submit", { token:token(), id: old?.id, taskId: task?.id || "free", title: st.title.trim(), text: st.text, light: st.light, aiHow: st.aiHow, checks: st.checks, oral: st.oral, self: st.self, proc: st.proc });
+    const r2 = await api("submit", { token:token(), id: old?.id, taskId: task?.id || "free", title: st.title.trim(), text: st.text, light: st.light, aiHow: st.aiHow, checks: st.checks, oral: st.oral, self: st.self, proc: st.proc, rec: recPack(st.rec) });
     $("#wsend").disabled = false;
     if (!r2.ok) { $("#we").textContent = r2.error || "Қате"; return; }
     LS.del(draftKey); toast("Жұмыс тапсырылды. Рақмет, адал еңбек үшін!"); location.hash = "#/jumys/" + r2.id;
@@ -1511,11 +1973,13 @@ async function pWork(id){
         ${w.status!=="graded"?`<a class="btn ghost sm" style="margin-top:14px" href="#/jaz/edit-${esc(w.id)}">Өзгерту</a>`:""}</div>
       <div class="grid">
         <div class="card"><h3 style="margin-bottom:10px">Адалдық декларациясы</h3>
-          <dl class="kv"><dt>Бағдаршам</dt><dd><span class="dot ${w.light}"></span> ${LIGHT[w.light].n}: ${LIGHT[w.light].s}</dd>${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${chk} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайынмын":"Әзірге жоқ"}</dd>${procHTML(w.proc)}</dl></div>
+          <dl class="kv"><dt>Бағдаршам</dt><dd><span class="dot ${w.light}"></span> ${LIGHT[w.light].n}: ${LIGHT[w.light].s}</dd>${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${chk} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oralRes?ORAL_V[w.oralRes.v]?.[0]||"":w.oral?"Дайынмын":"Әзірге жоқ"}</dd>${procHTML(w.proc)}</dl>
+          ${w.hasRec?`<button class="btn ghost sm" style="margin-top:14px" id="myRp">▶ Жазу процесімді көру</button>`:""}</div>
         <div class="card"><h3 style="margin-bottom:10px">Бағалау</h3>${critBars(w.self, w.crit)}
           ${w.status==="graded" ? `${w.comment?`<div style="margin-top:14px;background:var(--sky);border-radius:12px;padding:14px"><b>Мұғалімнің пікірі</b><p>${esc(w.comment)}</p></div>`:""}${w.oralCall?`<p class="pill wait" style="margin-top:12px">Мұғалім жұмысыңды ауызша қорғауға шақырады</p>`:""}
           ${Math.abs(sum(w.self)-w.score)<=1?`<p class="small muted" style="margin-top:10px">Өзіңді дәл бағаладың: айырмасы 1 балдан аспайды.</p>`:""}` : `<p class="muted" style="margin-top:10px">Мұғалім әлі тексерген жоқ.</p>`}</div>
       </div></div></div></div>`;
+  $("#myRp")?.addEventListener("click", () => replayOpen(w, "student"));
 }
 
 async function pSurvey(){
@@ -1557,12 +2021,12 @@ function drawTeacher(){
   const wait = TD.works.filter(w=>w.status!=="graded").length;
   app.innerHTML = `<div class="page"><div class="wrap">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Мұғалім панелі</h1><div class="cta"><button class="btn ghost sm" id="tRe">Жаңарту</button><button class="btn ghost sm" id="tOut">Шығу</button></div></div>
-    <div class="tabs" id="tt">${[["queue",`Тексеру (${wait})`],["tasks","Тапсырмалар"],["exams","БЖБ / ТЖБ"],["students","Менің оқушыларым"],["stats","Статистика"],["settings","Баптау"]].map(([k,l])=>`<button data-t="${k}" class="${tTab===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="tabs" id="tt">${[["queue",`Тексеру (${wait})`],["tasks","Тапсырмалар"],["exams","БЖБ / ТЖБ"],["students","Менің оқушыларым"],["results","Нәтиже орталығы"],["stats","Статистика"],["settings","Баптау"]].map(([k,l])=>`<button data-t="${k}" class="${tTab===k?"on":""}">${l}</button>`).join("")}</div>
     <div id="tb"></div></div></div>`;
   $("#tt").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; tTab=b.dataset.t; xView=null; drawTeacher(); });
   $("#tRe").addEventListener("click", pTeacher);
   $("#tOut").addEventListener("click", () => { setTkey(null); location.hash="#/"; });
-  ({ queue:tQueue, tasks:tTasks, exams:tExams, students:tStudents, stats:tStats, settings:tSettings })[tTab]($("#tb"));
+  ({ queue:tQueue, tasks:tTasks, exams:tExams, students:tStudents, results:tResults, stats:tStats, settings:tSettings })[tTab]($("#tb"));
 }
 const classes = () => [...new Set(TD.students.map(s=>s.cls))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
 
@@ -1573,10 +2037,12 @@ function tQueue(box){
     <select id="fs" aria-label="Күйі"><option value="new">Тексерілмеген</option><option value="graded">Бағаланған</option><option value="all">Барлығы</option><option value="flag">Ауызша тексеру ұсынылғандар</option></select>
     <select id="fc" aria-label="Сынып"><option value="">Барлық сынып</option>${classes().map(c=>`<option>${esc(c)}</option>`).join("")}</select>
     <select id="fl" aria-label="Бағдаршам"><option value="">Барлық түс</option>${["g","y","r"].map(k=>`<option value="${k}">${LIGHT[k].n}</option>`).join("")}</select></div>
-    ${list.length ? list.map(w => { const crit = w.crit || w.self; return `<article class="wk" data-id="${esc(w.id)}"><header><h3>${esc(w.title||"Еркін жазба")}</h3><span class="pill">${esc(w.name)} · ${esc(w.cls)}</span><span class="pill"><span class="dot ${w.light}"></span>${LIGHT[w.light].n}</span>${statusPill(w)}${procFlag(w)?`<span class="pill bad">Ауызша тексеру</span>`:""}<span class="small muted">${fmtD(w.at)}</span></header>
+    ${list.length ? list.map(w => { const crit = w.crit || w.self; return `<article class="wk" data-id="${esc(w.id)}"><header><h3>${esc(w.title||"Еркін жазба")}</h3><span class="pill">${esc(w.name)} · ${esc(w.cls)}</span><span class="pill"><span class="dot ${w.light}"></span>${LIGHT[w.light].n}</span>${statusPill(w)}${procFlag(w)?`<span class="pill bad">Ауызша тексеру</span>`:""}${oralPill(w)}<span class="small muted">${fmtD(w.at)}</span></header>
       <div class="body"><div><div class="txt">${esc(w.text)}</div>
         <dl class="kv" style="margin-top:12px">${w.aiHow?`<dt>ЖИ қолдануы</dt><dd style="font-weight:600">${esc(w.aiHow)}</dd>`:""}<dt>Чек-парақ</dt><dd>${w.checks.split("").filter(x=>x==="1").length} / 6</dd><dt>Ауызша қорғау</dt><dd>${w.oral?"Дайын":"Жоқ"}</dd><dt>Өзін бағалауы</dt><dd>${sum(w.self)} / 10</dd><dt>Сөз саны</dt><dd>${words(w.text)}</dd>${procHTML(w.proc)}</dl>
-        ${procFlag(w)?`<p class="pill bad" style="margin-top:10px;white-space:normal">Мәтіннің көп бөлігі дайын күйінде қойылған немесе тым жылдам жазылған. Ауызша тексеру ұсынылады.</p>`:""}</div>
+        ${procFlag(w)?`<p class="pill bad" style="margin-top:10px;white-space:normal">Мәтіннің көп бөлігі дайын күйінде қойылған немесе тым жылдам жазылған. Ауызша тексеру ұсынылады.</p>`:""}
+        <div class="wk-acts"><button type="button" class="btn ghost sm" data-rp ${w.hasRec?"":"disabled title='Бұл жұмыстың жазбасы жоқ'"}>▶ Жазу процесін көру</button><button type="button" class="btn ${procFlag(w)&&!w.oralRes?"":"ghost "}sm" data-oc>Ауызша қорғау</button></div>
+        ${w.oralRes?`<p class="small muted" style="margin-top:8px">Ауызша қорғау: <b>${ORAL_V[w.oralRes.v]?.[0]||""}</b> · ${fmtD(w.oralRes.at)}${w.oralRes.note?` — ${esc(w.oralRes.note)}`:""}</p>`:""}</div>
       <div><h3 style="font-size:16px;margin-bottom:8px">Баға ${w.crit?"":"<span class='small muted'>(оқушының өз бағасы қойылған, өзгертіңіз)</span>"}</h3>
         ${CRIT.map((c,i)=>`<div class="gradeRow"><span>${c[0]} <span class="small muted">(өзі: ${w.self[i]})</span></span><select data-g="${i}" aria-label="${c[0]}">${Array.from({length:c[1]+1},(_,v)=>`<option ${v===+crit[i]?"selected":""}>${v}</option>`).join("")}</select></div>`).join("")}
         <p style="margin:8px 0"><b>Барлығы: <span class="gsum">${sum(crit)}</span> / 10</b></p>
@@ -1586,6 +2052,8 @@ function tQueue(box){
   $("#fs").value = f.st; $("#fc").value = f.cls; $("#fl").value = f.light;
   ["fs","fc","fl"].forEach(id => $("#"+id).addEventListener("change", () => { LS.set(K+"tq", { st:$("#fs").value, cls:$("#fc").value, light:$("#fl").value }); tQueue(box); }));
   box.addEventListener("change", e => { const a = e.target.closest(".wk"); if (a && e.target.matches("select[data-g]")) $(".gsum", a).textContent = sum($$("select[data-g]", a).map(s=>+s.value)); });
+  box.onclick = e => { const b = e.target.closest("[data-rp],[data-oc]"); if (!b) return; const w = TD.works.find(x => x.id === b.closest(".wk").dataset.id); if (!w) return;
+    if (b.hasAttribute("data-rp")) replayOpen(w, "teacher"); else oralOpen(w); };
   $$(".gsave", box).forEach(b => b.addEventListener("click", async () => {
     const a = b.closest(".wk"); b.disabled = true;
     const r = await api("t_grade", { tkey:tkey(), id:a.dataset.id, crit:$$("select[data-g]", a).map(s=>+s.value), comment:$(".gc", a).value, oralCall:$(".go", a).checked });
