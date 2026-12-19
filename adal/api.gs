@@ -6,7 +6,7 @@
 const MAX = [3, 2, 2, 2, 1]; // бағалау критерийлерінің ең жоғары балы (барлығы 10)
 const SH = {
   students: ['id', 'token', 'name', 'cls', 'grade', 'pinHash', 'created', 'login', 'subj'],
-  works: ['id', 'sid', 'name', 'cls', 'taskId', 'title', 'text', 'light', 'aiHow', 'checks', 'oral', 'self', 'crit', 'score', 'comment', 'oralCall', 'status', 'at', 'gradedAt', 'proc'],
+  works: ['id', 'sid', 'name', 'cls', 'taskId', 'title', 'text', 'light', 'aiHow', 'checks', 'oral', 'self', 'crit', 'score', 'comment', 'oralCall', 'status', 'at', 'gradedAt', 'proc', 'rec', 'oralRes'],
   tasks: ['id', 'title', 'kind', 'grade', 'letter', 'due', 'note', 'created'],
   survey: ['sid', 'cls', 'phase', 'answers', 'at'],
   quiz: ['sid', 'cls', 'qid', 'choice', 'ok', 'at'],
@@ -76,7 +76,7 @@ function doPost(e) {
   try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return out({ ok: false, error: 'BAD_JSON' }); }
   const lock = LockService.getScriptLock();
   try {
-    if (!/^(me|login|t_login|t_data|t_live|tasks)$/.test(d.action)) lock.waitLock(20000);
+    if (!/^(me|login|t_login|t_data|t_live|tasks|my_rec|t_rec)$/.test(d.action)) lock.waitLock(20000);
     return out(handle_(d));
   } catch (err) {
     return out({ ok: false, error: String(err) });
@@ -119,7 +119,8 @@ function taskOut_(t) { return { id: t.id, title: t.title, kind: t.kind, grade: +
 function workOut_(w) {
   return { id: w.id, sid: w.sid, name: w.name, cls: w.cls, taskId: w.taskId, title: w.title, text: w.text, light: w.light, aiHow: w.aiHow,
     checks: String(w.checks), oral: !!+w.oral, self: String(w.self).split(',').map(Number), crit: w.crit === '' ? null : String(w.crit).split(',').map(Number),
-    score: w.score === '' ? null : +w.score, proc: parseProc_(w.proc), comment: w.comment, oralCall: !!+w.oralCall, status: w.status, at: ts_(w.at), gradedAt: ts_(w.gradedAt) };
+    score: w.score === '' ? null : +w.score, proc: parseProc_(w.proc), comment: w.comment, oralCall: !!+w.oralCall, status: w.status, at: ts_(w.at), gradedAt: ts_(w.gradedAt),
+    hasRec: !!w.rec && w.rec.charAt(0) === '{', oralRes: json_(w.oralRes, null) };
 }
 
 /* ---------- БЖБ / ТЖБ ---------- */
@@ -272,6 +273,28 @@ function cleanProc_(p) {
   return JSON.stringify({ ms: n(p.ms, 36e6), typed: n(p.typed, 1e6), pasted: n(p.pasted, 1e6), pastes: n(p.pastes, 1e4), maxPaste: n(p.maxPaste, 1e6) });
 }
 
+// Жазу процесінің жазбасы (қайта ойнату үшін): мәтіннің өзгерістер тізімі. Тек осы жұмыстың мәтіні сақталады.
+function cleanRec_(r, text) {
+  try {
+    if (!r || typeof r !== 'object' || !Array.isArray(r.ops)) return '';
+    const ops = r.ops.slice(0, 20000).filter(o => Array.isArray(o) && o.length >= 4).map(o => [
+      Math.max(0, Math.min(600, Math.round(+o[0] || 0))), Math.max(0, Math.round(+o[1] || 0)), Math.max(0, Math.round(+o[2] || 0)),
+      String(o[3] == null ? '' : o[3]).slice(0, 9000), Math.max(0, Math.min(36000, Math.round(+o[4] || 0))), o[5] ? 1 : 0]);
+    const out = JSON.stringify({ v: 1, base: String(r.base || '').slice(0, 9000), ops: ops });
+    if (out.length > 49000) return '';
+    // жазба соңғы мәтінмен сәйкес келуі керек
+    let t = String(r.base || '');
+    ops.forEach(o => { t = t.slice(0, o[1]) + o[3] + t.slice(o[1] + o[2]); });
+    return t.replace(/\r/g, '').trim() === String(text).replace(/\r/g, '').trim() ? out : '';
+  } catch (e) { return ''; }
+}
+function cleanOral_(o) {
+  o = o || {};
+  const v = /^(ok|more|no)$/.test(o.v) ? o.v : 'more';
+  return JSON.stringify({ v: v, m: (Array.isArray(o.m) ? o.m : []).slice(0, 8).map(x => Math.max(-1, Math.min(2, Math.round(+x)))),
+    q: (Array.isArray(o.q) ? o.q : []).slice(0, 8).map(x => clean(x, 400)), note: clean(o.note, 800), ms: Math.max(0, Math.min(36e5, Math.round(+o.ms || 0))), at: Date.now() });
+}
+
 function handle_(d) {
   switch (d.action) {
     case 'register': return { ok: false, error: 'Логин мен парольді мұғалім береді.' };
@@ -346,7 +369,7 @@ function handle_(d) {
       if (old && old.status === 'graded') return { ok: false, error: 'Мұғалім бағалап қойған, өзгертуге болмайды.' };
       const checks = (Array.isArray(d.checks) ? d.checks : []).slice(0, 6).map(x => x ? '1' : '0').join('').padEnd(6, '0');
       const row = [old ? old.id : 'w' + Date.now() + Math.floor(Math.random() * 1000), st.id, st.name, st.cls, clean(d.taskId, 40), clean(d.title, 160), text,
-        d.light, d.light === 'g' ? '' : clean(d.aiHow, 1500), "'" + checks, d.oral ? 1 : 0, nums_(d.self, MAX).join(','), '', '', '', 0, 'new', new Date(), '', cleanProc_(d.proc)];
+        d.light, d.light === 'g' ? '' : clean(d.aiHow, 1500), "'" + checks, d.oral ? 1 : 0, nums_(d.self, MAX).join(','), '', '', '', 0, 'new', new Date(), '', cleanProc_(d.proc), cleanRec_(d.rec, String(d.text == null ? '' : d.text).trim().slice(0, 8000)), old ? old.oralRes : ''];
       const sh = sheet_('works');
       if (old) sh.getRange(old._row, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
       return { ok: true, id: row[0] };
@@ -535,6 +558,22 @@ function handle_(d) {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
       const old = rows_('tasks').find(x => x.id === d.id); if (old) sheet_('tasks').deleteRow(old._row);
       return { ok: true };
+    }
+    case 'my_rec': {
+      const st = student_(d.token); if (!st) return { ok: false, error: 'AUTH' };
+      const w = rows_('works').find(x => x.id === d.id && x.sid === st.id); if (!w) return { ok: false, error: 'Жұмыс табылмады.' };
+      return { ok: true, rec: json_(w.rec, null) };
+    }
+    case 't_rec': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const w = rows_('works').find(x => x.id === d.id); if (!w) return { ok: false, error: 'Жұмыс табылмады.' };
+      return { ok: true, rec: json_(w.rec, null) };
+    }
+    case 't_oral': {
+      if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
+      const w = rows_('works').find(x => x.id === d.id); if (!w) return { ok: false, error: 'Жұмыс табылмады.' };
+      const v = cleanOral_(d.res); setCell_('works', w, 'oralRes', v);
+      return { ok: true, oralRes: JSON.parse(v) };
     }
     case 't_phase': {
       if (!isTeacher_(d.tkey)) return { ok: false, error: 'AUTH' };
