@@ -7,22 +7,21 @@
 <meta name="description" content="Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыру платформасы: ЖИ-бағдаршам, ашық баға, әдеби кейстер, оқушы және мұғалім панелі.">
 <meta name="theme-color" content="#1a070c">
 <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;700;800;900&family=Onest:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="joba/fonts/geologica-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="joba/fonts/fonts.css">
 <style>
 /* VOICE   мәдени-әдеби бренд: салмақты, мәртебелі, заманауи
    IDEA    «Шаңырақтан түскен адалдық жарығы»: алтын шаңырақтан ЖИ-бағдаршамның үш шамы түседі
-   PICTURE three.js: алтын шаңырақ + үш шыны шам; фонда 3D қошқар мүйіз оюлары қалқиды
+   PICTURE жазу процесінің тірі демосы + 2D ЖИ-бағдаршам; сыртқы кітапханасыз, барлық ресурс сайттың өзінде
    COLOUR  гимназия эмблемасынан: күрең #6e1022, алтын #e2a63b, жылы ақ, қою қара; жасыл/сары/қызыл тек бағдаршамда
-   TYPE    Montserrat Alternates (кең гротеск, тақырып) + Onest (мәтін) + Cormorant Garamond курсив (әдеби дәйексөз)
+   TYPE    Geologica (тақырып) + Onest (мәтін) + Cormorant Garamond курсив (әдеби дәйексөз)
    LAYOUT  күрең hero, алтын «құндылықтар» жолағы, ою өрнек бөлгіштер, қатты жиекті 3D карточкалар */
 :root{
-  --night:#14070b; --night2:#1f0a10; --night3:#2b0d15;
-  --ink:#140f0d; --ink2:#2c2420; --paper:#faf8f4; --mist:#f3efe8; --mist2:#ebe5db; --line:#e2dbcf; --muted:#6b6058;
-  --maroon:#6e1022; --maroon2:#4a0916; --gold:#e2a63b; --gold2:#f3cf7a;
-  --g:#1fb45a; --y:#f5a524; --r:#ec4436;
-  --head:"Montserrat Alternates","Onest",system-ui,sans-serif; --body:"Onest",system-ui,sans-serif; --serif:"Cormorant Garamond",Georgia,serif;
+  --night:#0b0709; --night2:#140b0e; --night3:#1d0f14;
+  --ink:#16100e; --ink2:#3b302b; --paper:#f8f4ec; --mist:#f1ebe0; --mist2:#e9e1d2; --line:#ded4c3; --muted:#6b5f57;
+  --maroon:#7a1428; --maroon2:#5a0717; --gold:#e3a83f; --gold2:#f4d58d; --hair:rgb(243 236 224/.14);
+  --g:#1fb45a; --y:#f2c40f; --r:#ec4436;
+  --head:"Geologica","Onest",system-ui,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,monospace; --body:"Onest",system-ui,sans-serif; --serif:"Cormorant Garamond",Georgia,serif;
   --sh:0 1px 2px rgba(20,15,13,.05),0 10px 30px -18px rgba(74,9,22,.25);
   --sh2:0 2px 4px rgba(20,15,13,.06),0 30px 60px -28px rgba(74,9,22,.45);
   --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='40' viewBox='0 0 72 40'%3E%3Cg fill='none' stroke='%23e2a63b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M36 38V22c0-9 9-14 15-9 5 4 2 11-3 10-4-1-3-6 0-6M36 22c0-9-9-14-15-9-5 4-2 11 3 10 4-1 3-6 0-6'/%3E%3Cpath d='M0 38h72' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
@@ -32,7 +31,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;font-feature-settings:"cv11","ss01"}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
-h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+h1,h2,h3{font-family:var(--head);line-height:1.06;letter-spacing:-.025em;text-wrap:balance;font-weight:800}
 ::selection{background:var(--gold2);color:var(--ink)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
@@ -40,9 +39,10 @@ h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.02em;text-wra
 
 /* Жоғарғы жолақ */
 .demo-bar{background:var(--gold);color:#1c1200;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
-.top{position:sticky;top:0;z-index:30;background:rgba(20,7,11,.84);backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);color:#fff;border-bottom:1px solid rgba(226,166,59,.18)}
+.top{position:sticky;top:0;z-index:30;background:rgba(11,7,9,.95);backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);color:#fff;border-bottom:1px solid rgba(226,166,59,.18)}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:12px;color:#f3ece0;text-decoration:none;font-family:var(--head);font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.logo img{width:30px;height:auto;flex:none}
 .logo i{display:grid;gap:3px;background:linear-gradient(#3a0d18,#14070b);border:1px solid rgba(226,166,59,.45);padding:5px 6px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.4)}
 .logo i b{width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px currentColor}
 .logo small{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:14px;color:var(--gold2);letter-spacing:0;text-transform:none;margin-top:-1px}
@@ -60,8 +60,8 @@ h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.02em;text-wra
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;padding:12px 22px;font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:.005em;cursor:pointer;text-decoration:none;min-height:46px;background:var(--ink);color:#fff;transition:transform .18s,box-shadow .2s,background .2s;box-shadow:0 10px 22px -14px rgba(20,15,13,.8)}
 .btn:hover{background:var(--maroon);transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
-.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1700;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px -12px rgba(226,166,59,.85)}
-.btn.gold:hover{background:linear-gradient(180deg,#ffe0a0,var(--gold2))}
+.btn.gold{background:var(--gold);color:#1c1006;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px -16px rgba(90,7,23,.6)}
+.btn.gold:hover{background:#ecb653}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink2)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--maroon);background:var(--mist);color:var(--maroon)}
 .btn.light{background:rgba(255,255,255,.04);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(243,207,122,.55)}
@@ -76,7 +76,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.02em;text-wra
 .pill.wait{background:#fff3dc;color:#7a4b00}
 .pill.bad{background:#fde7e4;color:#9e2418}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.dot.g{background:var(--g);box-shadow:0 0 0 3px rgba(31,180,90,.15)}.dot.y{background:var(--y);box-shadow:0 0 0 3px rgba(245,165,36,.18)}.dot.r{background:var(--r);box-shadow:0 0 0 3px rgba(236,68,54,.15)}
+.dot.g{background:var(--g);box-shadow:0 0 0 3px rgba(31,180,90,.15)}.dot.y{background:var(--y);box-shadow:0 0 0 3px rgba(242,196,15,.18)}.dot.r{background:var(--r);box-shadow:0 0 0 3px rgba(236,68,54,.15)}
 .muted{color:var(--muted)}
 .small{font-size:13.5px}
 .grid{display:grid;gap:16px}
@@ -118,54 +118,81 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tilt:hover{box-shadow:var(--sh2)}
 .tilt>*{transform:translateZ(18px)}
 
-/* ========== HERO: 3D шаңырақ пен бағдаршам ========== */
-.hero{--lc:31,211,106;position:relative;overflow:hidden;color:#fff;isolation:isolate;background:radial-gradient(40% 50% at 72% 46%,rgba(var(--lc),.16),transparent 70%),radial-gradient(60% 70% at 0% 0%,rgba(110,16,34,.85),transparent 65%),radial-gradient(50% 60% at 100% 100%,rgba(226,166,59,.16),transparent 60%),linear-gradient(180deg,#1f0a10 0%,#12060a 100%);transition:background .6s}
-.hcv{position:absolute;inset:0;z-index:0;display:block;cursor:grab}
-.hero>.wrap,.hero .hstats{position:relative;z-index:1}
-.hero>.wrap{pointer-events:none}
-.hero>.wrap>div:first-child,.legend,.caption{pointer-events:auto}
-.bgcv{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
-main,footer{position:relative;z-index:1}
-.rv{opacity:0;transform:perspective(1000px) rotateX(16deg) translateY(44px) scale(.97);transform-origin:50% 100%;transition:opacity .8s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.hero::before{content:"";position:absolute;inset:-12px;z-index:-1;background:linear-gradient(90deg,rgba(20,7,11,.96) 0%,rgba(20,7,11,.82) 50%,rgba(20,7,11,.7) 100%),linear-gradient(180deg,rgba(20,7,11,.2) 0%,rgba(20,7,11,.95) 100%),url("assets/school.webp") center 40%/cover no-repeat;filter:blur(2px) sepia(.5) hue-rotate(-25deg) saturate(1.3);opacity:.9}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--orn) 0 0/72px 40px;opacity:.06;-webkit-mask:linear-gradient(90deg,#000 0%,transparent 55%);mask:linear-gradient(90deg,#000 0%,transparent 55%);pointer-events:none}
-.hero>.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(88svh,780px);padding-top:56px;padding-bottom:56px}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,207,122,.4);border-radius:99px;padding:6px 14px 6px 8px;font-size:13.5px;color:#e9dccf;margin-bottom:26px;background:rgba(20,7,11,.4);backdrop-filter:blur(6px)}
-.hero .eyebrow b{background:var(--gold);color:#2a1700;border-radius:99px;padding:2px 9px;font-size:12px}
-.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:900;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#f3cf7a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))}
-.hero h1 span{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-stretch:normal;text-transform:none;font-size:.42em;letter-spacing:0;margin-top:14px;line-height:1.05;color:var(--gold2);-webkit-text-fill-color:var(--gold2)}
-.hero .lead{color:#d6cbc4;margin:26px 0 32px;font-size:18px;max-width:54ch}
+/* ========== HERO: лендингпен бір тіл — қою фон, күрең жарық, тірі демо ========== */
+.hero{position:relative;overflow:hidden;color:#f3ece0;isolation:isolate;background:radial-gradient(52% 62% at 76% 42%,rgba(122,20,40,.55),transparent 70%),radial-gradient(40% 50% at 8% 0%,rgba(122,20,40,.28),transparent 70%),var(--night)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgb(243 236 224/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(243 236 224/.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(70% 80% at 70% 40%,#000,transparent 75%);mask:radial-gradient(70% 80% at 70% 40%,#000,transparent 75%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;z-index:-1;background:linear-gradient(transparent,rgba(11,7,9,.9))}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;min-height:min(86svh,760px);padding-top:64px;padding-bottom:64px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(244,213,141,.3);border-radius:99px;padding:7px 14px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f4d58d;margin-bottom:28px;background:rgba(11,7,9,.4)}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(227,168,63,.2),0 0 12px var(--gold)}
+.hero h1{font-size:clamp(52px,7.6vw,112px);font-weight:900;line-height:.92;letter-spacing:-.045em;color:#f3ece0}
+.hero h1 span{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:.4em;letter-spacing:0;margin-top:16px;line-height:1.05;color:var(--gold2)}
+.hero .lead{color:#c9bcab;margin:28px 0 34px;font-size:18.5px;line-height:1.65;max-width:50ch}
+.hero .lead b{color:#f3ece0;font-weight:600}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .who{margin-top:38px;display:flex;align-items:center;gap:14px;color:#b9aaa1;font-size:14.5px;border-top:1px solid rgba(243,207,122,.18);padding-top:20px;max-width:560px}
-.hero .who b{color:#fff;font-weight:600;display:block}
-.stage{position:relative;height:min(72svh,640px);min-height:440px}
-.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
-.stage canvas:active{cursor:grabbing}
-.legend{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(20,7,11,.72);backdrop-filter:blur(10px);border:1px solid rgba(243,207,122,.25);padding:6px;border-radius:99px;z-index:2}
-.legend button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#cbbfb8;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;min-height:40px}
-.legend button.on{background:rgba(243,207,122,.16);color:#fff}
-.caption{position:absolute;right:0;top:50%;transform:translateY(-60%);max-width:250px;background:rgba(20,7,11,.78);backdrop-filter:blur(10px);border:1px solid rgba(243,207,122,.22);border-radius:16px;padding:14px 16px;font-size:14px;color:#e0d4cc;z-index:2;transition:opacity .3s}
-.caption b{display:flex;align-items:center;gap:8px;color:#fff;font-family:var(--head);font-size:15px;margin-bottom:4px}
-.lamps{display:none}
-.stage.nogl .lamps{display:grid;gap:14px;position:absolute;inset:14% 36%;background:linear-gradient(#3a0d18,#14070b);border:2px solid var(--gold);border-radius:99px;padding:20px;place-items:center;box-shadow:0 40px 80px -30px #000}
-.stage.nogl .lamps i{width:72%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.25}
-.stage.nogl .lamps i.on{opacity:1;box-shadow:0 0 40px var(--c)}
-.hstats{border-top:1px solid rgba(243,207,122,.18);background:rgba(20,7,11,.55);backdrop-filter:blur(6px)}
+.hero .who{margin-top:40px;display:flex;align-items:center;gap:14px;color:#a99b8c;font-size:14.5px;border-top:1px solid var(--hair);padding-top:22px;max-width:560px}
+.hero .who b{color:#f3ece0;font-weight:600;display:block}
+.hdemo{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hdemo .wd{transform:perspective(1600px) rotateY(-4deg) rotateX(2deg);transition:transform .8s cubic-bezier(.2,.75,.15,1)}
+.hdemo:hover .wd{transform:none}
+.decl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;border:1px solid var(--hair);border-radius:18px;padding:14px 16px;background:rgba(20,11,14,.6)}
+.decl .k{font:500 11px/1.2 var(--mono);letter-spacing:.14em;color:#8f8275;text-transform:uppercase;grid-column:1/-1}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.legend button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:rgba(255,255,255,.04);color:#c9bcab;font-weight:600;font-size:14px;padding:7px 13px;border-radius:99px;cursor:pointer;white-space:nowrap;min-height:40px}
+.legend button[aria-pressed=true]{background:rgba(244,213,141,.12);border-color:rgba(244,213,141,.35);color:#fff}
+.caption{font-size:14px;line-height:1.5;color:#c9bcab;min-height:3em}
+.caption b{color:#f3ece0;font-weight:600}
+.hstats{border-top:1px solid var(--hair);background:rgba(11,7,9,.5)}
 .hstats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.hstats .wrap>div{padding:24px 0;border-right:1px solid rgba(243,207,122,.14);padding-left:24px}
+.hstats .wrap>div{padding:26px 0 26px 24px;border-right:1px solid var(--hair)}
 .hstats .wrap>div:first-child{padding-left:0}
 .hstats .wrap>div:last-child{border-right:0}
-.hstats b{display:block;font-family:var(--head);font-size:clamp(28px,3.4vw,42px);font-weight:800;color:var(--gold2);letter-spacing:0;line-height:1.1}
-.hstats span{color:#b9aaa1;font-size:14px}
-@media(max-width:900px){.hero>.wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:36px}.stage{height:460px;min-height:0;order:2}.caption{display:none}.hstats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats .wrap>div:nth-child(2){border-right:0}.hstats .wrap>div:nth-child(3){padding-left:0}.hstats .wrap>div{border-bottom:1px solid rgba(243,207,122,.14)}}
-@media(max-width:520px){.legend button{padding:8px 10px;font-size:13px}.stage{height:420px}.hero h1{}}
+.hstats b{display:block;font-family:var(--head);font-size:clamp(30px,3.4vw,44px);font-weight:800;color:#f3ece0;letter-spacing:-.03em;line-height:1.1}
+.hstats span{color:#a99b8c;font-size:14px}
+@media(max-width:980px){.hero>.wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:40px;gap:40px}.hdemo .wd{transform:none}.hstats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats .wrap>div:nth-child(2){border-right:0}.hstats .wrap>div:nth-child(3){padding-left:0}.hstats .wrap>div{border-bottom:1px solid var(--hair)}}
+@media(max-width:520px){.legend button{padding:7px 10px;font-size:13px}.decl{grid-template-columns:minmax(0,1fr)}.hero .eyebrow{font-size:10px;letter-spacing:.08em}}
+
+/* Жазу процесі демосы (joba/ar.css-тен, порталға бейімделген) */
+.wd{position:relative;border-radius:22px;background:linear-gradient(180deg,#1a0f13,#100a0c);border:1px solid var(--hair);box-shadow:0 40px 80px -40px rgb(0 0 0/.8),inset 0 1px 0 rgb(255 255 255/.04);color:#f3ece0;overflow:hidden}
+.wd-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--hair);font-size:13px;color:#c9bcab}
+.wd-top i{width:9px;height:9px;border-radius:50%;background:#3a2c30}
+.wd-top b{margin-left:6px;font-weight:500;color:#f3ece0}
+.wd-top .rec{margin-left:auto;display:flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.12em;color:#c9bcab}
+.wd-top .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#f0563f;animation:wdBlink 1.2s infinite}
+@keyframes wdBlink{50%{opacity:.25}}
+.wd-body{display:grid;grid-template-columns:1.35fr 1fr;min-height:300px}
+.wd-text{padding:22px 24px;font-family:var(--serif);font-size:20px;line-height:1.55;color:#efe6d8;border-right:1px solid var(--hair);min-height:280px}
+.wd-text .t,.wd-text .p{white-space:pre-wrap}
+.wd-text .p{background:linear-gradient(transparent 8%,rgb(227 168 63/.26) 8%,rgb(227 168 63/.26) 92%,transparent 92%);color:#fff3d6}
+.wd-text .caret{display:inline-block;width:2px;height:1.05em;background:var(--gold);vertical-align:-.15em;margin-left:1px;animation:wdBlink 1s steps(1) infinite}
+.wd-side{padding:20px;display:flex;flex-direction:column;gap:14px}
+.wd-m{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--hair);padding-bottom:11px}
+.wd-m span{font-size:13px;color:#c9bcab}
+.wd-m b{font:500 21px var(--mono);font-variant-numeric:tabular-nums;color:#f3ece0}
+.wd-m.p b{color:var(--gold2)}
+.wd-bar{height:10px;border-radius:99px;background:rgb(255 255 255/.06);display:flex;overflow:hidden;gap:2px}
+.wd-bar i{display:block;height:100%;transition:width .5s}
+.wd-bar .bt{background:#35c97f}.wd-bar .bp{background:var(--gold)}
+.wd-leg{display:flex;gap:16px;font-size:12px;color:#c9bcab}
+.wd-leg span{display:flex;align-items:center;gap:6px}
+.wd-leg span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.wd .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
+.wd-flag{margin-top:auto;border-radius:14px;padding:12px 14px;background:rgb(240 86 63/.1);border:1px solid rgb(240 86 63/.45);opacity:0;transform:translateY(10px);transition:.5s}
+.wd-flag.on{opacity:1;transform:none}
+.wd-flag b{display:flex;align-items:center;gap:9px;font-size:14.5px;color:#ffd9d2}
+.wd-flag p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#c9bcab}
+.wd .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.wd-body{grid-template-columns:minmax(0,1fr)}.wd-text{border-right:0;border-bottom:1px solid var(--hair);font-size:18.5px;min-height:230px}}
+.bgcv{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+main,footer{position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.15,1)}
+.rv.in{opacity:1;transform:none}
 
 /* Құндылықтар жолағы */
-.marq{background:var(--gold);color:#2a1700;overflow:hidden;border-block:1px solid #b9821f;position:relative;z-index:1}
+.marq{background:var(--night2);color:var(--gold2);overflow:hidden;border-block:1px solid var(--hair);position:relative;z-index:1}
 .marq div{display:flex;width:max-content;animation:marq 38s linear infinite}
 .marq span{font-family:var(--head);font-weight:800;font-size:clamp(18px,2.2vw,26px);text-transform:uppercase;letter-spacing:.04em;padding:14px 0;white-space:nowrap;display:flex;align-items:center}
-.marq span::after{content:"";width:46px;height:24px;margin:0 22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M36 38V22c0-9 9-14 15-9 5 4 2 11-3 10-4-1-3-6 0-6M36 22c0-9-9-14-15-9-5 4-2 11 3 10 4-1 3-6 0-6' fill='none' stroke='%236e1022' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.marq span::after{content:"";width:46px;height:24px;margin:0 22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M36 38V22c0-9 9-14 15-9 5 4 2 11-3 10-4-1-3-6 0-6M36 22c0-9-9-14-15-9-5 4-2 11 3 10 4-1 3-6 0-6' fill='none' stroke='%23e3a83f' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes marq{to{transform:translateX(-50%)}}
 .ornline{height:40px;background:var(--orn) center/72px 40px repeat-x;opacity:.55}
 
@@ -173,7 +200,7 @@ main,footer{position:relative;z-index:1}
 .gym .gymg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
 .photo{position:relative;border-radius:22px}
 .photo picture,.photo img{display:block;width:100%;height:auto;border-radius:22px}
-.photo img{aspect-ratio:4/3;object-fit:cover;box-shadow:14px 14px 0 var(--maroon),0 40px 60px -30px rgba(20,15,13,.6)}
+.photo img{aspect-ratio:4/3;object-fit:cover;box-shadow:0 40px 70px -34px rgba(22,16,14,.55)}
 .photo .emb{position:absolute;right:-22px;bottom:-36px;width:120px;filter:drop-shadow(0 16px 22px rgba(11,13,18,.38));transform:translateZ(56px)}
 .emb svg,.emb-sm svg,.femb svg{display:block;width:100%;height:auto}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}
@@ -198,8 +225,8 @@ footer .femb{width:30px;flex:none}
 .how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
 .how .sticky{position:sticky;top:110px}
 .steps{display:grid;gap:14px;perspective:1200px}
-.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s,box-shadow .25s}
-.step:hover{box-shadow:10px 10px 0 var(--maroon)}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(22,16,14,.05),0 24px 48px -30px rgba(90,7,23,.35);transition:transform .25s,box-shadow .25s,border-color .25s}
+.step:hover{border-color:rgba(122,20,40,.35);transform:translateY(-2px)}
 .step .ic{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8c1a30,var(--maroon2));border:2px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 20px -10px rgba(11,13,18,.6)}
 .step .ic svg{width:28px;height:28px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .step h3{font-size:19px;margin-bottom:6px}
@@ -210,8 +237,8 @@ footer .femb{width:30px;flex:none}
 /* Бенто */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;perspective:1400px}
 .bento a{text-decoration:none;color:inherit;display:block}
-.bento .card{height:100%;display:flex;flex-direction:column;gap:8px;padding:26px;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.bento a:hover .card{box-shadow:10px 10px 0 var(--gold)}
+.bento .card{height:100%;display:flex;flex-direction:column;gap:8px;padding:26px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(22,16,14,.05),0 24px 48px -30px rgba(90,7,23,.35);transition:transform .25s,border-color .25s}
+.bento a:hover .card{border-color:rgba(227,168,63,.7);transform:translateY(-3px)}
 .bento h3{font-size:21px}
 .bento p{color:var(--muted)}
 .bento .more{margin-top:auto;padding-top:14px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px}
@@ -230,17 +257,17 @@ footer .femb{width:30px;flex:none}
 @media(max-width:900px){.b-big,.b-sm,.b-md{grid-column:span 6}}
 
 /* Абай бөлігі */
-.verse{background:radial-gradient(60% 80% at 100% 50%,rgba(226,166,59,.18),transparent 60%),var(--maroon2);color:#fff;position:relative;overflow:hidden}
-.verse::before{content:"";position:absolute;inset:0;background:var(--orn) 0 0/72px 40px;opacity:.07;pointer-events:none}
+.verse{background:var(--mist);color:var(--ink);position:relative;overflow:hidden;border-block:1px solid var(--line)}
+.verse::before{content:"";position:absolute;inset:0;background:var(--orn) 0 0/72px 40px;opacity:.09;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 40%,#000);mask:linear-gradient(90deg,transparent 40%,#000)}
 .verse .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
-.verse blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(30px,4.2vw,56px);line-height:1.15;font-weight:500;letter-spacing:-.01em;color:#fff}
-.verse cite{display:block;margin-top:22px;font-style:normal;color:var(--gold2);font-size:15px;font-weight:600}
-.verse p{color:#e6d3cc;font-size:17px}
+.verse blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(30px,4.2vw,56px);line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--maroon2)}
+.verse cite{display:block;margin-top:22px;font-style:normal;color:var(--maroon);font-size:15px;font-weight:600}
+.verse p{color:var(--ink2);font-size:17px}
 @media(max-width:900px){.verse .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
 
 /* CTA */
 .final{background:transparent}
-.final .box{background:linear-gradient(120deg,var(--night2),var(--maroon));color:#fff;border-radius:28px;border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--gold);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.final .box{background:linear-gradient(120deg,var(--night2),var(--maroon));color:#fff;border-radius:28px;border:1px solid rgba(244,213,141,.2);box-shadow:0 40px 80px -40px rgba(90,7,23,.7);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
 .final .box::after{content:"";position:absolute;inset:0;background:var(--orn) 0 0/72px 40px;opacity:.08;pointer-events:none}
 .final h2{color:#fff;margin:0}
 .final p{color:#e6d3cc;margin-top:8px}
@@ -290,7 +317,7 @@ footer .femb{width:30px;flex:none}
 @media(max-width:900px){.write{grid-template-columns:minmax(0,1fr)}.write .side{position:static}}
 
 /* Кабинет */
-.hello{background:radial-gradient(60% 120% at 100% 0%,rgba(226,166,59,.28),transparent 60%),linear-gradient(120deg,var(--night2),var(--maroon));color:#fff;border-radius:24px;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--gold);position:relative;overflow:hidden;padding:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hello{background:radial-gradient(60% 120% at 100% 0%,rgba(226,166,59,.28),transparent 60%),linear-gradient(120deg,var(--night2),var(--maroon));color:#fff;border-radius:24px;border:1px solid rgba(244,213,141,.2);box-shadow:0 30px 60px -36px rgba(90,7,23,.7);position:relative;overflow:hidden;padding:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .hello h1{font-size:clamp(26px,4vw,38px)}
 .hello .muted{color:#e6d3cc}
 .hello::after{content:"";position:absolute;inset:0;background:var(--orn) 0 0/72px 40px;opacity:.07;pointer-events:none}
@@ -434,19 +461,19 @@ body.ovl-on{overflow:hidden}
 .rp-m small{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .rp-m.p{border-color:#f1cf78;background:#fffaf0}.rp-m.d{border-color:#f2c1bc;background:#fff6f5}
 .rp-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--mist);gap:2px}
-.rp-bar i{display:block;height:100%;transition:width .2s}#rpBt,.rp-leg .lt{background:#0f7a45}#rpBp,.rp-leg .lp{background:#e6a81e}
+.rp-bar i{display:block;height:100%;transition:width .2s}#rpBt,.rp-leg .lt{background:#0f7a45}#rpBp,.rp-leg .lp{background:#d9b20b}
 .rp-leg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px}.rp-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .rp-mo{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .rp-mo button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font:600 13px var(--body);cursor:pointer;min-height:36px}
 .rp-mo button:hover{border-color:var(--maroon)}
-.rp-mo button i{width:8px;height:8px;border-radius:50%;flex:none}.rp-mo button.p i{background:#e6a81e}.rp-mo button.d i{background:#c42e3a}
+.rp-mo button i{width:8px;height:8px;border-radius:50%;flex:none}.rp-mo button.p i{background:#d9b20b}.rp-mo button.d i{background:#c42e3a}
 .rp-mo button span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .rp-f{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 .rp-play{width:52px;height:52px;border-radius:50%;border:0;background:var(--maroon);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(110,16,34,.35)}
 .rp-play:hover{background:#8a1830}
 .rp-track{position:relative;height:40px}
 .rp-track svg{position:absolute;left:0;right:0;top:6px;width:100%;height:28px;border-radius:8px;background:var(--mist)}
-.rp-track svg .mt{fill:#0f7a45;opacity:.35}.rp-track svg .mp{fill:#e6a81e}.rp-track svg .md{fill:#c42e3a}
+.rp-track svg .mt{fill:#0f7a45;opacity:.35}.rp-track svg .mp{fill:#d9b20b}.rp-track svg .md{fill:#c42e3a}
 .rp-track input{position:absolute;inset:0;width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
 .rp-track input::-webkit-slider-runnable-track{height:40px;background:transparent}
 .rp-track input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:40px;background:var(--maroon);border-radius:2px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
@@ -546,12 +573,13 @@ footer .base .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap
 <div id="demoBar" class="demo-bar" hidden></div>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#/" aria-label="Ар ілімі, басты бет"><i><b style="background:var(--g);color:var(--g)"></b><b style="background:var(--y);color:var(--y)"></b><b style="background:var(--r);color:var(--r)"></b></i><span>Ар ілімі<small>адал сөз алаңы</small></span></a>
+    <a class="logo" href="#/" aria-label="Ар ілімі, басты бет"><img src="assets/emblem.svg" alt="" width="30" height="36"><span>Ар ілімі<small>адал сөз алаңы</small></span></a>
     <nav class="nav" id="nav">
       <a href="#/" data-r="">Басты</a>
       <a href="#/keys" data-r="keys">Әдеби кейстер</a>
       <a href="#/ata-ana" data-r="ata-ana">Ата-аналарға</a>
       <a href="#/joba" data-r="joba">Жоба туралы</a>
+      <a href="joba/">Таныстырылым</a>
       <a href="#/mugalim" data-r="mugalim">Мұғалім</a>
       <a href="#/kabinet" data-r="kabinet" class="cta-nav">Оқушы кабинеті</a>
     </nav>
@@ -561,7 +589,7 @@ footer .base .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap
 <footer>
   <div class="wrap">
     <div class="brand">
-      <a class="logo" href="#/" style="display:flex"><i><b style="background:var(--g);color:var(--g)"></b><b style="background:var(--y);color:var(--y)"></b><b style="background:var(--r);color:var(--r)"></b></i><span>Ар ілімі<small>адал сөз алаңы</small></span></a>
+      <a class="logo" href="#/" style="display:flex"><img src="assets/emblem.svg" alt="" width="30" height="36" loading="lazy"><span>Ар ілімі<small>адал сөз алаңы</small></span></a>
       <p>Қазақ тілі мен әдебиеті сабағында академиялық адалдықты қалыптастыратын авторлық жоба.</p>
     </div>
     <div><h4>Платформа</h4><a href="#/kabinet">Оқушы кабинеті</a><a href="#/mugalim">Мұғалім панелі</a><a href="#/keys">Әдеби кейстер</a><a href="#/ata-ana">Ата-аналарға</a><a href="#/joba">Жоба туралы</a></div>
@@ -569,7 +597,7 @@ footer .base .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap
   </div>
   <div class="base"><div class="wrap"><span>«Адал ұстаз – 2026» конкурсына ұсынылған авторлық жоба</span><span>© 2026 Ар ілімі</span></div></div>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="joba/ar.js"></script>
 <script>
 window.addEventListener("DOMContentLoaded", () => {
 /* ================= БАПТАУ ================= */
@@ -1272,7 +1300,7 @@ async function oralOpen(w){
 }
 
 /* ---------- 3. Нәтиже орталығы ---------- */
-const CH = { g:"#0f7a45", y:"#e6a81e", r:"#c42e3a", pre:"#a59a90", post:"#6e1022", bar:"#6e1022" }; // тексерілген палитра (dataviz validator)
+const CH = { g:"#0f7a45", y:"#d9b20b", r:"#c42e3a", pre:"#a59a90", post:"#6e1022", bar:"#6e1022" }; // тексерілген палитра (dataviz validator)
 let RC = { cls:"", per:"all" };
 const weekKey = ms => { const d = new Date(ms); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
 const fmtW = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0"); };
@@ -1389,223 +1417,8 @@ function tResults(box){
 }
 
 /* ================= БЕТТЕР ================= */
-/* ================= 3D: HERO САХНАСЫ (three.js) ================= */
-let SCENE = null, BG = null;
-const hasGL = () => { try { const c = document.createElement("canvas"); return !!(window.THREE && (c.getContext("webgl2") || c.getContext("webgl"))); } catch(_) { return false; } };
-const LAMP_HEX = { g:0x1fd36a, y:0xffae1f, r:0xff4a3a };
-const LAMP_CSS = { g:"31,211,106", y:"255,174,31", r:"255,74,58" };
-function glowTexture(T){
-  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
-  const g = x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.25,"rgba(255,255,255,.5)"); g.addColorStop(1,"rgba(255,255,255,0)");
-  x.fillStyle = g; x.fillRect(0,0,128,128); return new T.CanvasTexture(c);
-}
-
-/* Металл шағылысы үшін жасанды орта (жарық панельдері) */
-function makeEnv(T, renderer){
-  const es = new T.Scene(); es.background = new T.Color(0x1a0a0e);
-  const panel = (c, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color:c, side:T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
-  panel(0xfff1d6, 6, 3, 0, 6, 4); panel(0xffd08a, 3, 6, -7, 1, 2); panel(0x8a1a2e, 4, 6, 7, 0, -2); panel(0xffffff, 2, 2, 3, 4, 7); panel(0x3a1218, 14, 4, 0, -6, 0);
-  const pm = new T.PMREMGenerator(renderer), env = pm.fromScene(es, .04).texture; pm.dispose();
-  return env;
-}
-/* Қошқар мүйіз оюы: сабақтан екі жаққа бұралған спираль (ExtrudeGeometry үшін пішіндер) */
-function hornShapes(T){
-  const half = sign => {
-    const c = [];
-    for (let i = 0; i <= 6; i++) c.push([0, -1 + i * .2]);
-    for (let i = 1; i <= 46; i++) { const s = i / 46, th = Math.PI - s * 1.62 * Math.PI, r = .62 * (1 - .68 * s); c.push([.62 + r * Math.cos(th), .2 + r * Math.sin(th)]); }
-    const L = [], R = [];
-    c.forEach((p, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
-      const w = .085 * (1 - .62 * (i / (c.length - 1))), nx = -dy / d * w, ny = dx / d * w;
-      L.push(new T.Vector2(sign * (p[0] + nx), p[1] + ny)); R.push(new T.Vector2(sign * (p[0] - nx), p[1] - ny)); });
-    return new T.Shape(L.concat(R.reverse()));
-  };
-  return [half(1), half(-1)];
-}
-
-/* ================= 3D: HERO (алтын шаңырақ пен ЖИ-бағдаршам шамдары) ================= */
-function heroScene(hero, stage, onLamp){
-  if (SCENE) { SCENE.stop(); SCENE = null; }
-  const T = window.THREE;
-  if (!hasGL()) { stage.classList.add("nogl"); return { set(k){ $$(".lamps i", stage).forEach(i=>i.classList.toggle("on", i.dataset.k===k)); }, stop(){} }; }
-  const small = innerWidth < 700, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderer = new T.WebGLRenderer({ antialias:true, alpha:true });
-  renderer.setPixelRatio(Math.min(small ? 1.5 : 2, devicePixelRatio || 1));
-  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  const el = renderer.domElement; el.className = "hcv"; hero.prepend(el);
-  const scene = new T.Scene(); scene.fog = new T.Fog(0x14070b, 16, 50);
-  scene.environment = makeEnv(T, renderer);
-  const cam = new T.PerspectiveCamera(30, 1, .1, 120); cam.position.set(0, 2.4, 14); const LOOK_Y = -.7;
-  scene.add(new T.HemisphereLight(0xffe2b0, 0x14070b, .35));
-  const key = new T.DirectionalLight(0xfff0d8, 1.2); key.position.set(4, 6, 6); scene.add(key);
-  const rim = new T.DirectionalLight(0xff5a6e, .9); rim.position.set(-6, 2, -4); scene.add(rim);
-
-  /* --- Толқынды нүктелер жазығы --- */
-  const NX = small ? 90 : 140, NZ = small ? 50 : 72, SX = .45, SZ = .55, FY = -2.6;
-  const wpos = new Float32Array(NX * NZ * 3), wcol = new Float32Array(NX * NZ * 3);
-  for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const p = (i * NZ + j) * 3; wpos[p] = (i - NX/2) * SX; wpos[p+1] = FY; wpos[p+2] = 8 - j * SZ; }
-  const wgeo = new T.BufferGeometry();
-  wgeo.setAttribute("position", new T.BufferAttribute(wpos, 3)); wgeo.setAttribute("color", new T.BufferAttribute(wcol, 3));
-  scene.add(new T.Points(wgeo, new T.PointsMaterial({ size: small ? .12 : .11, vertexColors:true, transparent:true, opacity:.9, blending:T.AdditiveBlending, depthWrite:false })));
-
-  /* --- Алтын тозаң --- */
-  const NP = small ? 160 : 320, ppos = new Float32Array(NP * 3), pspd = new Float32Array(NP);
-  for (let i = 0; i < NP; i++) { ppos[i*3] = (Math.random() - .5) * 34; ppos[i*3+1] = FY + Math.random() * 11; ppos[i*3+2] = -22 + Math.random() * 26; pspd[i] = .12 + Math.random() * .35; }
-  const pgeo = new T.BufferGeometry(); pgeo.setAttribute("position", new T.BufferAttribute(ppos, 3));
-  const tex = glowTexture(T);
-  scene.add(new T.Points(pgeo, new T.PointsMaterial({ size:.2, map:tex, color:0xf3cf7a, transparent:true, opacity:.6, blending:T.AdditiveBlending, depthWrite:false })));
-
-  /* --- Шаңырақ --- */
-  const gold = new T.MeshStandardMaterial({ color:0xe2a63b, metalness:1, roughness:.26, envMapIntensity:1.25 });
-  const goldDim = new T.MeshStandardMaterial({ color:0xb07a2a, metalness:1, roughness:.4, envMapIntensity:.9 });
-  const rig = new T.Group(); scene.add(rig);
-  const crown = new T.Group(); crown.position.y = 1.85; crown.rotation.x = -1.08; rig.add(crown);
-  const spin = new T.Group(); crown.add(spin);
-  const R = 1.55;
-  spin.add(new T.Mesh(new T.TorusGeometry(R, .11, 24, 120), gold));
-  spin.add(new T.Mesh(new T.TorusGeometry(R - .2, .045, 12, 120), goldDim));
-  // Күлдіреуіш: 3 + 3 айқасқан доға
-  [-.62, 0, .62].forEach(o => {
-    const h = Math.sqrt(R * R - o * o) - .06;
-    [0, 1].forEach(axis => {
-      const P = (a, b, z) => axis ? new T.Vector3(b, a, z) : new T.Vector3(a, b, z);
-      const curve = new T.QuadraticBezierCurve3(P(-h, o, 0), P(0, o, .95 - Math.abs(o) * .5), P(h, o, 0));
-      spin.add(new T.Mesh(new T.TubeGeometry(curve, 48, .05, 10, false), gold));
-    });
-  });
-  // Уықтар: шеңберден төмен тараған сәулелер
-  const NU = small ? 20 : 28, uq = new T.CylinderGeometry(.03, .016, 1.15, 8); uq.translate(0, -.575, 0);
-  for (let i = 0; i < NU; i++) { const a = i / NU * Math.PI * 2, m = new T.Mesh(uq, goldDim);
-    m.position.set(Math.cos(a) * R, Math.sin(a) * R, 0); m.rotation.z = a + Math.PI / 2; m.rotateX(.9); spin.add(m); }
-  // Шамдар ілінетін алтын білік
-  const rod = new T.Mesh(new T.CylinderGeometry(.035, .035, 3.4, 12), gold); rod.position.y = .05; rig.add(rod);
-  const lamps = {};
-  ["g","y","r"].forEach((k, i) => {
-    const y = -1.55 + i * 1.12, col = new T.Color(LAMP_HEX[k]);
-    const collar = new T.Mesh(new T.TorusGeometry(.47, .05, 16, 64), gold); collar.rotation.x = Math.PI / 2; collar.position.y = y; rig.add(collar);
-    const lensMat = new T.MeshStandardMaterial({ color:col.clone().multiplyScalar(.18), emissive:col, emissiveIntensity:.04, roughness:.12, metalness:.1, transparent:true, opacity:.92 });
-    const lens = new T.Mesh(new T.SphereGeometry(.42, 48, 32), lensMat); lens.position.y = y; rig.add(lens);
-    const glow = new T.Sprite(new T.SpriteMaterial({ map:tex, color:col, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false }));
-    glow.scale.set(2.6, 2.6, 1); glow.position.set(0, y, .3); rig.add(glow);
-    const pl = new T.PointLight(col, 0, 6, 2); pl.position.set(0, y, 1.1); rig.add(pl);
-    lamps[k] = { lensMat, glow, pl, v:0, col };
-  });
-  const tip = new T.Mesh(new T.ConeGeometry(.09, .3, 16), gold); tip.rotation.x = Math.PI; tip.position.y = -2.15; rig.add(tip);
-  const pool = new T.Sprite(new T.SpriteMaterial({ map:tex, color:0xffffff, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false }));
-  scene.add(pool);
-
-  let baseX = 0, baseY = 0, sc = 1, active = "g", hold = 0, mx = 0, my = 0, tx = -.3, ty = 0, drag = null, raf = 0, alive = true;
-  const order = ["g","y","r"], tint = new T.Color(LAMP_HEX.g), tmp = new T.Color(), base = new T.Color(0x8a2236), hi = new T.Color(0xe2a63b);
-  const set = (k, user) => { active = k; if (user) hold = performance.now() + 7000; hero.style.setProperty("--lc", LAMP_CSS[k]); onLamp && onLamp(k); };
-  const layout = () => {
-    const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect(), W = hr.width, H = hr.height;
-    renderer.setSize(W, H, false); el.style.width = W + "px"; el.style.height = H + "px";
-    cam.aspect = W / H; cam.updateProjectionMatrix();
-    const cx = cam.position.x; cam.position.x = 0; cam.lookAt(0, LOOK_Y, 0); cam.updateMatrixWorld();
-    const toWorld = (px, py) => { const v = new T.Vector3((px - hr.left) / W * 2 - 1, -((py - hr.top) / H) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize();
-      const d = -cam.position.z / v.z; return cam.position.clone().add(v.multiplyScalar(d)); };
-    const c = toWorld(sr.left + sr.width / 2, sr.top + sr.height * .44), top = toWorld(sr.left, sr.top + sr.height * .04), bot = toWorld(sr.left, sr.top + sr.height * .84);
-    const side = toWorld(sr.left, sr.top), side2 = toWorld(sr.right, sr.top);
-    cam.position.x = cx;
-    baseX = c.x; baseY = c.y;
-    sc = Math.min(1.25, Math.abs(top.y - bot.y) / 5.2, Math.abs(side2.x - side.x) / 4.4);
-    rig.scale.setScalar(sc);
-    pool.position.set(baseX, FY + .05, .5); pool.scale.set(7 * sc + 3, 2.2, 1);
-  };
-  const ro = new ResizeObserver(layout); ro.observe(hero); ro.observe(stage);
-  const onMove = e => { const r = hero.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2;
-    if (drag) { tx = drag.ry + (e.clientX - drag.x) * .008; ty = Math.max(-.4, Math.min(.4, drag.rx + (e.clientY - drag.y) * .004)); } };
-  const onDown = e => { const r = stage.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return; drag = { x:e.clientX, y:e.clientY, ry:tx, rx:ty }; };
-  const onUp = () => { drag = null; };
-  hero.addEventListener("pointermove", onMove); hero.addEventListener("pointerdown", onDown); addEventListener("pointerup", onUp);
-  let visible = true; const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(hero);
-  let last = performance.now(), cyc = last;
-  set("g");
-  const loop = now => {
-    if (!alive) return;
-    raf = requestAnimationFrame(loop);
-    if (!visible) { last = now; return; }
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    const t = reduce ? 0 : now / 1000;
-    if (!drag && now > hold && now - cyc > 2800) { cyc = now; set(order[(order.indexOf(active) + 1) % 3]); }
-    if (drag || now <= hold) cyc = now;
-    for (const k of order) { const L = lamps[k], to = k === active ? 1 : 0; L.v += (to - L.v) * Math.min(1, dt * 6);
-      L.lensMat.emissiveIntensity = .04 + L.v * 1.3; L.glow.material.opacity = L.v * .85; L.pl.intensity = L.v * 2.2; }
-    tint.lerp(lamps[active].col, Math.min(1, dt * 3));
-    pool.material.color.copy(tint); pool.material.opacity = .45;
-    const lx = baseX;
-    for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) {
-      const p = (i * NZ + j) * 3, x = wpos[p], z = wpos[p+2];
-      const h = Math.sin(x * .32 + t * .9) * .32 + Math.cos(z * .38 - t * .7) * .34 + Math.sin((x + z) * .18 + t * .5) * .22;
-      wpos[p+1] = FY + h;
-      const d = Math.hypot(x - lx, z - .5), near = Math.max(0, 1 - d / 9), far = Math.max(0, 1 + (z - 8) / 40);
-      const bright = (.55 + (h + .9) * .45) * far;
-      tmp.copy(base).lerp(hi, Math.max(0, h) * .9).lerp(tint, near * .85).multiplyScalar(bright * (1 + near * 1.5));
-      wcol[p] = tmp.r; wcol[p+1] = tmp.g; wcol[p+2] = tmp.b;
-    }
-    wgeo.attributes.position.needsUpdate = true; wgeo.attributes.color.needsUpdate = true;
-    for (let i = 0; i < NP; i++) { ppos[i*3+1] += pspd[i] * dt * (reduce ? 0 : 1); if (ppos[i*3+1] > FY + 11) ppos[i*3+1] = FY; }
-    pgeo.attributes.position.needsUpdate = true;
-    spin.rotation.z += dt * (reduce ? 0 : .22);
-    const auto = drag ? 0 : Math.sin(t * .35) * .2;
-    rig.rotation.y += (tx + auto + (drag ? 0 : mx * .25) - rig.rotation.y) * Math.min(1, dt * 4);
-    rig.rotation.x += (ty + (drag ? 0 : my * .08) - rig.rotation.x) * Math.min(1, dt * 4);
-    rig.position.set(baseX, baseY + Math.sin(t * .9) * .06 * sc, 0);
-    cam.position.x += (mx * .35 - cam.position.x) * Math.min(1, dt * 2);
-    cam.lookAt(cam.position.x * .5, LOOK_Y, 0);
-    renderer.render(scene, cam);
-  };
-  layout(); raf = requestAnimationFrame(loop);
-  const stop = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("pointerup", onUp); renderer.dispose(); el.remove(); };
-  SCENE = { set:k => set(k, true), stop };
-  return SCENE;
-}
-
-/* ================= 3D: БЕТТІҢ ФОНЫ (қалқыған алтын қошқар мүйіз оюлары) ================= */
-function bgScene(){
-  if (BG) { BG.stop(); BG = null; }
-  if (!hasGL()) return;
-  const T = window.THREE, small = innerWidth < 700, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderer = new T.WebGLRenderer({ antialias:true, alpha:true });
-  renderer.setPixelRatio(Math.min(small ? 1.5 : 2, devicePixelRatio || 1));
-  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping;
-  const el = renderer.domElement; el.className = "bgcv"; document.body.prepend(el);
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .1, 100); cam.position.set(0, 0, 14);
-  scene.environment = makeEnv(T, renderer);
-  scene.add(new T.HemisphereLight(0xfff4e0, 0x6e1022, .6));
-  const key = new T.DirectionalLight(0xffffff, .9); key.position.set(3, 5, 8); scene.add(key);
-  const geo = new T.ExtrudeGeometry(hornShapes(T), { depth:.16, bevelEnabled:true, bevelThickness:.04, bevelSize:.03, bevelSegments:3, curveSegments:8 });
-  geo.center();
-  const mats = [
-    new T.MeshStandardMaterial({ color:0xd9a04a, metalness:1, roughness:.32, transparent:true, opacity:small ? .2 : .3, depthWrite:false }),
-    new T.MeshStandardMaterial({ color:0x9a6a3a, metalness:1, roughness:.4, transparent:true, opacity:small ? .14 : .22, depthWrite:false }),
-  ];
-  const spots = small
-    ? [[-4.4, 4, -4, .9, 0], [4.6, -1, -6, 1, 1], [-4.8, -6, -5, 1, 1], [4.4, 7, -8, 1.1, 0]]
-    : [[-11.5, 3.5, -4, 1.2, 0], [11.8, -1, -6, 1.4, 1], [-13, -5.5, -9, 1.6, 1], [12.5, 6, -10, 1.7, 0], [-10, 9, -12, 1.4, 0], [10.5, -8, -7, 1.3, 0]];
-  const orns = spots.map(([x, y, z, s, m], i) => {
-    const o = new T.Mesh(geo, mats[m]); o.position.set(x, y, z); o.scale.setScalar(s);
-    o.rotation.set(.2 * Math.sin(i), i * .9, (i % 2 ? .25 : -.25)); o.userData = { x, y, sp:.15 + (i % 3) * .07 }; scene.add(o); return o;
-  });
-  let sy = 0, mx = 0, raf = 0, alive = true, last = performance.now();
-  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); el.style.width = innerWidth + "px"; el.style.height = innerHeight + "px"; cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
-  const onScroll = () => { sy = scrollY; }, onMove = e => { mx = (e.clientX / innerWidth - .5) * 2; };
-  addEventListener("resize", resize); addEventListener("scroll", onScroll, { passive:true }); addEventListener("pointermove", onMove);
-  resize();
-  const loop = now => {
-    if (!alive) return; raf = requestAnimationFrame(loop);
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    const t = reduce ? 0 : now / 1000, pr = sy / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    orns.forEach((o, i) => { o.rotation.y += dt * o.userData.sp * (reduce ? 0 : 1);
-      o.position.y = o.userData.y + Math.sin(t * .5 + i) * .35 + (pr - .3) * (8 + i * 1.6) * (i % 2 ? 1 : .7); });
-    cam.position.x += (mx * .8 - cam.position.x) * Math.min(1, dt * 2); cam.lookAt(0, 0, -6);
-    renderer.render(scene, cam);
-  };
-  raf = requestAnimationFrame(loop);
-  BG = { stop(){ alive = false; cancelAnimationFrame(raf); removeEventListener("resize", resize); removeEventListener("scroll", onScroll); removeEventListener("pointermove", onMove); renderer.dispose(); el.remove(); } };
-}
-
-/* 3D шығу: элементтер экранға қисайып кіреді */
+let SCENE = null, BG = null; // бұрынғы 3D сахнадан қалған айнымалылар (маршрутизатор тоқтатады)
+/* Пайда болу: элементтер жайлап көтеріліп шығады */
 function reveal(root){
   const els = $$(".rv", root);
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(e => e.classList.add("in")); return; }
@@ -1615,8 +1428,8 @@ function reveal(root){
   setTimeout(() => els.forEach(done), 5000);
 }
 
-/* 3D қисаю: карталар тінтуірге қарай бұрылады */
-function tilt(root){
+/* Карталарды қисайту өшірілді: ресми, тыныш стиль */
+function tilt(root){ return;
   if (matchMedia("(hover: none)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   $$(".tilt", root).forEach(el => {
     el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -1638,15 +1451,17 @@ function pHome(){
   <section class="hero">
     <div class="wrap">
       <div>
+        <span class="eyebrow">«Адал ұстаз – 2026» · авторлық жоба</span>
         <h1>Ар ілімі<span>адал сөз алаңы</span></h1>
-        <p class="lead">Қазақ тілі мен әдебиеті сабағындағы академиялық адалдық платформасы. Оқушы ЖИ-ді қалай қолданғанын ашық жариялайды, жұмысын ашық критериймен бағалайды, ал мұғалім әр жұмыстың жазылу процесін көреді.</p>
+        <p class="lead">Қазақ тілі мен әдебиеті сабағындағы <b>академиялық адалдық платформасы</b>. Оқушы ЖИ-ді қалай қолданғанын ашық жариялайды, жұмысын ашық критериймен бағалайды, ал мұғалім әр жұмыстың жазылу процесін көреді.</p>
         <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинеті ${ICON.arrow}</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
         <div class="who"><span class="emb-sm">${EMBLEM}</span><span><b>Алсай Мәулен Нұрқатұлы</b>Қазақ тілі мен әдебиеті пәнінің мұғалімі${CONFIG.school?" · "+esc(CONFIG.school):""}</span></div>
       </div>
-      <div class="stage" id="stage">
-        <div class="lamps" aria-hidden="true"><i data-k="r" style="--c:var(--r)"></i><i data-k="y" style="--c:var(--y)"></i><i data-k="g" class="on" style="--c:var(--g)"></i></div>
-        <div class="caption" id="cap" aria-live="polite"></div>
-        <div class="legend" role="group" aria-label="ЖИ-бағдаршам">${["g","y","r"].map(k=>`<button data-k="${k}"><span class="dot ${k}"></span>${LIGHT[k].n}</button>`).join("")}</div>
+      <div class="hdemo">
+        <div id="wdemo"></div>
+        <div class="decl"><span class="k">ЖИ-бағдаршам · оқушы өзі жариялайды</span>
+          <div class="legend" role="group" aria-label="ЖИ-бағдаршам">${["g","y","r"].map(k=>`<button type="button" data-k="${k}" aria-pressed="false"><span class="dot ${k}"></span>${LIGHT[k].n}</button>`).join("")}</div>
+          <div class="caption" id="cap" aria-live="polite"></div></div>
       </div>
     </div>
     <div class="hstats"><div class="wrap">
@@ -1719,13 +1534,12 @@ function pHome(){
     <div class="cta"><a class="btn gold" href="#/kabinet">Оқушы кабинеті</a><a class="btn light" href="#/mugalim">Мұғалім панелі</a></div>
   </div></div></section>`;
   const cap = $("#cap");
-  const show = k => { $$(".legend button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
-    cap.innerHTML = `<b><span class="dot ${k}"></span>${LIGHT[k].n}</b>${esc(LIGHT[k].t.replace(/^[^:]+:\s*/, ""))}`; };
+  const show = k => { $$(".legend button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    cap.innerHTML = `<b>${LIGHT[k].n}:</b> ${esc(LIGHT[k].t.replace(/^[^:]+:\s*/, ""))}`; };
   show("g");
-  const s3 = heroScene($(".hero"), $("#stage"), show);
-  bgScene(); reveal(app);
-  $(".legend").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; s3.set(b.dataset.k); show(b.dataset.k); });
-  tilt(app);
+  $(".legend").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.k); });
+  if (window.Ar && Ar.writingDemo) { const wd = Ar.writingDemo($("#wdemo")); wd.start(); SCENE = { stop(){ wd.stop(); } }; }
+  reveal(app);
 }
 
 function pCases(){
@@ -2119,7 +1933,7 @@ const genPin = () => { const a = new Uint32Array(1); let p;
 function printCards(list){
   let pa = $("#printArea"); if (!pa) { pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
   const url = location.origin + location.pathname;
-  pa.innerHTML = `<div class="pcards">${list.map(b=>`<div class="pcard"><div class="t"><i><b style="background:#1fb45a"></b><b style="background:#f5a524"></b><b style="background:#ec4436"></b></i>Ар ілімі · оқушы кабинеті</div>
+  pa.innerHTML = `<div class="pcards">${list.map(b=>`<div class="pcard"><div class="t"><i><b style="background:#1fb45a"></b><b style="background:#f2c40f"></b><b style="background:#ec4436"></b></i>Ар ілімі · оқушы кабинеті</div>
     <div class="u">${esc(url)}</div>
     <dl><dt>Оқушы</dt><dd>${esc(b.name)} · ${esc(b.cls)}</dd><dt>Логин</dt><dd class="pin">${esc(b.login)}</dd><dt>Пароль</dt><dd class="pin">${esc(b.pin)}</dd></dl>
     <small>Сайтқа кіріп, «Оқушы кабинеті» бетінде логин мен парольді жаз. Кіргеннен кейін «Логин / пароль» батырмасымен өзгерте аласың. Парольді ешкімге айтпа.</small></div>`).join("")}</div>`;
