@@ -295,6 +295,12 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:
 footer{border-top:1px solid var(--hair);padding:34px 0 44px;font-size:13px;color:var(--on-night3)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--on-night2)}
+/* бейне */
+.vid{padding-block:clamp(56px,8vw,110px)}
+.vid figure{margin:34px 0 0;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgb(0 0 0/.45);aspect-ratio:16/9}
+.vid video{display:block;width:100%;height:100%}
+.vid figcaption{margin-top:14px;font-size:15px;color:var(--on-night3)}
+.vid figcaption a{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -336,6 +342,20 @@ footer a{color:var(--on-night2)}
       <li><b>12</b><span>«Адал азамат» жағдаяты</span></li>
       <li><b>9</b><span>БЖБ / ТЖБ тапсырма түрі</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ================= БЕЙНЕ ================= -->
+<section class="sec night vid" id="video" aria-labelledby="h-vid">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Бейне <i>/ 1 минут</i></p>
+    <h2 id="h-vid" class="sr">«Ар ілімі»: ЖИ және оқудағы адалдық</h2>
+    <figure data-r="2">
+      <video controls preload="metadata" playsinline poster="media/ar-ilimi-poster.jpg" aria-label="«Ар ілімі» таныстыру бейнесі">
+        <source src="media/ar-ilimi.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <p data-r="3" style="margin:0"><small class="vidcap" style="display:block;margin-top:14px;font-size:15px;color:var(--on-night3)">«Ар ілімі»: ЖИ және оқудағы адалдық · 1:08 · <a href="media/ar-ilimi.mp4" download style="color:var(--gold2)">Жүктеп алу (MP4, 9 МБ)</a></small></p>
   </div>
 </section>
 
