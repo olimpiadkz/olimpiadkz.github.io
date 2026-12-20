@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Таныстырылым — Ар ілімі</title>
-<meta name="theme-color" content="#0b0709">
+<meta name="theme-color" content="#6a172b">
 <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
 <link rel="preload" href="fonts/geologica-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ar.css">
 <style>
-html,body{height:100%;overflow:hidden;background:#060405;color:var(--on-night)}
-body{user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#5e1427 radial-gradient(120% 120% at 70% 30%,#8c2139 0%,#6a172b 40%,#4a0f1e 100%) fixed;color:var(--on-night)}
+body{user-select:none;-webkit-user-select:none;--on-night2:#f0e2d6;--on-night3:#d8bfb3;--hair:rgb(243 236 224/.24)}
 #bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
 .glow{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background 1.2s var(--ease);
-  background:radial-gradient(50% 60% at 72% 48%,rgb(122 20 40/.5),transparent 70%),radial-gradient(60% 80% at 0% 100%,rgb(58 11 23/.6),transparent 70%)}
+  background:radial-gradient(45% 55% at 78% 22%,rgb(244 213 141/.16),transparent 70%),radial-gradient(60% 80% at 0% 100%,rgb(40 6 14/.35),transparent 70%)}
 body.lightbg .glow{background:radial-gradient(60% 70% at 85% 15%,rgb(122 20 40/.18),transparent 70%)}
 .paperbg{position:fixed;inset:0;z-index:0;background:var(--paper);opacity:0;transition:opacity .8s var(--ease)}
 body.lightbg .paperbg{opacity:1}
@@ -80,7 +80,7 @@ body.lightbg #bg{opacity:.0}
 .vs span{font-family:var(--serif);font-style:italic;font-size:76px;color:var(--on-night2)}
 .vs b{font-family:var(--head);font-weight:900;font-size:180px;letter-spacing:-.055em;background:linear-gradient(180deg,#fff7e2,#f4d58d 45%,#e3a83f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:80px;width:1500px;border-radius:30px;overflow:hidden;background:var(--hair);border:1px solid var(--hair)}
-.tri div{background:rgb(11 7 9/.7);padding:44px 40px;text-align:center}
+.tri div{background:rgb(48 8 18/.5);padding:44px 40px;text-align:center}
 .tri b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:84px;line-height:1}
 .tri span{display:block;font-size:24px;color:var(--on-night2);margin-top:18px;line-height:1.4}
 .src{margin-top:40px;font-family:var(--mono);font-size:18px;letter-spacing:.12em;color:var(--on-night3);text-transform:uppercase}
@@ -178,12 +178,9 @@ body.lightbg #bg{opacity:.0}
 .ladder i{font-family:var(--mono);font-style:normal;font-size:17px;letter-spacing:.12em;color:var(--gold2)}
 .ladder b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:40px;line-height:1.05;margin-top:14px;color:var(--on-night)}
 .ladder span{font-size:19px;color:var(--on-night2);margin-top:auto;padding-top:16px;line-height:1.4}
-/* бейне */
-.s-vid{padding:64px 140px 110px;align-items:center}
-.s-vid video{width:1440px;height:810px;margin-top:22px;border-radius:24px;background:#000;box-shadow:0 40px 100px rgb(0 0 0/.5)}
 /* нормалар */
 .norms{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:60px;width:1580px;border-radius:30px;overflow:hidden;background:var(--hair);border:1px solid var(--hair);text-align:left}
-.norms>div{background:rgb(11 7 9/.7);padding:38px 44px}
+.norms>div{background:rgb(48 8 18/.5);padding:38px 44px}
 .norms .mono{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
 .norms ul{margin:22px 0 0;padding-left:1.1em;font-size:28px;line-height:1.45;color:var(--on-night)}
 .norms b{color:var(--gold2)}
@@ -307,7 +304,7 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 8-сыныпта — ішкі ар соты. «Аққулар ұйықтағанда» кейіпкерді ешкім көрмей тұрғанда ар-ождан алдына қояды, «Әпке» үлгі болу жауапкершілігін көрсетеді.
 9-сыныпта — арам жеңістен бас тарту. «Құлагер» поэмасында тұлпар қызғаныш пен арамдықтың құрбаны болады. Оқушы арам жолмен келген жеңістің неге жеңіліс екенін талдайды. «Ұлпан» мен «Кенесары – Наурызбай» әділдік пен елге адалдықтың бағасын ашады.
 Яғни бесінші сыныптан тоғызыншы сыныпқа дейін оқушы бір баспалдақпен көтеріледі: адал еңбектен бастап, сөзге беріктікке, одан ішкі ар сотына және арам жеңістен бас тартуға дейін. (кідіріс)
-Бірақ бүгін осы сабақтың алдында жаңа сынақ тұр. Соны бір минуттық бейнемен көрсетейін.">
+Бірақ бүгін осы сабақтың алдында жаңа сынақ тұр.">
   <span class="k in">Кіріспе · Әдебиет сабағы</span>
   <h2 class="H in d1" style="font-size:100px">Адалдықты <em>кім</em> үйретеді?</h2>
   <p class="P f">Бәріміз: отбасы, мектеп, әр пәннің мұғалімі. Ал әдебиет оны ережемен емес, <b style="color:var(--on-night)">кейіпкердің тағдыры</b> арқылы көрсетеді.</p>
@@ -318,12 +315,6 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
     <div><i>8-СЫНЫП</i><b>Ішкі ар соты</b><span>«Аққулар ұйықтағанда», «Әпке»</span></div>
     <div><i>9-СЫНЫП</i><b>Арам жеңістен бас тарту</b><span>«Құлагер», «Ұлпан»</span></div>
   </div>
-</section>
-
-<!-- 01в -->
-<section class="slide s-vid" data-title="Бүгінгі сынақ · бейне" data-notes="Бейне 1:08. → пернесін бассаңыз немесе бейненің өзін бассаңыз, ойнайды. Бейне біткенше үндемейсіз. Біткен соң → басып, «Мәселе» слайдына өтесіз.">
-  <span class="k in">Бүгінгі сынақ · бейне 1:08</span>
-  <video class="in d1" controls preload="auto" playsinline poster="media/ar-ilimi-poster.jpg"><source src="media/ar-ilimi.mp4" type="video/mp4"></video>
 </section>
 
 <!-- 02 -->
