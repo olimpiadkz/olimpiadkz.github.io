@@ -1,0 +1,56 @@
+<template>
+  <style>
+@font-face{font-family:'Geologica';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/geologica-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/geologica-cyrillic-800-normal.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/geologica-cyrillic-ext-800-normal.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/geologica-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/geologica-cyrillic-900-normal.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/geologica-cyrillic-ext-900-normal.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/onest-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/onest-cyrillic-400-normal.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/onest-cyrillic-ext-400-normal.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:block;src:url('assets/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:block;src:url('assets/fonts/cormorant-garamond-cyrillic-500-italic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:block;src:url('assets/fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+
+#s4{position:absolute;inset:0;overflow:hidden;background:#0b0709;color:#f3ece0;font-family:'Onest',sans-serif;}
+#s4 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 72% 38%,#3a0f1a 0%,#1a0a0e 42%,#0b0709 72%);}
+#s4 .disp{font-family:'Geologica',sans-serif;font-weight:900;letter-spacing:-0.02em;line-height:1.02;}
+#s4 .gold{color:#e3a83f;}
+#s4 .kick{font-family:'Geologica',sans-serif;font-weight:800;font-size:30px;letter-spacing:0.06em;color:#e3a83f;text-transform:uppercase;}
+#s4 .abs{position:absolute;}
+
+
+#s4 .a{left:150px;top:300px;font-size:130px;}
+#s4 .b{left:150px;top:300px;font-size:110px;color:#c9bcab;transform-origin:0 0;}
+#s4 .q{left:150px;top:420px;font-size:170px;}
+#s4 .ul{left:0;bottom:-6px;height:10px;width:100%;background:#e3a83f;transform-origin:0 50%;}
+
+  </style>
+  <div id="s4" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+
+    <div class="abs disp a" id="s4-a">Бұл — үлкен<br>мүмкіндік.</div>
+    <div class="abs disp b" id="s4-b"><span id="s4-b1">Бірақ</span><br><span id="s4-b2">жауапты машина тапса…</span></div>
+    <div class="abs disp q" id="s4-q"><span id="s4-q1">Ойлауды</span> <span id="s4-q2" class="gold" style="position:relative;display:inline-block">кім<span class="abs ul" id="s4-ul"></span></span><br><span id="s4-q3">үйренеді?</span></div>
+
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const _P=[[0, 0], [0.62, 0.62], [1.06, 1.047], [1.113, 1.1], [1.54, 1.447], [2.54, 2.447], [2.98, 2.887], [3.14, 3.047], [3.54, 3.367], [4.34, 4.087], [4.82, 4.567], [5.273, 4.94], [5.94, 5.607], [6.5, 6.034], [6.7, 6.207], [7.66, 7.287], [7.88, 7.437]];const T=x=>{for(let k=1;k<_P.length;k++){if(x<=_P[k][0]){const a=_P[k-1],b=_P[k];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);}}return x-_P[_P.length-1][0]+_P[_P.length-1][1];};["fromTo","to","set"].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const n=a.length;if(typeof a[n-1]==="number")a[n-1]=T(a[n-1]);return f(...a);};});
+
+    tl.fromTo("#s4-a",{opacity:0,x:-60},{opacity:1,x:0,duration:0.6,ease:"power3.out"},0.05);
+    tl.to("#s4-a",{opacity:0,y:-80,duration:0.4,ease:"power2.in"},2.45);
+    tl.fromTo("#s4-b1",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"expo.out"},2.5);
+    tl.fromTo("#s4-b2",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power3.out"},4.3);
+    tl.to("#s4-b",{scale:0.42,y:-170,opacity:0.8,duration:0.5,ease:"power3.inOut"},5.4);
+    tl.fromTo("#s4-q1",{opacity:0,y:60},{opacity:1,y:0,duration:0.45,ease:"expo.out"},5.9);
+    tl.fromTo("#s4-q2",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.4,ease:"expo.out"},6.45);
+    tl.fromTo("#s4-q3",{opacity:0,y:60},{opacity:1,y:0,duration:0.45,ease:"expo.out"},6.8);
+    tl.fromTo("#s4-ul",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},6.75);
+
+    window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
