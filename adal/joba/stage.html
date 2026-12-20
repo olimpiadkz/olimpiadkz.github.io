@@ -171,6 +171,23 @@ body.lightbg #bg{opacity:.0}
 .nums b{display:block;font-family:var(--head);font-weight:900;font-size:96px;letter-spacing:-.05em;line-height:1;color:var(--maroon)}
 .nums span{font-size:22px;color:var(--muted);white-space:nowrap}
 
+/* кіріспе баспалдақ */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:56px;align-items:end;width:100%;align-self:stretch}
+.ladder div{border-radius:24px;padding:26px;background:rgb(255 255 255/.04);border:1px solid var(--hair);display:flex;flex-direction:column}
+.ladder div:nth-child(1){min-height:210px}.ladder div:nth-child(2){min-height:250px}.ladder div:nth-child(3){min-height:290px}.ladder div:nth-child(4){min-height:330px}.ladder div:nth-child(5){min-height:370px;border-color:var(--gold2);background:rgb(244 213 141/.07)}
+.ladder i{font-family:var(--mono);font-style:normal;font-size:17px;letter-spacing:.12em;color:var(--gold2)}
+.ladder b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:40px;line-height:1.05;margin-top:14px;color:var(--on-night)}
+.ladder span{font-size:19px;color:var(--on-night2);margin-top:auto;padding-top:16px;line-height:1.4}
+/* бейне */
+.s-vid{padding:64px 140px 110px;align-items:center}
+.s-vid video{width:1440px;height:810px;margin-top:22px;border-radius:24px;background:#000;box-shadow:0 40px 100px rgb(0 0 0/.5)}
+/* нормалар */
+.norms{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:60px;width:1580px;border-radius:30px;overflow:hidden;background:var(--hair);border:1px solid var(--hair);text-align:left}
+.norms>div{background:rgb(11 7 9/.7);padding:38px 44px}
+.norms .mono{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.norms ul{margin:22px 0 0;padding-left:1.1em;font-size:28px;line-height:1.45;color:var(--on-night)}
+.norms b{color:var(--gold2)}
+
 /* 11 өлшеу */
 .s-meas .cols{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px}
 .ind{list-style:none;margin:0;padding:0}
@@ -272,17 +289,46 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 <main class="deck" id="deck" aria-live="polite">
 
 <!-- 01 -->
-<section class="slide s-title" data-title="Ар ілімі" data-text="Ар" data-notes="Құрметті қазылар алқасы! Мен — Алсай Мәулен Нұрқатұлы, «Жаңа ғасыр» №175 гимназиясының қазақ тілі мен әдебиеті пәнінің мұғалімімін.
-Сіздерге «Ар ілімі: адал сөз алаңы» жобасын ұсынамын.">
+<section class="slide s-title" data-title="Ар ілімі" data-text="Ар" data-notes="Құрметті қазылар алқасы, әріптестер!
+Мен Алсай Мәулен Нұрқатұлымын, «Жаңа ғасыр» №175 гимназиясының қазақ тілі мен әдебиеті пәнінің мұғалімімін.">
   <span class="eyeb in">● «АДАЛ ҰСТАЗ – 2026» · АВТОРЛЫҚ ЖОБА</span>
   <h1 class="in d1">Ар ілімі<em>адал сөз алаңы</em></h1>
   <p class="P in d2" style="max-width:22em;font-size:32px">Қазақ тілі мен әдебиеті сабағындағы академиялық адалдық платформасы</p>
   <div class="who in d3"><img src="../assets/emblem.svg" alt="" width="58" height="68"><span><b>Алсай Мәулен Нұрқатұлы</b>«Жаңа ғасыр» №175 гимназия · қазақ тілі мен әдебиеті пәнінің мұғалімі</span></div>
 </section>
 
+<!-- 01б -->
+<section class="slide s-who" data-title="Адалдықты кім үйретеді?" data-notes="Сөзімді бір сұрақтан бастағым келеді: адалдықты кім үйретеді? (кідіріс)
+Жауабы белгілі: бәріміз. Отбасы да, мектеп те, әр пәннің мұғалімі де. Математик есептің жауабын көшірмей, өзі шығаруға үйретеді. Тарихшы деректі бұрмаламауға, физик тәжірибе нәтижесін ойдан қоспауға үйретеді. Адалдық бір пәннің ғана міндеті емес, барлық сабақтың ортақ ісі.
+Мен — әдебиет мұғалімімін, менің құралым — көркем шығарма. Әдебиеттің өз ерекшелігі бар: ол адалдықты ережемен емес, кейіпкердің тағдыры арқылы көрсетеді. Оқушы «алдама» деген талапты ғана естімейді, алдаудың адамды неге жеткізетінін өз көзімен көреді. Сондықтан бағдарламадағы әрбір шығарма ар туралы сабаққа айнала алады. Тек әр сыныпта оның өз қыры бар.
+5-сыныпта — адал еңбек. Алтынсариннің «Атымтай жомарт», «Қыпшақ Сейітқұл» әңгімелерінен бала өз еңбегімен табылғанның ғана құнды екенін ұғады.
+6-сыныпта — елге және сөзге беріктік. «Алып Ер Тұңға» мен Расул Ғамзатовтың «Менің Дағыстанымы» туған жерге адалдықты, ал «Тарихи тұлғалар өмірі» деректі бұрмаламауды үйретеді.
+7-сыныпта — серт пен опасыздық. «Қыз Жібекте» Жібектің сертке беріктігі мен Бекежанның опасыздығы қатар тұрады. «Амал дос пен адал дос» досқа адалдық пен көзбояушылықты ажыратады.
+8-сыныпта — ішкі ар соты. «Аққулар ұйықтағанда» кейіпкерді ешкім көрмей тұрғанда ар-ождан алдына қояды, «Әпке» үлгі болу жауапкершілігін көрсетеді.
+9-сыныпта — арам жеңістен бас тарту. «Құлагер» поэмасында тұлпар қызғаныш пен арамдықтың құрбаны болады. Оқушы арам жолмен келген жеңістің неге жеңіліс екенін талдайды. «Ұлпан» мен «Кенесары – Наурызбай» әділдік пен елге адалдықтың бағасын ашады.
+Яғни бесінші сыныптан тоғызыншы сыныпқа дейін оқушы бір баспалдақпен көтеріледі: адал еңбектен бастап, сөзге беріктікке, одан ішкі ар сотына және арам жеңістен бас тартуға дейін. (кідіріс)
+Бірақ бүгін осы сабақтың алдында жаңа сынақ тұр. Соны бір минуттық бейнемен көрсетейін.">
+  <span class="k in">Кіріспе · Әдебиет сабағы</span>
+  <h2 class="H in d1" style="font-size:100px">Адалдықты <em>кім</em> үйретеді?</h2>
+  <p class="P f">Бәріміз: отбасы, мектеп, әр пәннің мұғалімі. Ал әдебиет оны ережемен емес, <b style="color:var(--on-night)">кейіпкердің тағдыры</b> арқылы көрсетеді.</p>
+  <div class="ladder f">
+    <div><i>5-СЫНЫП</i><b>Адал еңбек</b><span>«Атымтай жомарт», «Қыпшақ Сейітқұл»</span></div>
+    <div><i>6-СЫНЫП</i><b>Елге, сөзге беріктік</b><span>«Алып Ер Тұңға», «Менің Дағыстаным»</span></div>
+    <div><i>7-СЫНЫП</i><b>Серт пен опасыздық</b><span>«Қыз Жібек», «Амал дос пен адал дос»</span></div>
+    <div><i>8-СЫНЫП</i><b>Ішкі ар соты</b><span>«Аққулар ұйықтағанда», «Әпке»</span></div>
+    <div><i>9-СЫНЫП</i><b>Арам жеңістен бас тарту</b><span>«Құлагер», «Ұлпан»</span></div>
+  </div>
+</section>
+
+<!-- 01в -->
+<section class="slide s-vid" data-title="Бүгінгі сынақ · бейне" data-notes="Бейне 1:08. → пернесін бассаңыз немесе бейненің өзін бассаңыз, ойнайды. Бейне біткенше үндемейсіз. Біткен соң → басып, «Мәселе» слайдына өтесіз.">
+  <span class="k in">Бүгінгі сынақ · бейне 1:08</span>
+  <video class="in d1" controls preload="auto" playsinline poster="media/ar-ilimi-poster.jpg"><source src="media/ar-ilimi.mp4" type="video/mp4"></video>
+</section>
+
 <!-- 02 -->
-<section class="slide light s-min" data-title="Бір минут" data-light data-notes="Бүгін ЖИ кез келген эссені бір минутта жазып береді.
-Сондықтан сұрақ ЖИ-де емес. Сұрақ: мәтіннің артында кім тұр, оқушы ма, әлде құрал ма?">
+<section class="slide light s-min" data-title="Мәселе: бір минут" data-light data-notes="Бір минут. Жасанды интеллект «Құлагер» поэмасы туралы эссені бір минутта жазып береді. (кідіріс)
+Яғни оқушы поэманы оқымай-ақ, ойланбай-ақ дайын мәтін тапсыра алады. Ал біз «Құлагер» арқылы нені үйретеміз? Әділ жолмен келмеген жеңіс — жеңіс емес. Өзі жазбаған эссе үшін алған баға да — сондай еңбексіз жеңіс. Сондықтан сұрақ жасанды интеллектте емес. Сұрақ мынада: мәтіннің артында кім тұр, оқушы ма, әлде құрал ма?">
   <div>
     <span class="k in">01 · Мәселе</span>
     <p class="big in d1">1 минут.<small>ЖИ кез келген эссені осынша уақытта жазып береді.</small></p>
@@ -296,9 +342,10 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 03 -->
-<section class="slide s-dead" data-title="Үш тұйық" data-notes="Мектептер әдетте үш жолды таңдайды, бірақ үшеуі де тұйыққа тіреледі.
-Детектор қателеседі: OpenAI-дың өзі 2023 жылы өз анықтағышын дәлдігі төмен болғандықтан жапты.
-Тыйым оқушыны жасыруға үйретеді. Ал дайын мәтін бағаның мәнін жояды.">
+<section class="slide s-dead" data-title="Үш тұйық" data-notes="Бұрынғы жол мұнда жұмыс істемейді:
+- Детектор сенімсіз: адал оқушыны айыптап, көшірген оқушыны өткізіп жібереді. OpenAI өз анықтағышын дәлдігі төмен болғандықтан 2023 жылы тоқтатты.
+- Тыйым жасыруға үйретеді: оқушы құралды бәрібір қолданады, бірақ жасырып қолданады.
+- Баға мәнін жоғалтады: баға баланың білімін емес, құралдың мүмкіндігін көрсетеді.">
   <span class="k in">02 · Неге тыйым жұмыс істемейді</span>
   <h2 class="H in d1">Үш жол. <em>Үшеуі де тұйық.</em></h2>
   <div class="dead">
@@ -309,24 +356,30 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 04 -->
-<section class="slide s-idea" data-title="Тыйым емес, ашықтық" data-notes="Біз басқа жолды таңдадық: тыйым емес, ашықтық.
-Жобаның атауы Шәкәрімнің «ар ілімі» ұғымынан алынды. «Үш анықта» ол ұжданды мейірім, әділет және ынсап деп түсіндіреді. Платформаның әр функциясы осы үшеуіне сүйенеді.">
+<section class="slide s-idea" data-title="Тыйым емес, ашықтық" data-notes="Сондықтан жобамның басты қағидасы мынау: біз тыйым салмаймыз, ашықтыққа үйретеміз.
+Оқушы жасанды интеллектті қалай қолданғанын өзі жариялайды. Ашық айтқаны үшін балл кемімейді. Күмәнді жұмыс жазамен емес, ауызша әңгімемен тексеріледі.
+Бұл менің жеке ойым ғана емес, нормативтік талап. Педагогикалық әдеп қағидаларының, яғни № 190 бұйрықтың 7-тармағының 14-тармақшасы педагогтен үш нәрсені талап етеді:
+- пәннің нақты саясатын және оқушыдан күтілетін талаптарды анықтауды;
+- академиялық адалдық бұзылғанда шара қабылдауды;
+- академиялық әділетсіздікке жол бермейтін орта құруды.
+Менің жобам — осы тармақшаның сыныптағы нақты іске асуы.
+Ал «Сыбайлас жемқорлыққа қарсы іс-қимыл туралы» Заңның 4-бабы алдын алу шараларын басым қолдануды талап етеді. 5-бабындағы бірінші міндет — төзбеушілік ахуалын қалыптастыру. Бөтен еңбекті иемдену — ересек өмірдегі жемқорлықтың мектептегі бастауы. Біз оны жазаламаймыз, алдын аламыз.
+Шәкәрімнің сөзімен айтсам, ынсап — өз еңбегіңе тиесілісін ғана алу. Жобаның негізгі қағидасы да осы: адалдықтың өлшемі — ешкім көрмей тұрғандағы әрекетің.">
   <span class="k in">03 · Идея</span>
   <div class="vs in d1"><s>Тыйым</s><span>емес,</span><b>ашықтық</b></div>
-  <div class="tri f">
-    <div><b>мейірім</b><span>Досының қатесін мазақ етпей, көмектесу</span></div>
-    <div><b>әділет</b><span>Баға алдын ала белгілі ашық критериймен</span></div>
-    <div><b>ынсап</b><span>Бөтен сөзді өзіңдікі етпеу</span></div>
+  <div class="norms f">
+    <div><span class="mono">№190 бұйрық · Педагогикалық әдеп қағидалары · 7-т. 14)</span><ul><li>пәннің нақты саясаты мен талаптарын анықтау</li><li>академиялық адалдық бұзылса, шара қабылдау</li><li>академиялық әділетсіздікке жол бермейтін орта құру</li></ul></div>
+    <div><span class="mono">410-V Заң · Сыбайлас жемқорлыққа қарсы іс-қимыл туралы</span><ul><li><b>4-бап:</b> алдын алу шараларының басымдығы</li><li><b>5-бап:</b> сыбайлас жемқорлыққа төзбеушілік ахуалын қалыптастыру</li></ul></div>
   </div>
-  <p class="src f">Шәкәрім Құдайбердіұлы · «Үш анық», 1925 · ұжданның үш тірегі</p>
+  <p class="src f">Адалдықтың өлшемі — ешкім көрмей тұрғандағы әрекетің</p>
 </section>
 
 <!-- 05 -->
-<section class="slide light s-loop dim" data-title="Төрт қадам" data-light data-notes="Әр жазба жұмысы бір цикл бойынша өтеді.
-1 — мұғалім тапсырманы критерийімен бірге жариялайды.
-2 — оқушы «Өз сөзім» чек-парағымен өзі жазады.
-3 — ЖИ-ді қалай қолданғанын бағдаршаммен жариялайды.
-4 — алдымен өзін бағалайды, сосын мұғалім растайды.">
+<section class="slide light s-loop dim" data-title="Бір жұмыстың төрт қадамы" data-light data-notes="Мұны сабаққа айналдыру үшін «Ар ілімі» платформасын жасадым. Әр жазба жұмысы төрт қадаммен өтеді:
+1. Оқушы тапсырманы бағалау критерийлерімен бірге алады.
+2. «Өз сөзім» чек-парағымен жоспардан соңғы нұсқаға дейін жазады.
+3. ЖИ-ді қолданса, мұны жариялайды.
+4. Жұмысын алдымен өзі бағалайды, содан кейін мұғалімнің бағасы мен пікірін көреді.">
   <div class="loop in" aria-hidden="true">
     <svg viewBox="0 0 760 760">
       <circle cx="380" cy="380" r="300" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 10"/>
@@ -350,9 +403,11 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 06 -->
-<section class="slide s-decl" data-title="ЖИ декларациясы" data-notes="Жобаның жүрегі — ЖИ декларациясы.
-Жасыл: ЖИ қолданылмады. Сары: идея не тексеру үшін. Қызыл: мәтіннің бір бөлігін ЖИ жазды.
-Ең маңыздысы: ашық айтқан оқушы ешқашан жазаланбайды. Адалдықты тек жасыру бұзады.">
+<section class="slide s-decl" data-title="Үш түс" data-notes="Жариялау ЖИ-бағдаршам арқылы жүреді:
+- жасыл — ЖИ қолданылмады;
+- сары — ЖИ-ді идея іздеу не тексеру үшін қолдандым;
+- қызыл — мәтіннің бір бөлігін ЖИ жазды.
+Қызыл бөлікке балл қойылмайды, бірақ шын айтқаны үшін оқушы ешқашан жазаланбайды. Адалдықты тек жасыру бұзады.">
   <div>
     <span class="k in">05 · ЖИ декларациясы</span>
     <h2 class="H in d1">Үш түс.<br><em>Бір шарт:</em> шын айту.</h2>
@@ -366,9 +421,8 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 07 -->
-<section class="slide light s-proc" data-title="Жазу процесі" data-light data-notes="Платформа ЖИ-ді «ұстамайды», ол еңбекті көрсетеді.
-Жазу уақыты, терілген және қойылған таңбалар саналады. Мәтіннің жартысынан көбі дайын күйінде қойылса, мұғалімге «Ауызша тексеру» белгісі шығады.
-Бұл айып емес: оқушы черновигін Word-тан көшірген болуы мүмкін. Шешімді мұғалім әңгімеден кейін қабылдайды.">
+<section class="slide light s-proc" data-title="Мәтінді емес, еңбекті көреміз" data-light data-notes="Платформа ЖИ-ді «ұстамайды». Ол жұмыстың қалай жазылғанын көрсетеді: жазуға кеткен уақытты, пернетақтамен терілген және дайын күйінде қойылған мәтіннің көлемін. Мәтіннің жартысынан көбі дайын күйінде қойылса, маған «Ауызша тексеру» белгісі шығады.
+Бірақ бұл белгі — айып емес, әңгімеге шақыру. Оқушы бұл туралы алдын ала біледі, ал түпкі шешімді мен онымен сөйлескеннен кейін ғана қабылдаймын.">
   <span class="k in">06 · Жазу процесі</span>
   <h2 class="H in d1" style="font-size:96px">Мәтінді емес, <em>еңбекті</em> көреміз</h2>
   <div class="row">
@@ -383,8 +437,7 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 08 -->
-<section class="slide light s-crit" data-title="Ашық баға" data-light data-notes="Баға 10 балдық, бес критерий бойынша қойылады және тапсырмамен бірге жарияланады.
-Оқушы алдымен өзін бағалайды, мұғалім кейін растайды. Екі бағаның айырмасы азайған сайын бағалау әділ бола түседі.">
+<section class="slide light s-crit" data-title="10 балл. Бес критерий" data-light data-notes="Бағалау да ашық: 10 балл және бес критерий тапсырмамен бірге жарияланады. Олардың бесіншісі — адалдық, яғни бағдаршамның шын толтырылуы. Оқушы өзін бағалағаннан кейін ғана менің бағамды көреді. Екі бағаның айырмасы азайған сайын, бағалау соғұрлым әділ бола түседі.">
   <span class="k in">07 · Ашық баға</span>
   <h2 class="H in d1">10 балл. <em>Жасырын ештеңе жоқ.</em></h2>
   <div class="cbar in d2">
@@ -402,9 +455,7 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 09 -->
-<section class="slide s-bjb" data-title="БЖБ / ТЖБ" data-notes="Жиынтық бағалау да платформада өтеді: 9 тапсырма түрі, тест бөлігі автоматты тексеріледі.
-Оқушы басқа бетке не қосымшаға өтсе, мұғалімнің «Тікелей бақылау» экранында карточкасы қызарады, уақыты тіркеледі.
-Бұл да ұстап алу емес — әңгімеге себеп.">
+<section class="slide s-bjb" data-title="Жиынтық бағалау" data-notes="Жиынтық бағалау, яғни БЖБ мен ТЖБ, тоғыз тапсырма түрімен құрастырылады. Тест бөлігі автоматты тексеріледі, ал оқушы басқа бетке өтсе, менің экранымда бірден көрінеді.">
   <div>
     <span class="k in">08 · БЖБ және ТЖБ</span>
     <h2 class="H in d1" style="font-size:92px">Жиынтық бағалау <em>тікелей</em> бақылауда</h2>
@@ -418,8 +469,9 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 10 -->
-<section class="slide light s-lib" data-title="Әдебиет арқылы" data-light data-notes="Адалдықты әдебиет арқылы үйретеміз: 5–9-сыныптардың әдебиет бағдарламасындағы 16 шығарма: Алтынсарин әңгімелерінен «Қыз Жібек», «Құлагер», «Ұлпан», «Кенесары – Наурызбай» жырына дейін.
-Оған қоса 25 дайын тапсырма және «Адал азамат» бағдарламасы бойынша 12 өмірлік жағдаят.">
+<section class="slide light s-lib" data-title="Әр шығарма — ар сабағы" data-light data-notes="Платформаның өзегі — басында айтқан әдебиет. 5–9-сыныптардың әдебиет бағдарламасындағы 16 шығарма бойынша әдеби кейс бар. Сонымен қатар 25 дайын тапсырма және «Адал азамат» жобасы бойынша 12 жағдаят енгізілді. Кейіпкердің таңдауын талдаған оқушы кейін өзі сол таңдаудың алдында тұрады: досым көшірсе, не істеймін?
+Ата-аналар үшін ашық бағалаудың төрт қағидасы мен сыныптың адалдық келісімі жазылған. Ата-ана баласының жұмысын критерий бойынша көреді. Біздің ортақ ережеміз: баға сұралмайды және сыйлықпен шешілмейді.
+Әріптестерім платформаны кез келген пәнге бейімдей алады: тапсырма, критерий және БЖБ құрастырғышы пәнге тәуелді емес. [Қанша әріптес қолданады немесе қандай шеберлік сағат өтті: егер бар болса.]">
   <span class="k in">09 · Әдебиет арқылы</span>
   <div class="libtop"><h2 class="H in d1" style="font-size:80px;white-space:nowrap">Әр шығарма — <em>ар</em> сабағы</h2>
   <div class="nums in d2"><div><b>16</b><span>әдеби кейс</span></div><div><b>25</b><span>тапсырма</span></div><div><b>12</b><span>жағдаят</span></div></div></div>
@@ -433,8 +485,12 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 11 -->
-<section class="slide light s-meas" data-title="Өлшеу" data-light data-notes="Нәтижені сезіммен емес, дерекпен өлшейміз. Бес көрсеткіштің бәрі мұғалім панелінде автоматты есептеледі.
-Ең бастысы — «дейін» және «кейін» сауалнама индексі.">
+<section class="slide light s-meas" data-title="Нәтиже сезіммен емес, дерекпен" data-light data-notes="Нәтижені сезіммен емес, дерекпен өлшеймін. Барлық көрсеткішті платформа нақты жұмыстардан өзі есептейді.
+[Мысалы:]
+- Платформаға [n] сыныптан [n] оқушы тіркелді, [n] жұмыс тапсырылды.
+- Жұмыстардың [n]%-ында оқушылар ЖИ-ді қалай қолданғанын ашық жариялады.
+- Сауалнама индексі [«дейін» → «кейін»]. (Екінші кезең әлі өтпесе: «Бастапқы сауалнама өткізілді, қайта сауалнама тоқсан соңында жүргізіледі.»)
+[Бір нақты оқиға, оқушының атын атамай:] «Бір оқушы жұмысына қызыл белгі қойып, қай бөлігін ЖИ жазғанын өзі көрсетті. Келесі жұмысын толық өзі жазды. Мен үшін ең үлкен нәтиже осы.» (кідіріс)">
   <span class="k in">10 · Өлшеу</span>
   <h2 class="H in d1">Нәтиже <em>сезіммен</em> емес, дерекпен</h2>
   <div class="cols">
@@ -452,22 +508,10 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
   </div>
 </section>
 
-<!-- 12 -->
-<section class="slide s-live" data-title="Көрейік: платформа" data-notes="Енді платформаның өзін көрейік. Карточканы бассаңыз, платформа ашылады.
-Браузердің «Артқа» батырмасы немесе Alt+← презентацияның осы слайдына қайтарады.">
-  <span class="k in">11 · Платформа</span>
-  <h2 class="H in d1">Көрейік.</h2>
-  <div class="doors">
-    <a class="door f" href="../#/kiru"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">ОҚУШЫ</span><b>Оқушы кабинеті</b><span>Тапсырма, жазу процесі, декларация, мұғалім пікірі</span><kbd>1</kbd></a>
-    <a class="door f" href="../#/mugalim"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">МҰҒАЛІМ</span><b>Мұғалім панелі</b><span>Тексеру кезегі, «Ауызша тексеру», статистика</span><kbd>2</kbd></a>
-    <a class="door f" href="../#/keys"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">БАРЛЫҒЫНА</span><b>Кейстер мен жағдаяттар</b><span>10 шығарма, 12 «Адал азамат» жағдаяты</span><kbd>3</kbd></a>
-  </div>
-</section>
-
 <!-- 13 -->
-<section class="slide s-scale" data-title="Кез келген мектепке" data-notes="Жоба кез келген мектепке тегін таратылады. Мектептің өз Google кестесі мен GitHub Pages жеткілікті, іске қосуға шамамен 15 минут кетеді.
-Деректер мектептен шықпайды, оқушы PIN-дері шифрланып сақталады.">
-  <span class="k in">12 · Тарату</span>
+<section class="slide s-scale" data-title="Кез келген мектепке. Тегін." data-notes="Платформа кез келген мектепке тегін. Ол мектептің өз Google кестесінде жұмыс істейді, сондықтан деректер мектептен шықпайды. Оқушылардың аты жария етілмейді, ал парольдері шифрланып сақталады. Іске қосуға шамамен 15 минут кетеді: кесте ашу, мұғалімнің PIN-ін енгізу және сыныпқа QR-код тарату.
+Жобаны Алматы мектептеріне әдістемелік ұсыным ретінде таратуға дайынмын.">
+  <span class="k in">11 · Тарату</span>
   <h2 class="H in d1">Кез келген мектепке. <em>Тегін.</em></h2>
   <div class="sc3">
     <div class="f"><span class="n">01</span><b>Кесте ашу</b><p>Google кесте ашып, дайын серверлік кодты Apps Script-ке қою.</p></div>
@@ -478,8 +522,9 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
 </section>
 
 <!-- 14 -->
-<section class="slide s-end" data-title="Рақмет" data-text="Рақмет" data-notes="Абай айтқан «талап, еңбек, терең ойды» ешбір құрал алмастыра алмайды. Платформаның мақсаты — оқушының өз еңбегіне деген құрметін қалыптастыру.
-Назарларыңызға рақмет!">
+<section class="slide s-end" data-title="Қорытынды: Абай" data-text="Рақмет" data-notes="Қорыта айтқанда, мен оқушыларыма тыйым салудан гөрі сенім артуды таңдадым. Жасанды интеллект кез келген мәтінді жазып береді, бірақ өз ойыңды айтуға керек батылдық пен адалдықты ешбір құрал бермейді.
+Абай бір жарым ғасыр бұрын «Талап, еңбек, терең ой, қанағат, рақым ойлап қой» деген. Бүгін құрал өзгерді. (кідіріс) Бірақ ар өзгерген жоқ.
+Адалдық сабақтан басталады. Назарларыңызға рахмет!">
   <div>
     <span class="k in">Абай Құнанбайұлы</span>
     <p class="verse in d1">Талап, еңбек, терең ой,<br>Қанағат, рақым ойлап қой –<br>Бес асыл іс, көнсеңіз.</p>
@@ -487,6 +532,18 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
   </div>
   <div class="qrcard in d3"><div id="qr"></div><span>olimpiadkz.github.io/adal</span><small>Платформаға кіру</small></div>
 </section>
+<!-- қосымша -->
+<section class="slide s-live" data-title="Көрейік: платформа" data-notes="Қосымша слайд: сұрақ-жауап кезінде платформаны көрсету үшін. Карточканы бассаңыз, платформа ашылады.
+Браузердің «Артқа» батырмасы немесе Alt+← презентацияның осы слайдына қайтарады.">
+  <span class="k in">Қосымша · Сұрақтарға</span>
+  <h2 class="H in d1">Көрейік.</h2>
+  <div class="doors">
+    <a class="door f" href="../#/kiru"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">ОҚУШЫ</span><b>Оқушы кабинеті</b><span>Тапсырма, жазу процесі, декларация, мұғалім пікірі</span><kbd>1</kbd></a>
+    <a class="door f" href="../#/mugalim"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">МҰҒАЛІМ</span><b>Мұғалім панелі</b><span>Тексеру кезегі, «Ауызша тексеру», статистика</span><kbd>2</kbd></a>
+    <a class="door f" href="../#/keys"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mono">БАРЛЫҒЫНА</span><b>Кейстер мен жағдаяттар</b><span>16 шығарма, 12 «Адал азамат» жағдаяты</span><kbd>3</kbd></a>
+  </div>
+</section>
+
 </main>
 
 <div class="hud" id="hud">
@@ -609,6 +666,7 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
     if (sl.querySelector("#wd")) wd.start(); else wd.stop();
     clearInterval(monT); if (sl.querySelector("#mon") && !Ar.RM) monT = setInterval(monTick, 2600);
     if (sl.classList.contains("s-min")) stopwatch(); else clearInterval(swT);
+    $$("video").forEach(v => { if (!sl.contains(v)) v.pause(); });
   }
 
   /* ---------- навигация ---------- */
@@ -627,6 +685,8 @@ body.presenter .deck,body.presenter .hud,body.presenter #bg,body.presenter .glow
   }
   function go(d) {
     const fr = frags(i);
+    const vid = d > 0 && slides[i].querySelector("video");
+    if (vid && vid.paused && !vid.ended && vid.currentTime < 0.5) { vid.play(); return; }
     if (d > 0) { if (step < fr.length) { step++; render(); return; } if (i < N - 1) { i++; step = 0; enter(i); render(); } }
     else { if (step > 0) { step--; render(); return; } if (i > 0) { i--; step = frags(i).length; enter(i); render(); } }
   }
