@@ -13,35 +13,41 @@
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:block;src:url('assets/fonts/cormorant-garamond-cyrillic-500-italic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:block;src:url('assets/fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
 
-#s5{position:absolute;inset:0;overflow:hidden;background:#0b0709;color:#f3ece0;font-family:'Onest',sans-serif;}
-#s5 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 72% 38%,#3a0f1a 0%,#1a0a0e 42%,#0b0709 72%);}
+#s5{position:absolute;inset:0;overflow:hidden;background:#05071c;color:#f2f5ff;font-family:'Onest',sans-serif;}
+#s5 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 18% 30%,rgba(37,99,235,.55) 0%,transparent 70%),radial-gradient(ellipse 50% 55% at 85% 70%,rgba(168,38,200,.5) 0%,transparent 70%),radial-gradient(ellipse 90% 80% at 50% 50%,#0c1446 0%,#05071c 75%);}
+#s5 .floor{position:absolute;left:-30%;width:160%;bottom:-6%;height:52%;background-image:linear-gradient(rgba(129,140,248,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(129,140,248,.55) 2px,transparent 2px);background-size:140px 140px;transform:perspective(800px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 80%);mask-image:linear-gradient(to top,#000 0%,transparent 80%);}
+#s5 .fx{position:absolute;inset:0;}
+#s5 .tri{position:absolute;clip-path:polygon(50% 0,100% 100%,0 100%);}
 #s5 .disp{font-family:'Geologica',sans-serif;font-weight:900;letter-spacing:-0.02em;line-height:1.02;}
-#s5 .gold{color:#e3a83f;}
-#s5 .kick{font-family:'Geologica',sans-serif;font-weight:800;font-size:30px;letter-spacing:0.06em;color:#e3a83f;text-transform:uppercase;}
+#s5 .gold{color:#22d3ee;text-shadow:0 0 28px rgba(34,211,238,.55);}
+#s5 .grad{background:linear-gradient(90deg,#38bdf8,#818cf8 50%,#e14bd8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#s5 .kick{font-family:'Geologica',sans-serif;font-weight:800;font-size:30px;letter-spacing:0.06em;color:#22d3ee;text-transform:uppercase;}
 #s5 .abs{position:absolute;}
 
 
 #s5 .cap{left:150px;top:120px;font-size:84px;}
-#s5 .note{left:156px;top:236px;font-size:28px;color:#c9bcab;}
-#s5 .base{left:150px;top:900px;width:1620px;height:3px;background:rgba(243,236,224,.3);}
+#s5 .note{left:156px;top:236px;font-size:28px;color:#aab3d9;}
+#s5 .base{left:150px;top:840px;width:1620px;height:3px;background:rgba(56,189,248,.3);}
 #s5 .bar{width:300px;border-radius:12px 12px 0 0;transform-origin:50% 100%;}
-#s5 .bl{font-family:'Geologica';font-weight:800;font-size:54px;width:300px;text-align:center;top:920px;}
+#s5 .bl{font-family:'Geologica';font-weight:800;font-size:54px;width:300px;text-align:center;top:856px;}
 #s5 .side{left:1100px;top:440px;font-size:56px;line-height:1.3;width:700px;}
-#s5 .node{width:300px;height:300px;border-radius:50%;border:4px solid #f3ece0;display:flex;align-items:center;justify-content:center;font-family:'Geologica';font-weight:800;font-size:52px;top:330px;background:#1d1013;}
-#s5 .half{top:478px;height:8px;width:330px;background:#e3a83f;}
-#s5 .trust{left:0;right:0;top:390px;text-align:center;font-family:'Geologica';font-weight:900;font-size:64px;color:#e3a83f;}
+#s5 .node{width:300px;height:300px;border-radius:50%;border:4px solid #22d3ee;box-shadow:0 0 50px rgba(34,211,238,.45);display:flex;align-items:center;justify-content:center;font-family:'Geologica';font-weight:800;font-size:52px;top:330px;background:#111a4a;}
+#s5 .half{top:478px;height:8px;width:330px;background:#22d3ee;}
+#s5 .trust{left:0;right:0;top:390px;text-align:center;font-family:'Geologica';font-weight:900;font-size:64px;color:#22d3ee;}
 #s5 .foot{left:0;right:0;top:760px;text-align:center;font-size:60px;}
 
   </style>
   <div id="s5" data-composition-id="s5" data-width="1920" data-height="1080">
     <div class="bg"></div>
+    <div class="floor"></div>
+    <div class="fx"><div class="tri" id="s5-fx0" style="left:76px;top:361px;width:22px;height:27px;background:linear-gradient(160deg,#4ade80,rgba(5,7,28,.2));opacity:0.54"></div><div class="tri" id="s5-fx1" style="left:817px;top:52px;width:26px;height:32px;background:linear-gradient(160deg,#4ade80,rgba(5,7,28,.2));opacity:0.45"></div><div class="tri" id="s5-fx2" style="left:1269px;top:141px;width:26px;height:32px;background:linear-gradient(160deg,#22d3ee,rgba(5,7,28,.2));opacity:0.40"></div><div class="tri" id="s5-fx3" style="left:459px;top:64px;width:49px;height:61px;background:linear-gradient(160deg,#facc15,rgba(5,7,28,.2));opacity:0.56"></div><div class="tri" id="s5-fx4" style="left:1612px;top:325px;width:46px;height:57px;background:linear-gradient(160deg,#4ade80,rgba(5,7,28,.2));opacity:0.62"></div><div class="tri" id="s5-fx5" style="left:1723px;top:932px;width:45px;height:56px;background:linear-gradient(160deg,#e14bd8,rgba(5,7,28,.2));opacity:0.42"></div><div class="tri" id="s5-fx6" style="left:1482px;top:906px;width:33px;height:41px;background:linear-gradient(160deg,#4ade80,rgba(5,7,28,.2));opacity:0.56"></div><div class="tri" id="s5-fx7" style="left:881px;top:889px;width:56px;height:70px;background:linear-gradient(160deg,#38bdf8,rgba(5,7,28,.2));opacity:0.53"></div><div class="tri" id="s5-fx8" style="left:277px;top:788px;width:51px;height:63px;background:linear-gradient(160deg,#4ade80,rgba(5,7,28,.2));opacity:0.61"></div><div class="tri" id="s5-fx9" style="left:291px;top:227px;width:57px;height:71px;background:linear-gradient(160deg,#818cf8,rgba(5,7,28,.2));opacity:0.35"></div><div class="tri" id="s5-fx10" style="left:574px;top:842px;width:34px;height:42px;background:linear-gradient(160deg,#4ade80,rgba(5,7,28,.2));opacity:0.75"></div></div>
 
     <div id="s5-pa">
-      <div class="abs disp cap" id="s5-cap">Көшірілген мәтін</div>
+      <div class="abs disp cap" id="s5-cap">Көшірілген <span class="grad">мәтін</span></div>
       <div class="abs note" id="s5-note">шартты бейне, нақты дерек емес</div>
       <div class="abs base"></div>
-      <div class="abs bar" id="s5-bar1" style="left:300px;top:340px;height:560px;background:#c9bcab"></div>
-      <div class="abs bar" id="s5-bar2" style="left:720px;top:740px;height:160px;background:#e3a83f"></div>
+      <div class="abs bar" id="s5-bar1" style="left:300px;top:280px;height:560px;background:linear-gradient(180deg,#a5b4fc,#4f46e5);box-shadow:0 0 50px rgba(99,102,241,.55)"></div>
+      <div class="abs bar" id="s5-bar2" style="left:720px;top:680px;height:160px;background:linear-gradient(180deg,#67e8f9,#0891b2);box-shadow:0 0 50px rgba(34,211,238,.6)"></div>
       <div class="abs bl" style="left:300px">Баға</div>
       <div class="abs bl gold" style="left:720px">Білім</div>
       <div class="abs side" id="s5-s1">бағаны <b class="disp">көтереді</b></div>
@@ -81,6 +87,18 @@
     tl.to("#s5-trust",{color:"#f0563f",opacity:0.75,duration:0.5},7.75);
     tl.fromTo("#s5-foot",{opacity:0,y:20},{opacity:1,y:0,duration:0.45,ease:"power3.out"},7.8);
 
+    tl.fromTo("#s5-fx0",{y:0,rotation:-15},{y:-71,rotation:0,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx1",{y:0,rotation:18},{y:-77,rotation:3,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx2",{y:0,rotation:15},{y:-40,rotation:-26,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx3",{y:0,rotation:0},{y:-94,rotation:18,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx4",{y:0,rotation:-6},{y:-50,rotation:21,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx5",{y:0,rotation:3},{y:-73,rotation:11,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx6",{y:0,rotation:-18},{y:-67,rotation:-5,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx7",{y:0,rotation:-12},{y:-71,rotation:17,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx8",{y:0,rotation:-9},{y:-42,rotation:-25,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx9",{y:0,rotation:-12},{y:-95,rotation:19,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5-fx10",{y:0,rotation:-10},{y:-61,rotation:-3,duration:8.75,ease:"none"},0);
+    tl.fromTo("#s5 .floor",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px 140px",duration:8.75,ease:"none"},0);
     window.__timelines["s5"] = tl;
     })();
   </script>
