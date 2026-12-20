@@ -269,6 +269,28 @@ body.presenter .chrome{display:none}
 .s-lib .shelf .bk{transform:scaleY(0)}
 .s-lib.on .shelf .bk{transform:none}
 
+
+/* ---------- Адал азамат ---------- */
+.s-civ{flex-direction:row;align-items:center;gap:70px}
+.s-civ .l{flex:1;min-width:0}
+.s-civ .H{font-size:92px}
+.s-civ .lead{font-size:28px;margin-top:34px;max-width:20em}
+.s-civ .twelve{display:flex;align-items:center;gap:26px;margin-top:40px}
+.s-civ .twelve b{font-family:var(--head);font-weight:900;font-size:150px;line-height:.8;letter-spacing:-.06em}
+.s-civ .twelve span{font-size:24px;line-height:1.3;color:var(--ink2)}
+.s-civ .aud{display:grid;gap:12px;margin-top:40px}
+.s-civ .aud div{display:flex;gap:16px;align-items:baseline;padding:16px 22px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--rule),0 14px 30px -22px rgb(30 25 45/.3);font-size:21px;color:var(--ink2)}
+.s-civ .aud .mono{font-size:13px;color:var(--cr);letter-spacing:.14em;flex:none;width:150px}
+.stack{position:relative;width:820px;height:760px;flex:none}
+.stack .c{position:absolute;border-radius:24px;overflow:hidden;box-shadow:var(--sh);background:#fff;width:640px}
+.stack .c img{width:100%}
+.stack .c3{right:0;top:0;transform:rotate(5deg);opacity:.9}
+.stack .c2{left:0;top:150px;transform:rotate(-4deg)}
+.stack .c1{right:20px;bottom:0;width:700px;transform:rotate(1deg)}
+.s-civ.on .stack .c1{animation:bob2 7s ease-in-out infinite 1.4s}
+@keyframes bob2{50%{transform:rotate(1deg) translateY(-10px)}}
+.stack .tag{position:absolute;right:40px;bottom:-18px;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:#16a34a;color:#fff;font-family:var(--head);font-weight:800;font-size:21px;box-shadow:0 20px 40px -16px rgb(22 163 74/.7)}
+
 /* ---------- Өлшеу ---------- */
 .s-meas{flex-direction:row;align-items:center;gap:80px}
 .s-meas .l{flex:1}
@@ -573,9 +595,7 @@ body.presenter{background:#0b0709;color:var(--on-night)}
 </section>
 
 <!-- 11 · Кітап сөресі -->
-<section class="slide s-lib" data-title="Әр шығарма — ар сабағы" data-notes="Платформаның өзегі — басында айтқан әдебиет. 5–9-сыныптардың әдебиет бағдарламасындағы 16 шығарма бойынша әдеби кейс бар. Сонымен қатар 25 дайын тапсырма және «Адал азамат» жобасы бойынша 12 жағдаят енгізілді. Кейіпкердің таңдауын талдаған оқушы кейін өзі сол таңдаудың алдында тұрады: досым көшірсе, не істеймін?
-Ата-аналар үшін ашық бағалаудың төрт қағидасы мен сыныптың адалдық келісімі жазылған. Ата-ана баласының жұмысын критерий бойынша көреді. Біздің ортақ ережеміз: баға сұралмайды және сыйлықпен шешілмейді.
-Әріптестерім платформаны кез келген пәнге бейімдей алады: тапсырма, критерий және БЖБ құрастырғышы пәнге тәуелді емес. [Қанша әріптес қолданады немесе қандай шеберлік сағат өтті: егер бар болса.]">
+<section class="slide s-lib" data-title="Әр шығарма — ар сабағы" data-notes="Платформаның өзегі — басында айтқан әдебиет. 5–9-сыныптардың әдебиет бағдарламасындағы 16 шығарма бойынша әдеби кейс бар. Сонымен қатар 25 дайын тапсырма және «Адал азамат» жобасы бойынша 12 жағдаят енгізілді.">
   <div class="mesh" aria-hidden="true"><i style="right:-200px;top:-300px;width:1000px;height:700px;background:#ffd27a;--o:.4"></i></div>
   <span class="kick in"><b>09</b>Әдебиет арқылы</span>
   <div class="top">
@@ -612,6 +632,29 @@ body.presenter{background:#0b0709;color:var(--on-night)}
   </div>
 </section>
 
+<!-- 11б · Адал азамат -->
+<section class="slide s-civ" data-title="Адал азамат: сен не істер едің?" data-notes="Кейіпкердің таңдауын талдаған оқушы кейін өзі сол таңдаудың алдында тұрады: досым көшірсе, не істеймін?
+Ата-аналар үшін ашық бағалаудың төрт қағидасы мен сыныптың адалдық келісімі жазылған. Ата-ана баласының жұмысын критерий бойынша көреді. Біздің ортақ ережеміз: баға сұралмайды және сыйлықпен шешілмейді.
+Әріптестерім платформаны кез келген пәнге бейімдей алады: тапсырма, критерий және БЖБ құрастырғышы пәнге тәуелді емес. [Қанша әріптес қолданады немесе қандай шеберлік сағат өтті: егер бар болса.]">
+  <div class="mesh" aria-hidden="true"><i style="right:-200px;top:-300px;width:1000px;height:800px;background:#7be3a8;--o:.32"></i><i style="left:-300px;bottom:-400px;width:900px;height:700px;background:#ffd27a;--o:.4"></i></div>
+  <div class="l">
+    <span class="kick in"><b>10</b>«Адал азамат» жағдаяттары</span>
+    <h2 class="H in d1">Кейіпкердің таңдауынан —<br><em>өз таңдауыңа</em></h2>
+    <div class="twelve in d2"><b class="g">12</b><span>өмірлік жағдаят.<br>Оқушы таңдайды, платформа бірден түсіндіреді.</span></div>
+    <div class="aud">
+      <div class="f"><span class="mono">МҰҒАЛІМГЕ</span>Жауаптар «Статистикаға» жалпы сан түрінде түседі</div>
+      <div class="f"><span class="mono">АТА-АНАҒА</span>Баға сұралмайды, сыйлықпен шешілмейді</div>
+      <div class="f"><span class="mono">ӘРІПТЕСКЕ</span>Тапсырма, критерий, БЖБ кез келген пәнге бейімделеді</div>
+    </div>
+  </div>
+  <div class="stack in d2">
+    <div class="c c3"><img src="shots/sit3.webp" alt=""></div>
+    <div class="c c2"><img src="shots/sit2.webp" alt=""></div>
+    <div class="c c1"><img src="shots/sit1.webp" alt="«Адал азамат» жағдаяты: досың ЖИ жазған эссені өзінікі деп тапсырды, сен не істейсің?"></div>
+    <span class="tag">✓ Дұрыс шешім · түсіндірмесі бірден</span>
+  </div>
+</section>
+
 <!-- 12 · Өлшеу -->
 <section class="slide s-meas" data-title="Нәтиже сезіммен емес, дерекпен" data-notes="Нәтижені сезіммен емес, дерекпен өлшеймін. Барлық көрсеткішті платформа нақты жұмыстардан өзі есептейді.
 [Мысалы:]
@@ -621,7 +664,7 @@ body.presenter{background:#0b0709;color:var(--on-night)}
 [Бір нақты оқиға, оқушының атын атамай:] «Бір оқушы жұмысына қызыл белгі қойып, қай бөлігін ЖИ жазғанын өзі көрсетті. Келесі жұмысын толық өзі жазды. Мен үшін ең үлкен нәтиже осы.» (кідіріс)">
   <div class="mesh" aria-hidden="true"><i style="right:-200px;top:-200px;width:1000px;height:900px;background:#9db4ff;--o:.35"></i><i style="left:-300px;bottom:-400px;width:900px;height:700px;background:#ffd27a;--o:.35"></i></div>
   <div class="l">
-    <span class="kick in"><b>10</b>Өлшеу</span>
+    <span class="kick in"><b>11</b>Өлшеу</span>
     <h2 class="H in d1">Нәтиже <em>сезіммен</em><br>емес, дерекпен</h2>
     <ul class="ind in d2">
       <li><i>01</i><b>Сауалнама индексі</b><p>«дейін» → «кейін», 8 сұрақ, 1–5 шкала</p></li>
@@ -642,7 +685,7 @@ body.presenter{background:#0b0709;color:var(--on-night)}
 Жобаны Алматы мектептеріне әдістемелік ұсыным ретінде таратуға дайынмын.">
   <div class="mesh" aria-hidden="true"><i style="right:-100px;top:-200px;width:900px;height:900px;background:#ffc76b;--o:.45"></i><i style="right:300px;bottom:-400px;width:800px;height:700px;background:#ff8a9c;--o:.3"></i></div>
   <div class="l">
-    <span class="kick in"><b>11</b>Тарату</span>
+    <span class="kick in"><b>12</b>Тарату</span>
     <h2 class="H in d1">Кез келген мектепке. <em>Тегін.</em></h2>
     <div class="zero in d2"><div><b class="g">0 ₸</b><span>құны</span></div><div><b>≈15</b><span>минутта іске қосылады</span></div></div>
     <div class="sc3">
@@ -660,7 +703,7 @@ body.presenter{background:#0b0709;color:var(--on-night)}
 Абай бір жарым ғасыр бұрын «Талап, еңбек, терең ой, қанағат, рақым ойлап қой» деген. Бүгін құрал өзгерді. (кідіріс) Бірақ ар өзгерген жоқ.
 Адалдық сабақтан басталады. Назарларыңызға рахмет!">
   <div class="mesh" aria-hidden="true"><i style="left:-300px;top:-300px;width:1100px;height:800px;background:#f0a531;--o:.22"></i><i style="right:-300px;bottom:-400px;width:1100px;height:900px;background:#d4203f;--o:.3"></i></div>
-  <span class="kick in"><b>12</b>Абай Құнанбайұлы</span>
+  <span class="kick in"><b>13</b>Абай Құнанбайұлы</span>
   <p class="verse in d1">Талап, еңбек, терең ой,<br>Қанағат, рақым ойлап қой –<br><span>Бес асыл іс, көнсеңіз.</span></p>
   <cite class="in d2">«Ғылым таппай мақтанба», 1886</cite>
   <p class="last in d3">Адалдық <span class="g">сабақтан</span> басталады.</p>
@@ -685,7 +728,7 @@ body.presenter{background:#0b0709;color:var(--on-night)}
 <div class="hud" id="hud">
   <button id="prev" aria-label="Алдыңғы слайд">←</button>
   <button id="next" aria-label="Келесі слайд">→</button>
-  <span id="cnt">01 / 15</span>
+  <span id="cnt">01 / 16</span>
   <div class="prog"><i id="bar"></i></div>
   <span class="timer" id="tm" title="T — таймер, R — қайта бастау" role="timer">10:00</span>
   <button id="ovb" aria-label="Слайдтар тізімі (O)">☰</button>
@@ -697,7 +740,7 @@ body.presenter{background:#0b0709;color:var(--on-night)}
   <p class="keys"><kbd>→</kbd> <kbd>Space</kbd> келесі · <kbd>←</kbd> алдыңғы · <kbd>F</kbd> толық экран · <kbd>T</kbd> таймер · <kbd>R</kbd> таймерді қайта бастау · <kbd>P</kbd> баяндамашы терезесі · <kbd>B</kbd> қара экран · <kbd>O</kbd> осы тізім · <kbd>Esc</kbd> жабу</p></div>
 
 <div class="pv" id="pv">
-  <div class="card"><span class="mono" id="pvN">СЛАЙД 1 / 15</span><h1 id="pvT"></h1><div class="notes" id="pvNotes"></div></div>
+  <div class="card"><span class="mono" id="pvN">СЛАЙД 1 / 16</span><h1 id="pvT"></h1><div class="notes" id="pvNotes"></div></div>
   <div style="display:flex;flex-direction:column;gap:28px">
     <div class="card"><span class="mono">ТАЙМЕР</span><div class="big" id="pvTm">10:00</div><span class="mono" id="pvClock"></span></div>
     <div class="card"><span class="mono">КЕЛЕСІ СЛАЙД</span><div class="nx" id="pvNext"></div></div>

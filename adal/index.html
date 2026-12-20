@@ -1620,7 +1620,7 @@ function notReady(){
     <div class="cta" style="margin-top:14px"><a class="btn" href="#/keys">Әдеби кейстер</a><a class="btn ghost" href="#/ata-ana">Ата-аналарға</a></div></div></div></div>`;
 }
 /* ---------- Оқушы ---------- */
-function pLogin(){
+function pLogin(pre){
   if (!READY) return notReady();
   if (token()) { location.hash = "#/kabinet"; return; }
   app.innerHTML = `<div class="page"><div class="wrap" style="max-width:520px">
@@ -1630,6 +1630,8 @@ function pLogin(){
       <label class="lb" for="lp">Пароль</label><input type="password" id="lp" required autocomplete="current-password" maxlength="20">
       <p class="err" id="le"></p><button class="btn" style="width:100%">Кіру</button>
       <p class="small muted" style="margin-top:12px">Логиніңді не пароліңді ұмытсаң, мұғаліміңе айт: ол жаңа пароль береді.</p></form></div></div>`;
+  // QR-карточкадан келсе (#/kiru/<логин>), логин дайын тұрады
+  if (pre && /^[a-z0-9._-]{2,40}$/i.test(pre)) { $("#ll").value = pre.toLowerCase(); $("#lp").focus(); }
   $("#lf").addEventListener("submit", async e => {
     e.preventDefault(); const btn = $("#lf button"); btn.disabled = true;
     const r = await api("login", { login:$("#ll").value.trim().toLowerCase(), pin:$("#lp").value });
