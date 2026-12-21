@@ -235,7 +235,7 @@ ROUTES[""] = async (main) => {
       <h1 class="lp-h1">Ертеңгі сабаққа<br><em>бәрі дайын.</em></h1>
       <p class="lp-sub">5–9-сыныптың қазақ тілі мен әдебиетіне арналған толық сабақ жинағы: интерактивті слайд, ҚМЖ, көрнекілік және БЖБ — бір кабинетте.</p>
       <div class="lp-cta">
-        ${L.some(l => l.f) ? `<button class="btn gold lg" id="heroDemo">${ICON.play} Тегін сабақты көру</button>` : ""}
+        ${L.some(l => l.f) ? `<button class="btn gold lg" data-scroll="free">${ICON.play} Тегін сабақты көру</button>` : ""}
         <button class="btn lp-btn-line lg" data-scroll="catalog">${ICON.book} Сыныптар мен сабақтар</button>
       </div>
       <p class="lp-micro">${ICON.check} Тегін сабақ тіркелусіз ашылады <span>·</span> ${ICON.check} ҚМЖ Word-та <span>·</span> ${ICON.check} Көрнекілік A4</p>
@@ -304,6 +304,7 @@ ROUTES[""] = async (main) => {
     </div>
   </section>
 
+  ${freeSection(L)}
   <section class="section dark lp-cat" id="catalog"><div class="wrap">
     <div class="lp-head"><span class="eyebrow">Сыныптар мен пәндер</span><h2 class="h-sec">Алдымен <em>көріп алыңыз</em></h2><p class="lead">Сыныбыңызды таңдаңыз. Әр пәннің 2 сабағы тегін ашық — тіркелудің қажеті жоқ.</p></div>
     <div class="gtabs" role="tablist" id="gTabs">${GRADES.map((g, i) => `<button class="gtab" role="tab" aria-selected="${i === 0}" data-g="${g}">${g}-сынып</button>`).join("")}</div>
@@ -402,7 +403,7 @@ ROUTES[""] = async (main) => {
   drawGrade(5);
   lpStage();
   drawPicker(new Set(LS.get("sl-cart") || []));
-  const demo = $("#heroDemo"); if (demo) demo.onclick = () => { const f = PUB.lessons.find(l => l.f); if (f) openFree(f); };
+  $$("#free [data-free]").forEach(b => b.onclick = () => openFree(PUB.lessons.find(z => z.id === b.dataset.free)));
   if (PUB.offline) toast(PUB.offline, "bad");
 };
 
@@ -427,6 +428,23 @@ function lpStage() {
     $$(".lp .lp-head, .lp-metrics-g, .lp-cmp-c, .bx, .lp-anat, .lp-steps li, .lp-final-c").forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(el) });
   }
   addEventListener("resize", () => show(cur), { passive: true });
+}
+
+/* басты бет: барлық сыныптың тегін сабақтары */
+function freeSection(L) {
+  const F = L.filter(l => l.f); if (!F.length) return "";
+  const PUBN = { "": "Арман-ПВ", ata: "Атамұра" };
+  const rows = GRADES.map(g => {
+    const items = F.filter(l => l.g === g).sort((a, b) => (a.p || "").localeCompare(b.p || "") || b.s.localeCompare(a.s) || a.q - b.q || a.n - b.n);
+    if (!items.length) return "";
+    return `<div class="fr-row"><div class="fr-g">${g}<small>сынып</small></div><div class="fr-items">${items.map(l =>
+      `<button class="fr-it ${l.s}" data-free="${esc(l.id)}"><span class="fr-k">${SUBJ_SHORT[l.s]} · ${PUBN[l.p || ""] || ""}</span><b>${esc(l.t)}</b><i>${ICON.play}</i></button>`).join("")}</div></div>`;
+  }).join("");
+  return `<section class="section lp-free" id="free"><div class="wrap">
+    <div class="lp-head"><span class="eyebrow">Тегін сабақтар</span><h2 class="h-sec">Әр сыныптан <em>ашып көріңіз</em></h2><p class="lead">5–9-сыныптың әр пәнінен 2 сабақ тегін — тіркелусіз, бірден ашылады.</p></div>
+    ${rows}
+  </div></section>
+`;
 }
 
 function subjCard(p) {
