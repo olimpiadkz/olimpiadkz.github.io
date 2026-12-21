@@ -231,15 +231,14 @@ ROUTES[""] = async (main) => {
   <section class="lp-hero">
     <div class="lp-glow" aria-hidden="true"></div>
     <div class="wrap lp-hero-in">
-      ${promos().length ? `<a class="lp-chip promo" href="#" data-scroll="price"><span class="lp-chip-dot"></span>🎁 ${promoUntil(promos()[0])}ға дейін: 5–9-сыныптың барлық пәні — <b>${money(Math.min(...promos().map(p => p.price)))}</b> <span class="lp-chip-go">Алу →</span></a>`
-        : `<a class="lp-chip" href="#" data-scroll="catalog"><span class="lp-chip-dot"></span>Арман-ПВ және Атамұра оқулықтары бойынша <span class="lp-chip-go">Сыныптар →</span></a>`}
+      <a class="lp-chip" href="#" data-scroll="catalog"><span class="lp-chip-dot"></span>Арман-ПВ және Атамұра · әр пәннен 2 тегін сабақ <span class="lp-chip-go">Көру →</span></a>
       <h1 class="lp-h1">Ертеңгі сабаққа<br><em>бәрі дайын.</em></h1>
       <p class="lp-sub">5–9-сыныптың қазақ тілі мен әдебиетіне арналған толық сабақ жинағы: интерактивті слайд, ҚМЖ, көрнекілік және БЖБ — бір кабинетте.</p>
       <div class="lp-cta">
-        <button class="btn gold lg" data-scroll="price">Пакет таңдау ${ICON.right}</button>
-        ${L.some(l => l.f) ? `<button class="btn lp-btn-line lg" id="heroDemo">${ICON.play} Тегін сабақты көру</button>` : `<button class="btn lp-btn-line lg" data-scroll="catalog">${ICON.book} Сабақтар тізімі</button>`}
+        ${L.some(l => l.f) ? `<button class="btn gold lg" id="heroDemo">${ICON.play} Тегін сабақты көру</button>` : ""}
+        <button class="btn lp-btn-line lg" data-scroll="catalog">${ICON.book} Сыныптар мен сабақтар</button>
       </div>
-      <p class="lp-micro">${ICON.check} Kaspi арқылы төлем <span>·</span> ${ICON.check} Логин сол күні <span>·</span> ${ICON.check} Word-та өңделеді</p>
+      <p class="lp-micro">${ICON.check} Тегін сабақ тіркелусіз ашылады <span>·</span> ${ICON.check} ҚМЖ Word-та <span>·</span> ${ICON.check} Көрнекілік A4</p>
     </div>
 
     <div class="wrap lp-stage-w">
@@ -305,20 +304,11 @@ ROUTES[""] = async (main) => {
     </div>
   </section>
 
-  <section class="lp-metrics"><div class="wrap lp-metrics-g">
-    ${[[ready, "дайын сабақ"], [subjReady, "сынып · пән"], [visN, "көрнекілік"], ["5–9", "сынып"]].filter(m => m[0]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
-  </div></section>
-
-  <section class="section lp-cmp-s"><div class="wrap">
-    <div class="lp-head c"><span class="eyebrow">Неге Ертең</span><h2 class="h-sec">Кешкі дайындық — <em>бес минут</em></h2><p class="lead">Сабаққа дайындалуға кететін уақытыңызды отбасыңызға, демалысқа қалдырыңыз.</p></div>
-    <div class="lp-cmp">
-      <div class="lp-cmp-c old"><small>Әдеттегі кеш</small>
-        <ul><li><span>Слайд жасау</span><b>~60 мин</b></li><li><span>ҚМЖ толтыру</span><b>~40 мин</b></li><li><span>Сурет, плакат іздеу</span><b>~30 мин</b></li><li><span>БЖБ құрастыру</span><b>~60 мин</b></li></ul>
-        <div class="tot"><span>Барлығы</span><b>≈ 3 сағат</b></div></div>
-      <div class="lp-cmp-c new"><small>Ертеңмен</small>
-        <ul><li><span>Сабақты ашу</span><b>1 мин</b></li><li><span>ҚМЖ жүктеу</span><b>1 мин</b></li><li><span>Көрнекілікті шығару</span><b>1 мин</b></li><li><span>БЖБ жинау</span><b>2 мин</b></li></ul>
-        <div class="tot"><span>Барлығы</span><b>5 минут</b></div></div>
-    </div>
+  <section class="section dark lp-cat" id="catalog"><div class="wrap">
+    <div class="lp-head"><span class="eyebrow">Сыныптар мен пәндер</span><h2 class="h-sec">Алдымен <em>көріп алыңыз</em></h2><p class="lead">Сыныбыңызды таңдаңыз. Әр пәннің 2 сабағы тегін ашық — тіркелудің қажеті жоқ.</p></div>
+    <div class="gtabs" role="tablist" id="gTabs">${GRADES.map((g, i) => `<button class="gtab" role="tab" aria-selected="${i === 0}" data-g="${g}">${g}-сынып</button>`).join("")}</div>
+    <div class="grid2" id="gCards"></div>
+    <p class="lp-cat-next">Сабақтар ұнады ма? <button class="btn light sm" data-scroll="price">Бағасын көру ${ICON.right}</button></p>
   </div></section>
 
   <section class="section" id="inside"><div class="wrap">
@@ -337,6 +327,22 @@ ROUTES[""] = async (main) => {
     </div>
   </div></section>
 
+  <section class="lp-metrics"><div class="wrap lp-metrics-g">
+    ${[[ready, "дайын сабақ"], [subjReady, "сынып · пән"], [visN, "көрнекілік"], ["5–9", "сынып"]].filter(m => m[0]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
+  </div></section>
+
+  <section class="section lp-cmp-s"><div class="wrap">
+    <div class="lp-head c"><span class="eyebrow">Неге Ертең</span><h2 class="h-sec">Кешкі дайындық — <em>бес минут</em></h2><p class="lead">Сабаққа дайындалуға кететін уақытыңызды отбасыңызға, демалысқа қалдырыңыз.</p></div>
+    <div class="lp-cmp">
+      <div class="lp-cmp-c old"><small>Әдеттегі кеш</small>
+        <ul><li><span>Слайд жасау</span><b>~60 мин</b></li><li><span>ҚМЖ толтыру</span><b>~40 мин</b></li><li><span>Сурет, плакат іздеу</span><b>~30 мин</b></li><li><span>БЖБ құрастыру</span><b>~60 мин</b></li></ul>
+        <div class="tot"><span>Барлығы</span><b>≈ 3 сағат</b></div></div>
+      <div class="lp-cmp-c new"><small>Ертеңмен</small>
+        <ul><li><span>Сабақты ашу</span><b>1 мин</b></li><li><span>ҚМЖ жүктеу</span><b>1 мин</b></li><li><span>Көрнекілікті шығару</span><b>1 мин</b></li><li><span>БЖБ жинау</span><b>2 мин</b></li></ul>
+        <div class="tot"><span>Барлығы</span><b>5 минут</b></div></div>
+    </div>
+  </div></section>
+
   <section class="section lp-anat-s"><div class="wrap">
     <div class="lp-head"><span class="eyebrow">Сабақ анатомиясы</span><h2 class="h-sec">45 минуттың <em>әр сәті</em> ойластырылған</h2><p class="lead">Слайд сабақтың барлық кезеңін қамтиды — сізге тек сыныпқа кіру қалады.</p></div>
     <div class="lp-anat">
@@ -346,12 +352,6 @@ ROUTES[""] = async (main) => {
       <div style="--w:15"><b>15′</b><h4>Бекіту</h4><p>Деңгейлік тапсырма, ойын</p></div>
       <div style="--w:8"><b>8′</b><h4>Бағалау · рефлексия</h4><p>Дескриптор, кері байланыс</p></div>
     </div>
-  </div></section>
-
-  <section class="section dark lp-cat" id="catalog"><div class="wrap">
-    <div class="lp-head"><span class="eyebrow">Сыныптар мен пәндер</span><h2 class="h-sec">Сыныбыңызды <em>таңдаңыз</em></h2><p class="lead">Қазақ тілі мен әдебиет бөлек сатылады. Сатып алған пәндеріңіз ғана кабинетіңізде ашылады.</p></div>
-    <div class="gtabs" role="tablist" id="gTabs">${GRADES.map((g, i) => `<button class="gtab" role="tab" aria-selected="${i === 0}" data-g="${g}">${g}-сынып</button>`).join("")}</div>
-    <div class="grid2" id="gCards"></div>
   </div></section>
 
   <section class="section" id="price"><div class="wrap">
@@ -389,7 +389,7 @@ ROUTES[""] = async (main) => {
     <span class="eyebrow">Ертең</span>
     <h2>Ертеңгі сабаққа<br><em>бүгін дайын болыңыз.</em></h2>
     <p>Пәнді таңдаңыз — логин сол күні келеді.</p>
-    <div class="lp-cta"><button class="btn gold lg" data-scroll="price">Пакет таңдау ${ICON.right}</button><button class="btn lp-btn-line lg" data-go="login">Кабинетке кіру</button></div>
+    <div class="lp-cta"><button class="btn gold lg" data-scroll="price">Пакет таңдау ${ICON.right}</button><button class="btn lp-btn-line lg" data-scroll="catalog">Тегін сабақтар</button><button class="btn lp-btn-line lg" data-go="login">Кабинетке кіру</button></div>
   </div></div></section>
   </div>
   ${footer()}`;
@@ -433,17 +433,15 @@ function subjCard(p) {
   const g = p.grade, s = p.subject;
   const L = pubLessons(p), q3 = L.filter(l => l.q === 3).length, q4 = L.filter(l => l.q === 4).length;
   const vis = (PUB.visual_counts || {})[g + "-" + s + (p.pk ? "-" + p.pk : "")] || 0;
-  const free = L.find(l => l.f);
+  const frees = L.filter(l => l.f).slice(0, 2);
   return `<article class="subj ${s}">
     <div class="row"><span class="tag ${s}">${SUBJ[s]}</span>${p && p.publisher ? `<span class="tag">${esc(p.publisher)}</span>` : ""}${L.length ? `<span class="tag ok">Дайын</span>` : `<span class="tag warn">Дайындалуда</span>`}</div>
     <div><h3>${g}-сынып · ${SUBJ[s]}</h3><p class="pub">3–4-тоқсан${vis ? ` · ${vis} көрнекілік` : ""}</p></div>
     <div class="qbar"><div class="qb ${q3 ? "" : "soon"}"><small>3-тоқсан</small><b>${q3 ? q3 + " сабақ" : "жақында"}</b></div><div class="qb ${q4 ? "" : "soon"}"><small>4-тоқсан</small><b>${q4 ? q4 + " сабақ" : "жақында"}</b></div></div>
-    ${L.length ? `<ul class="lst">${L.slice(0, 8).map(l => `<li><span>${l.q}.${lessonNo(l)}</span>${esc(l.t)}</li>`).join("")}</ul>` : `<p class="muted small">Сабақтар осы пәнге кезең-кезеңімен қосылады.</p>`}
+    ${L.length ? `<ul class="lst">${L.slice(0, 8).map(l => `<li${l.f ? ` class="fr" onclick="openFree(PUB.lessons.find(z=>z.id==='${l.id}'))"` : ""}><span>${l.q}.${lessonNo(l)}</span>${esc(l.t)}${l.f ? ` <em class="frt">тегін</em>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Сабақтар осы пәнге кезең-кезеңімен қосылады.</p>`}
     <div class="foot">
-      ${p ? `<span class="price">${money(p.price)} <small>/ 2 тоқсан</small></span>` : ""}<span class="sp"></span>
-      ${L.length ? `<button class="btn light sm" data-go="p/${p.id}">Тізімді көру</button>` : ""}
-      ${free ? `<button class="btn ghost sm" onclick="openFree(PUB.lessons.find(l=>l.id==='${free.id}'))">${ICON.play} Тегін сабақ</button>` : ""}
-      ${p ? `<button class="btn gold sm" onclick="addToCart('${p.id}')">Таңдау</button>` : ""}
+      ${frees.map((l, i) => `<button class="btn ${i ? "ghost" : "gold"} sm" onclick="openFree(PUB.lessons.find(z=>z.id==='${l.id}'))">${ICON.play} Тегін сабақ ${frees.length > 1 ? i + 1 : ""}</button>`).join("")}<span class="sp"></span>
+      ${L.length ? `<button class="btn light sm" data-go="p/${p.id}">Барлық тізім</button>` : ""}
     </div></article>`;
 }
 function addToCart(id) {
@@ -541,7 +539,7 @@ function footer() {
     <div class="ft-g">
       <div class="ft-brand"><div class="logo">${$(".logo-word").outerHTML}</div>
         <p>Қазақ тілі мен әдебиеті мұғалімдеріне арналған дайын сабақтар платформасы.</p></div>
-      <div><b>Бөлімдер</b><a href="#" data-scroll="inside">Ішінде не бар</a><a href="#" data-scroll="catalog">Сыныптар</a><a href="#" data-scroll="price">Баға</a><a href="#" data-scroll="faq">Сұрақтар</a></div>
+      <div><b>Бөлімдер</b><a href="#" data-scroll="catalog">Сыныптар</a><a href="#" data-scroll="inside">Ішінде не бар</a><a href="#" data-scroll="price">Баға</a><a href="#" data-scroll="faq">Сұрақтар</a></div>
       <div><b>Кабинет</b><a href="#login">Кіру</a><a href="#" data-scroll="price">Сатып алу</a></div>
       <div><b>Байланыс</b>${st.contact_phone ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp: ${esc(fmtPhone(st.contact_phone))}</a>` : "<span>WhatsApp нөмірі жақында қосылады</span>"}${st.contact_text ? `<span>${esc(st.contact_text)}</span>` : ""}</div>
     </div>
