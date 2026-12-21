@@ -142,20 +142,39 @@ const prodOf = x => subjProducts().find(p => inProd(x, p));
 const prodLabel = p => `${p.grade}-сынып · ${SUBJ[p.subject]}${p.pk ? " · " + p.publisher : ""}`;
 const pubLessons = p => PUB.lessons.filter(l => inProd(l, p));
 
+/* акция: мерзімі бар жиынтықтар (ends_at) */
+const promos = () => PUB.products.filter(p => p.kind === "bundle" && p.ends_at && new Date(p.ends_at) > new Date() && p.includes.every(id => prodById(id)));
+const daysLeft = p => Math.max(1, Math.ceil((new Date(p.ends_at) - new Date()) / 864e5));
+const promoUntil = p => { const f = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Almaty", day: "numeric", month: "numeric" }).formatToParts(new Date(p.ends_at)).map(x => [x.type, x.value])); return +f.day + " " + ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"][f.month - 1]; };
+
 /* баға: таңдалған пәндерге ең тиімді жиынтықты табу */
 function quote(sel) {
   const subj = subjProducts(), price = id => (prodById(id) || {}).price || 0;
   const want = [...sel].filter(id => prodById(id));
   const full = want.reduce((a, id) => a + price(id), 0);
-  const bundles = PUB.products.filter(p => p.kind === "bundle" && p.includes.length && p.includes.every(id => prodById(id)));
-  const rest = new Set(want), items = [];
-  bundles.sort((a, b) => b.includes.length - a.includes.length);
-  for (const b of bundles) {
-    if (b.includes.every(id => rest.has(id)) && b.price < b.includes.reduce((a, id) => a + price(id), 0)) {
-      items.push(b.id); b.includes.forEach(id => rest.delete(id));
+  const wantS = new Set(want.filter(id => prodById(id).kind === "subject"));
+  // таңдалған пәндерді толық қамтитын, өзіне тиімді жиынтықтар
+  const bundles = PUB.products.filter(p => p.kind === "bundle" && p.includes.length && p.includes.every(id => prodById(id) && wantS.has(id))
+    && p.price < p.includes.reduce((a, id) => a + price(id), 0));
+  // ең арзан қиылыспайтын жиынтықтар тобын іздеу (жиынтық саны аз — толық сұрыптау жеткілікті)
+  let best = { cost: [...wantS].reduce((a, id) => a + price(id), 0), pick: [] };
+  const walk = (i, used, pick, cost) => {
+    if (i === bundles.length) {
+      const c = cost + [...wantS].filter(id => !used.has(id)).reduce((a, id) => a + price(id), 0);
+      if (c < best.cost) best = { cost: c, pick: [...pick] };
+      return;
     }
-  }
-  for (const id of subj.map(p => p.id)) if (rest.has(id)) items.push(id);
+    const b = bundles[i];
+    if (b.includes.every(id => !used.has(id))) {
+      const u2 = new Set(used); b.includes.forEach(id => u2.add(id));
+      walk(i + 1, u2, [...pick, b.id], cost + b.price);
+    }
+    walk(i + 1, used, pick, cost);
+  };
+  walk(0, new Set(), [], 0);
+  const covered = new Set(best.pick.flatMap(id => prodById(id).includes));
+  const items = [...best.pick];
+  for (const id of subj.map(p => p.id)) if (wantS.has(id) && !covered.has(id)) items.push(id);
   const total = items.reduce((a, id) => a + price(id), 0);
   return { items, total, full, save: full - total };
 }
@@ -212,7 +231,8 @@ ROUTES[""] = async (main) => {
   <section class="lp-hero">
     <div class="lp-glow" aria-hidden="true"></div>
     <div class="wrap lp-hero-in">
-      <a class="lp-chip" href="#" data-scroll="catalog"><span class="lp-chip-dot"></span>Арман-ПВ және Атамұра оқулықтары бойынша <span class="lp-chip-go">Сыныптар →</span></a>
+      ${promos().length ? `<a class="lp-chip promo" href="#" data-scroll="price"><span class="lp-chip-dot"></span>🎁 ${promoUntil(promos()[0])}ға дейін: 5–9-сыныптың барлық пәні — <b>${money(Math.min(...promos().map(p => p.price)))}</b> <span class="lp-chip-go">Алу →</span></a>`
+        : `<a class="lp-chip" href="#" data-scroll="catalog"><span class="lp-chip-dot"></span>Арман-ПВ және Атамұра оқулықтары бойынша <span class="lp-chip-go">Сыныптар →</span></a>`}
       <h1 class="lp-h1">Ертеңгі сабаққа<br><em>бәрі дайын.</em></h1>
       <p class="lp-sub">5–9-сыныптың қазақ тілі мен әдебиетіне арналған толық сабақ жинағы: интерактивті слайд, ҚМЖ, көрнекілік және БЖБ — бір кабинетте.</p>
       <div class="lp-cta">
@@ -438,7 +458,13 @@ function drawPicker(sel, owned = new Set(), mount = { pick: "#pickBox", cart: "#
   const allFull = subjIds.reduce((a, id) => a + prodById(id).price, 0);
   const allOn = subjIds.filter(id => !owned.has(id)).every(id => sel.has(id)) && subjIds.some(id => !owned.has(id));
   const rows = []; for (const g of GRADES) for (const k of [...new Set(subjProducts().filter(p => p.grade === g).map(p => p.pk || ""))]) rows.push([g, k]);
-  pk.innerHTML = rows.map(([g, k]) => {
+  const PR = promos().filter(b => !b.includes.some(id => owned.has(id)));
+  const promoHtml = PR.length ? `<div class="promo-box"><div class="promo-h"><span class="promo-tag">🎁 Жаңа жыл акциясы</span><span class="promo-left">${promoUntil(PR[0])}ға дейін · ${daysLeft(PR[0])} күн қалды</span></div>
+    <div class="promo-g">${PR.map(b => { const fullP = b.includes.reduce((a, id) => a + prodById(id).price, 0);
+      return `<label class="promo-c"><input type="checkbox" data-promo="${b.id}"><span class="box">${ICON.check}</span>
+        <span class="pt"><b>${esc((b.title || "").replace(/^Акция · /, "").replace(/(\d)-сынып/g, "$1\u2011сынып"))}</b><small>${esc(b.descr || "")}</small></span>
+        <span class="pr"><s>${money(fullP)}</s>${money(b.price)}</span></label>`; }).join("")}</div></div>` : "";
+  pk.innerHTML = promoHtml + rows.map(([g, k]) => {
     const row = ["kt", "ad"].map(s => {
       const p = subjProducts().find(x => x.grade === g && x.subject === s && (x.pk || "") === k); if (!p) return "<div></div>";
       const n = pubLessons(p).length, own = owned.has(p.id);
@@ -448,7 +474,7 @@ function drawPicker(sel, owned = new Set(), mount = { pick: "#pickBox", cart: "#
     const pubr = (subjProducts().find(x => x.grade === g && (x.pk || "") === k) || {}).publisher || "";
     return `<div class="pick-row"><div class="g">${g}-сынып<small>${esc(pubr)}</small></div>${row}</div>`;
   }).join("") + (all && owned.size === 0 ? `<label class="pick-all"><input type="checkbox" id="pkAll" ${allOn ? "checked" : ""}><span class="box">${ICON.check}</span>
-      <span><b>${esc(all.title)}</b><small>${esc(all.descr || "")}</small></span><span class="pr"><s>${money(allFull)}</s>${money(all.price)}</span></label>` : "");
+      <span><b>${esc(all.title)}</b><small>${esc(all.descr || "")}</small></span><span class="pr"><s>${money(allFull)}</s>${money(Math.min(all.price, quote(new Set(subjIds)).total))}</span></label>` : "");
   const upd = () => {
     const cur = new Set($$("input[type=checkbox][value]:checked:not(:disabled)", pk).map(i => i.value));
     LS.set("sl-cart", [...cur]);
@@ -459,11 +485,17 @@ function drawPicker(sel, owned = new Set(), mount = { pick: "#pickBox", cart: "#
       <button class="btn gold lg" id="ctGo" ${q.items.length ? "" : "disabled"}>${ICON.cart} Өтінім қалдыру</button>
       <p class="note">Төлем Kaspi аударымымен. Логинді төлем тексерілген соң аласыз.</p>`;
     const pa = $("#pkAll", pk); if (pa) pa.checked = subjIds.every(id => cur.has(id));
+    $$("[data-promo]", pk).forEach(i => { i.checked = prodById(i.dataset.promo).includes.every(id => cur.has(id)); });
     $("#ctGo", ct).onclick = () => (onBuy || buyModal)(q);
   };
   $$("input[type=checkbox][value]", pk).forEach(i => i.onchange = upd);
   const pa = $("#pkAll", pk);
   if (pa) pa.onchange = () => { $$("input[type=checkbox][value]:not(:disabled)", pk).forEach(i => i.checked = pa.checked); upd(); };
+  $$("[data-promo]", pk).forEach(i => i.onchange = () => {
+    const inc = new Set(prodById(i.dataset.promo).includes);
+    $$("input[type=checkbox][value]:not(:disabled)", pk).forEach(x => { if (inc.has(x.value)) x.checked = i.checked; });
+    upd();
+  });
   upd();
 }
 
