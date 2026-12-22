@@ -725,7 +725,7 @@ async function openViewer(l, sib) {
     <div class="t">${esc(l.t)}<small>${l.isVis ? "Көрнекілік · " : ""}${l.g}-сынып · ${SUBJ[l.s]}${l.q ? " · " + l.q + "-тоқсан" : ""}${l.n ? " · " + (l.k === "lesson" ? l.n + "-сабақ" : KIND[l.k]) : ""}${l.free ? " · тегін үлгі" : ""}</small></div>
     ${sib.length ? `<button class="btn light sm" id="vPrev" ${prev ? "" : "disabled"}>${ICON.left}<span class="hide-sm">Алдыңғы</span></button><button class="btn light sm" id="vNext" ${next ? "" : "disabled"}><span class="hide-sm">Келесі</span>${ICON.right}</button>` : ""}
     <button class="btn light sm" id="vFull" title="Толық экран">${ICON.full}</button>
-    ${l.free ? `<button class="btn gold sm" id="vBuy">${ICON.cart} Сатып алу</button>` : `
+    ${l.free ? `${l.fk ? `<button class="btn light sm" id="vFk">${ICON.doc} ҚМЖ</button>` : ""}${l.fv ? `<button class="btn light sm" id="vFv">Көрнекілік</button>` : ""}<button class="btn gold sm" id="vBuy">${ICON.cart} Сатып алу</button>` : `
     <button class="btn light sm" id="vNew" title="Жаңа бетте ашу">${ICON.ext}</button>
     ${l.isVis ? `<button class="btn light sm" id="vPr" title="Басып шығару">Басып шығару</button>` : ""}<button class="btn light sm" id="vDl">${ICON.dl} ${l.isVis ? "Жүктеу" : "HTML"}</button>${l.kmzh ? `<button class="btn gold sm" id="vK">${ICON.doc} ҚМЖ</button>` : ""}`}
   </div><div class="vframe"><div class="vload"><div><div class="spin"></div>Сабақ жүктеліп жатыр…</div></div></div>`;
@@ -737,7 +737,11 @@ async function openViewer(l, sib) {
   if (prev) $("#vPrev", el).onclick = () => location.replace("#v/" + prev.id);
   if (next) $("#vNext", el).onclick = () => location.replace("#v/" + next.id);
   $("#vFull", el).onclick = () => { const f = $(".vframe", el); (f.requestFullscreen || f.webkitRequestFullscreen).call(f) };
-  if (l.free) $("#vBuy", el).onclick = () => { closeViewer(); addToCart(`g${l.g}-${l.s}`) };
+  if (l.free) {
+    $("#vBuy", el).onclick = () => { closeViewer(); addToCart(`g${l.g}-${l.s}${l.p ? "-" + l.p : ""}`) };
+    if (l.fk) $("#vFk", el).onclick = () => downloadFile(l.fk, "ҚМЖ_" + lessonFileName(l, "docx"));
+    if (l.fv) $("#vFv", el).onclick = () => openViewer({ ...l, html: l.fv, isVis: true, fk: null, fv: null }, []);
+  }
   else {
     $("#vDl", el).onclick = () => downloadFile(l.html, l.dlName || lessonFileName(l, "html"));
     if (l.kmzh) $("#vK", el).onclick = () => downloadFile(l.kmzh, "ҚМЖ_" + lessonFileName(l, "docx"));
