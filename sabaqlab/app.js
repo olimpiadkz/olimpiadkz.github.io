@@ -13,7 +13,7 @@ const LS = {
 const SUBJ = { kt: "Қазақ тілі", ad: "Қазақ әдебиеті" };
 const SUBJ_SHORT = { kt: "Тіл", ad: "Әдебиет" };
 const KIND = { lesson: "", bjb: "БЖБ", tjb: "ТЖБ", result: "Нәтиже сабақ" };
-const GRADES = [5, 6, 7, 8, 9];
+const GRADES = [5, 6, 7, 8, 9, 10, 11];
 const ICON = {
   play: '<svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg>',
   dl: '<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>',
@@ -136,7 +136,7 @@ async function lib(force) { if (LIB && !force) return LIB; LIB = await rpc("my_l
 async function me(force) { if (ME && !force) return ME; ME = await rpc("me", { p_token: S.token }); return ME; }
 const prodById = id => PUB.products.find(p => p.id === id);
 const subjProducts = () => PUB.products.filter(p => p.kind === "subject");
-// баспа: өнімнің pk-сы ('' — негізгі, 'ata' — Атамұра) сабақтың p-сына сәйкес келеді
+// баспа: өнімнің pk-сы ('' — негізгі, 'ata' — Атамұра, 'ata-qgb' — Атамұра, 10-сынып ҚГБ) сабақтың p-сына сәйкес келеді
 const inProd = (x, p) => x.g === p.grade && x.s === p.subject && (x.p || "") === (p.pk || "");
 const prodOf = x => subjProducts().find(p => inProd(x, p));
 const prodLabel = p => `${p.grade}-сынып · ${SUBJ[p.subject]}${p.pk ? " · " + p.publisher : ""}`;
@@ -233,7 +233,7 @@ ROUTES[""] = async (main) => {
     <div class="wrap lp-hero-in">
       <a class="lp-chip" href="#" data-scroll="catalog"><span class="lp-chip-dot"></span>Арман-ПВ және Атамұра · әр пәннен 2 тегін сабақ <span class="lp-chip-go">Көру →</span></a>
       <h1 class="lp-h1">Ертеңгі сабаққа<br><em>бәрі дайын.</em></h1>
-      <p class="lp-sub">5–9-сыныптың қазақ тілі мен әдебиетіне арналған толық сабақ жинағы: интерактивті слайд, ҚМЖ, көрнекілік және БЖБ — бір кабинетте.</p>
+      <p class="lp-sub">5–11-сыныптың қазақ тілі мен әдебиетіне арналған толық сабақ жинағы: интерактивті слайд, ҚМЖ, көрнекілік және БЖБ — бір кабинетте.</p>
       <div class="lp-cta">
         ${L.some(l => l.f) ? `<button class="btn gold lg" data-scroll="free">${ICON.play} Тегін сабақты көру</button>` : ""}
         <button class="btn lp-btn-line lg" data-scroll="catalog">${ICON.book} Сыныптар мен сабақтар</button>
@@ -329,7 +329,7 @@ ROUTES[""] = async (main) => {
   </div></section>
 
   <section class="lp-metrics"><div class="wrap lp-metrics-g">
-    ${[[ready, "дайын сабақ"], [subjReady, "сынып · пән"], [visN, "көрнекілік"], ["5–9", "сынып"]].filter(m => m[0]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
+    ${[[ready, "дайын сабақ"], [subjReady, "сынып · пән"], [visN, "көрнекілік"], ["5–11", "сынып"]].filter(m => m[0]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
   </div></section>
 
   <section class="section lp-cmp-s"><div class="wrap">
@@ -433,7 +433,7 @@ function lpStage() {
 /* басты бет: барлық сыныптың тегін сабақтары */
 function freeSection(L) {
   const F = L.filter(l => l.f); if (!F.length) return "";
-  const PUBN = { "": "Арман-ПВ", ata: "Атамұра" };
+  const PUBN = { "": "Арман-ПВ", ata: "Атамұра", "ata-qgb": "Атамұра ҚГБ", "ata-jmb": "Атамұра ЖМБ", qgb: "Арман-ПВ ҚГБ", jmb: "Арман-ПВ ЖМБ" };
   const rows = GRADES.map(g => {
     const items = F.filter(l => l.g === g).sort((a, b) => (a.p || "").localeCompare(b.p || "") || b.s.localeCompare(a.s) || a.q - b.q || a.n - b.n);
     if (!items.length) return "";
@@ -441,7 +441,7 @@ function freeSection(L) {
       `<button class="fr-it ${l.s}" data-free="${esc(l.id)}"><span class="fr-k">${SUBJ_SHORT[l.s]} · ${PUBN[l.p || ""] || ""}</span><b>${esc(l.t)}</b><i>${ICON.play}</i></button>`).join("")}</div></div>`;
   }).join("");
   return `<section class="section lp-free" id="free"><div class="wrap">
-    <div class="lp-head"><span class="eyebrow">Тегін сабақтар</span><h2 class="h-sec">Әр сыныптан <em>ашып көріңіз</em></h2><p class="lead">5–9-сыныптың әр пәнінен 2 сабақ тегін — тіркелусіз, бірден ашылады.</p></div>
+    <div class="lp-head"><span class="eyebrow">Тегін сабақтар</span><h2 class="h-sec">Әр сыныптан <em>ашып көріңіз</em></h2><p class="lead">5–11-сыныптың әр пәнінен 2 сабақ тегін — тіркелусіз, бірден ашылады.</p></div>
     ${rows}
   </div></section>
 `;
@@ -488,7 +488,7 @@ function drawPicker(sel, owned = new Set(), mount = { pick: "#pickBox", cart: "#
         <span class="t"><b>${SUBJ[s]}</b><small>${own ? "Сізде бар" : (n ? n + " сабақ · " : "дайындалуда · ") + money(p.price)}</small></span></label>`;
     }).join("");
     const pubr = (subjProducts().find(x => x.grade === g && (x.pk || "") === k) || {}).publisher || "";
-    return `<div class="pick-row"><div class="g">${g}-сынып<small>${esc(pubr)}</small></div>${row}</div>`;
+    return `<div class="pick-row"><div class="g">${g}\u2011сынып<small>${esc(pubr)}</small></div>${row}</div>`;
   }).join("") + (all && owned.size === 0 ? `<label class="pick-all"><input type="checkbox" id="pkAll" ${allOn ? "checked" : ""}><span class="box">${ICON.check}</span>
       <span><b>${esc(all.title)}</b><small>${esc(all.descr || "")}</small></span><span class="pr"><s>${money(allFull)}</s>${money(Math.min(all.price, quote(new Set(subjIds)).total))}</span></label>` : "");
   const upd = () => {
