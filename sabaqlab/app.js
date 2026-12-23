@@ -433,7 +433,7 @@ function lpStage() {
 /* басты бет: барлық сыныптың тегін сабақтары */
 function freeSection(L) {
   const F = L.filter(l => l.f); if (!F.length) return "";
-  const PUBN = { "": "Арман-ПВ", ata: "Атамұра", "ata-qgb": "Атамұра ҚГБ" };
+  const PUBN = { "": "Арман-ПВ", ata: "Атамұра", "ata-qgb": "Атамұра ҚГБ", "ata-jmb": "Атамұра ЖМБ" };
   const rows = GRADES.map(g => {
     const items = F.filter(l => l.g === g).sort((a, b) => (a.p || "").localeCompare(b.p || "") || b.s.localeCompare(a.s) || a.q - b.q || a.n - b.n);
     if (!items.length) return "";
