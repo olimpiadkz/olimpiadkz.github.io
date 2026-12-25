@@ -73,12 +73,32 @@ async function fileReq(body) {
   if (!r.ok) { if (d.message === "AUTH" && S) { logoutLocal(); go("login"); } throw new Error(ERR[d.message] || ("Файл қатесі: " + (d.message || r.status))); }
   return d;
 }
+/* Сабақ HTML-індегі ортақ қаріптер сайтта бір рет сақталады (fonts/<hash>.css):
+   файлда тек <style data-slf="hash"></style> белгісі тұрады, ашқанда/жүктегенде қайта салынады. */
+const FONT_CSS = new Map();
+async function withFonts(html) {
+  const m = html.match(/<style data-slf="([0-9a-f]{6,40})"><\/style>/);
+  if (!m) return html;
+  const href = new URL("fonts/" + m[1] + ".css", location.href).href;
+  try {
+    if (!FONT_CSS.has(href)) FONT_CSS.set(href, fetch(href).then(r => { if (!r.ok) throw 0; return r.text() }));
+    const css = await FONT_CSS.get(href);
+    return html.replace(m[0], () => "<style>" + css + "</style>");
+  } catch (_) {
+    FONT_CSS.delete(href);
+    return html.replace(m[0], () => '<link rel="stylesheet" href="' + href + '">');
+  }
+}
 async function downloadFile(path, name) {
   try {
     toast("Жүктеліп жатыр: " + name, "ok");
     const { url } = await fileReq({ path, op: "download", name });
     let href = url, blob = null;
-    try { const r = await fetch(url); if (!r.ok) throw 0; blob = await r.blob(); href = URL.createObjectURL(blob) } catch (_) { }
+    try {
+      const r = await fetch(url); if (!r.ok) throw 0;
+      blob = /\.html?$/i.test(name) ? new Blob([await withFonts(await r.text())], { type: "text/html;charset=utf-8" }) : await r.blob();
+      href = URL.createObjectURL(blob)
+    } catch (_) { }
     const a = document.createElement("a"); a.href = href; a.rel = "noopener"; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     if (blob) setTimeout(() => URL.revokeObjectURL(href), 4000);
   } catch (e) { toast(e.message, "bad") }
@@ -748,7 +768,7 @@ async function openViewer(l, sib) {
   }
   try {
     const { url } = await fileReq({ path: l.html, op: "get" });
-    const html = await (await fetch(url)).text();
+    const html = await withFonts(await (await fetch(url)).text());
     if (!VIEW || VIEW.el !== el) return;
     const bu = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" })); VIEW.url = bu;
     const fr = document.createElement("iframe");
@@ -854,7 +874,7 @@ ROUTES["me"] = async (main) => {
 };
 
 /* ================= ІСКЕ ҚОСУ ================= */
-window.SL = { rpc, fileReq, downloadFile, toast, modal, confirmBox, esc, money, shell, go, pub, lib, me, ICON, SUBJ, SUBJ_SHORT, KIND, GRADES, ROUTES, $, $$, LS,
+window.SL = { rpc, fileReq, downloadFile, withFonts, toast, modal, confirmBox, esc, money, shell, go, pub, lib, me, ICON, SUBJ, SUBJ_SHORT, KIND, GRADES, ROUTES, $, $$, LS,
   get S() { return S }, get PUB() { return PUB }, get LIB() { return LIB }, set LIB(v) { LIB = v }, get ME() { return ME },
   fmtDate, fmtPhone, waLink, genPass, translit, copyText, initials, prodById, subjProducts, lessonNo, thumbPath, quote };
 document.addEventListener("DOMContentLoaded", () => route());
