@@ -35,8 +35,9 @@ D3=146.83;st=lambda k:D3*2**(k/12);mu=np.zeros(N);seqW=[0,7,12,10,7,3,5,7];seqL=
 t,i=.2,0
 while t<N/SR-3:
     warm=t>warm-.3;sq=seqL if warm else seqW;k=sq[i%8];y=pluck(st(k))+.5*pluck(st(k-12 if i%4==0 else k)*1.003);p=int(t*SR);y=y[:N-p];mu[p:p+len(y)]+=y*(.075 if i%4 else .1);t+=.6 if warm else .9;i+=1
-x=at(*F['ding']);[add(x+.06+.12*q,pluck(st(n),1.8),.22) for q,n in enumerate((16,19,24))]
-x=at(*F['think'])-3.2+.05;[add(x+q,pluck(st(24),.5),.12) for q in range(3)]
+many=lambda v:v if isinstance(v[0],list) else [v]
+for d in many(F['ding']): x=at(*d);[add(x+.06+.12*q,pluck(st(n),1.8),.22) for q,n in enumerate((16,19,24))]
+for d in many(F['think']): x=at(*d)-3.2+.05;[add(x+q,pluck(st(24),.5),.12) for q in range(3)]
 bus=np.convolve(np.abs(out),np.ones(4800)/4800,'same');duck=1/(1+bus*4.5)
 m=out+(mu*duck*1.0+wind*(.55+.45*duck)+fx);f=int(.6*SR);m[-f:]*=np.linspace(1,0,f);m*=.92/np.abs(m).max()
 w=wave.open(sys.argv[2],'wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((m*32767).astype('<i2').tobytes());w.close()

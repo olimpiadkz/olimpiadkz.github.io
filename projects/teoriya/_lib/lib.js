@@ -47,7 +47,7 @@ export function arm(p, m, side, len = 1.1, r = .13) {
 
 
 export let font; export const fontReady = new Promise(r => new TTFLoader().load('/_lib/nunito900.ttf', j => { font = new Font(j); r(); }));
-export const word = (txt, size, m, p, depth = .42) => { const g = G(p), L = []; let x = 0; for (const ch of txt) { const q = new TextGeometry(ch, { font, size, depth, curveSegments: 10, bevelEnabled: true, bevelThickness: .07, bevelSize: .045, bevelSegments: 5 }); q.computeBoundingBox(); const w = q.boundingBox.max.x - q.boundingBox.min.x; q.translate(-q.boundingBox.min.x - w / 2, 0, -depth / 2); const o = G(g, x + w / 2, 0, 0); mesh(q, m, o); L.push(o); x += w + size * .1; } L.forEach(o => o.position.x -= (x - size * .1) / 2); return L; };
+export const word = (txt, size, m, p, depth = .42) => { const g = G(p), L = []; let x = 0; for (const ch of txt) { if (ch === ' ') { x += size * .4; continue; } const q = new TextGeometry(ch, { font, size, depth, curveSegments: 10, bevelEnabled: true, bevelThickness: .07, bevelSize: .045, bevelSegments: 5 }); q.computeBoundingBox(); const w = q.boundingBox.max.x - q.boundingBox.min.x; q.translate(-q.boundingBox.min.x - w / 2, 0, -depth / 2); const o = G(g, x + w / 2, 0, 0); mesh(q, m, o); L.push(o); x += w + size * .1; } L.forEach(o => o.position.x -= (x - size * .1) / 2); return L; };
 
 // суретті сахна: кадрды толық жабатын қабат
 export const VH = d => 2 * d * Math.tan(16 * Math.PI / 180), waits = [], P = G();
