@@ -28,7 +28,7 @@ fontReady.then(() => {
 
   api.render = T => {
     const w3 = T < c.A ? '' : T < c.s2 ? 'A' : T < c.L ? '' : T < c.U ? 'L' : T < c.q ? 'U' : '';
-    P.visible = !w3; floor.visible = !!w3; Object.entries({ A, L, U }).forEach(([k, g]) => g.visible = w3 === k); vis('film', !w3 && T < c.end); vis('end', T >= c.end); $('cap').style.opacity = $('tag').style.opacity = 0; bgs.forEach(b => b.visible = false); adam.material.opacity = khalyq.material.opacity = 1; [sP.g, wP.g, ...gl].forEach(o => o.visible = false); ['name', 'p1', 'say', 'quiz', 'shade'].forEach(i => vis(i, false)); $('film').className = '';
+    P.visible = !w3; floor.visible = !!w3; Object.entries({ A, L, U }).forEach(([k, g]) => g.visible = w3 === k); vis('film', !w3 && T < c.end); vis('end', T >= c.end); $('cap').style.opacity = $('tag').style.opacity = 0; bgs.forEach(b => b.visible = false); adam.material.opacity = khalyq.material.opacity = 1; [sP.g, wP.g, ...gl].forEach(o => o.visible = false); ['name', 'p1', 'say', 'quiz', 'shade'].forEach(i => vis(i, false)); $('say').style.color = ''; const sb = $('say').querySelector('b'); if (sb) sb.style.color = ''; $('film').className = '';
     let cx = 0, cy = 0, cz = 10, ly = 0;
     if (w3 === 'A') {
       const g2 = T >= c.a2, tp = w('бөлшегін', 2) - .15, tj = w('жекені') - .1, t4 = w('синекдоха') - .1, t5 = w('қазақшасы') - .1; pz.visible = nP.visible = nW.visible = !g2; cr.forEach(k => k.g.visible = g2);
@@ -51,7 +51,7 @@ fontReady.then(() => {
       const t = c.s2 + .5, sn = seg(T, w('исі') - .3, .3) * (1 - seg(T, c.s2b, .4)); wP.g.visible = T > t; wP.g.position.set(-2.5, -2.35, .4); kx(wP.g, .95 * pop(T, t)); wP.g.rotation.y = -.25; wP.run(T, 0); wP.hd.rotation.z = Math.sin(T * 1.6) * .05 + sn * (.22 + Math.sin(T * 13) * .06);
     } else if (T < c.L) {
       const u = T - c.s3, k = io(seg(T, w('бүкіл') - .45, 1)); pan(bir, 1.04 + u * .003, 0, 0); pan(khalyq, 1.04 + u * .003, 0, 0); khalyq.visible = k > 0; khalyq.material.opacity = k; $('film').className = T < c.s3b ? 'night' : '';
-      if (T < c.s3q) name(T, 'Міржақып Дулатұлы<small>«Оян, қазақ!»</small>', c.s3 + .3); else if (T < c.s3a) line(T, V[1]); else if (T < c.s3b) say(T, 'Жалғыз адамды<br><b>оятқан жоқ</b>', w('жалғыз') - .1); else say(T, 'Бір қазақ –<br><b>бүкіл халық</b>', c.s3b);
+      if (T < c.s3q) name(T, 'Міржақып Дулатұлы<small>«Оян, қазақ!»</small>', c.s3 + .3); else if (T < c.s3a) line(T, V[1]); else if (T < c.s3b) say(T, 'Жалғыз адамды<br><b>оятқан жоқ</b>', w('жалғыз') - .1); else { say(T, 'Бір қазақ –<br><b>бүкіл халық</b>', c.s3b); const mixc = (p, q) => '#' + new THREE.Color(p).lerp(new THREE.Color(q), k).getHexString(); $('say').style.color = mixc('#fff6ea', '#1c3634'); $('say').querySelector('b').style.color = mixc('#ffc79b', '#a84f20'); }
     } else if (T < c.end) {
       const ans = w('дұрыс'); pan(sheber, 1.03 + (T - c.q) * .002, 0, 0); gl.forEach((q, i) => { q.position.set(-2.2 + Math.cos(i * .7) * 1.0, -1.1 + Math.sin(i * .7) * .7, .8); flash(q, T, ans + .1 + i * .07, .7, .9); });
       quiz(T, c.q + .15, w('бірінші') - .05, w('екінші') - .05, ans, 2, 'Зал орнынан тұрды', 'Шебер қол керек', 'Шебер қол – шебер адам', w('шебер', 2) - .1);
