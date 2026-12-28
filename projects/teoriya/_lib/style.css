@@ -1,0 +1,13 @@
+body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:Onest;color:#1c3634;background:#dbe9e9}#c canvas{display:block}
+#cap{position:absolute;left:50%;top:34px;transform:translate(-50%,0);font:500 46px Onest;white-space:nowrap;opacity:0}#cap b{color:#a84f20;font-weight:700}
+#film,#end,#frost,#fade{position:absolute;inset:0}#film>*{position:absolute}#film span{display:inline-block}
+.po{font-weight:600;font-size:56px;line-height:1.28;letter-spacing:-.01em}.hot{color:#a84f20}
+#p1{left:84px;top:96px}#p2,#p3{left:84px;top:236px}#p4{left:0;right:0;bottom:30px;text-align:center;font-size:48px}
+#abai{left:84px;top:150px;font-weight:700;font-size:62px;line-height:1.2}#abai small{display:block;font-weight:500;font-size:40px;color:#a84f20}
+.pr{font-weight:600;font-size:40px;line-height:1.2}.pr b{display:block;color:#a84f20;font-size:50px;font-weight:700}
+#l1{left:84px;top:190px;width:300px;text-align:center}#l2{right:84px;top:190px;width:300px;text-align:center}#l3{right:84px;top:500px;width:300px;text-align:center}#l4{left:64px;top:500px;width:340px;text-align:center}
+#quiz{inset:0}#quiz>*{position:absolute}#qh{left:716px;top:92px;font-weight:700;font-size:46px}
+.card{left:716px;width:490px;box-sizing:border-box;padding:24px 30px;border-radius:26px;background:#fffaf4;font-weight:600;font-size:36px;line-height:1.25}#c1{top:178px}#c2{top:324px}.card i{font-style:normal;color:#a84f20;margin-right:16px}.card.ok{background:#1f6b66;color:#fff}.card.ok i{color:#ffd9b8}
+#tick{position:absolute;right:-22px;top:-22px;width:58px;height:58px;border-radius:50%;background:#e58a5a}#why{left:746px;top:480px;font-weight:600;font-size:34px}#ring{left:892px;top:470px;width:106px;height:106px}#rn{position:absolute;inset:0;display:grid!important;place-items:center;font-weight:700;font-size:46px}
+#frost{pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,0) 48%,rgba(240,250,253,.75) 80%,#fff 100%)}#fade{background:#dbe9e9}
+#end{background:rgba(255,250,244,.82);text-align:center}#elogo{margin:206px auto 0;width:560px}#elogo svg{width:560px;overflow:visible}#elogo path{fill:none;stroke:#1f6b66;stroke-width:62;stroke-linecap:round;stroke-linejoin:round}#elogo .sw{stroke:#e58a5a}#eurl{margin-top:26px;font-weight:600;font-size:46px}#etag{margin-top:12px;font-weight:500;font-size:32px;color:#4a605e}
