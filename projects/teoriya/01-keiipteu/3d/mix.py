@@ -31,7 +31,15 @@ while t<N/SR-3:
     warm=t>A-.3;sq=seqL if warm else seqW;k=sq[i%8];y=pluck(st(k))+.5*pluck(st(k-12 if i%4==0 else k)*1.003);p=int(t*SR);y=y[:N-p];mu[p:p+len(y)]+=y*(.075 if i%4 else .1);t+=.6 if warm else .9;i+=1
 add(E(59.1),pluck(st(16),1.8),.22);add(E(59.22),pluck(st(19),1.8),.22);add(E(59.34),pluck(st(24),2),.22)
 for q in range(3): add(E(58.6)-3.2+.15+q,pluck(st(24),.5),.12)
-bus=np.convolve(np.abs(out),np.ones(4800)/4800,'same');duck=1/(1+bus*4.5)
-m=out+(mu*duck*1.0+wind*(.55+.45*duck)+fx);f=int(.6*SR);m[-f:]*=np.linspace(1,0,f);m*=.92/np.abs(m).max()
+# теңгерім: дауыс әрқашан алда; сөйлеп тұрғанда музыка мен әсерлер төмендейді (дыбыс 0,25 с бұрын басылады)
+SP=np.abs(out)>.02;k=int(.25*SR);cs=np.r_[0,np.cumsum(SP)];ix=np.arange(N);act=(cs[np.minimum(N,ix+k)]-cs[np.maximum(0,ix-k)]>0).astype(float)
+def box(x,k):
+    c=np.r_[0,np.cumsum(x)];i=np.arange(len(x));a=np.maximum(0,i-k//2);b=np.minimum(len(x),i+k//2+1);return (c[b]-c[a])/(b-a)
+g=box(box(act,k//2),k//2)
+MU,WI,FX=.30,.25,.6
+bed=mu*MU*(1-.72*g)+wind*WI*(1-.6*g)+fx*FX*(1-.45*g)
+rms=lambda x,m:20*np.log10(np.sqrt(np.mean(x[m]**2))+1e-9);talk=SP&(act>0)
+print('сөйлегенде дауыс фоннан %.1f дБ жоғары (бұрын %.1f)'%(rms(out,talk)-rms(bed,talk),rms(out,talk)-rms(mu/(1+box(np.abs(out),4800)*4.5)+wind+fx,talk)))
+m=out+bed;f=int(.6*SR);m[-f:]*=np.linspace(1,0,f);m*=1.35;m=np.where(np.abs(m)>.6,np.sign(m)*(.6+.32*np.tanh((np.abs(m)-.6)/.32)),m)
 w=wave.open(sys.argv[1],'wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((m*32767).astype('<i2').tobytes());w.close()
 print('ұзақтығы',round(N/SR,2))
