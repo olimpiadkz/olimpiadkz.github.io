@@ -28,7 +28,9 @@ def shine():
     n=int(1.2*SR);t=np.arange(n)/SR;return sum(np.sin(2*np.pi*q*t)*np.exp(-np.maximum(0,t-d)*5)*(t>d) for q,d in((1760,0),(2217,.07),(2637,.14),(3520,.21)))/3
 def thud():
     n=int(.35*SR);t=np.arange(n)/SR;return np.sin(2*np.pi*(170*t-120*t*t))*np.exp(-t*16)+band(n,300,1500)*np.exp(-t*60)*.4
-for kind,w,k,o,g in F['sfx']: add(at(w,k)+o,{'tap':tap,'shine':shine,'thud':thud}[kind](),g)
+def river():
+    n=int(3.6*SR);t=np.arange(n)/SR;return (band(n,120,900)+.5*band(n,900,4000)*(.6+.4*np.sin(t*9)))*np.clip(t/.6,0,1)*np.clip((3.6-t)/1.2,0,1)*.7
+for kind,w,k,o,g in F['sfx']: add(at(w,k)+o,{'tap':tap,'shine':shine,'thud':thud,'river':river}[kind](),g)
 D3=146.83;st=lambda k:D3*2**(k/12);mu=np.zeros(N);seqW=[0,7,12,10,7,3,5,7];seqL=[0,7,12,14,16,12,7,4]
 t,i=.2,0
 while t<N/SR-3:
