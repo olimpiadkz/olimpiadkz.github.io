@@ -45,9 +45,9 @@ fontReady.then(() => {
       [[w('балап', 2), w('метафора', 2)], [w('ұғымның', 2), w('символ', 3)]].forEach(([a, b], i) => { const r = ur[i], y = Math.sin(T * 1.6 + i) * .03; r.l.visible = T > a - .12; r.r.visible = T > b - .12; r.l.position.y = r.r.position.y = y; kx(r.l, pop(T, a - .12, .45)); kx(r.r, pop(T, b - .12, .45)); }); cz = 13.6; cy = 3; ly = 2.5; cx = Math.sin((T - c.U) * .3) * .5; capt(T, 'Есіңде сақта', c.U + .15);
     } else if (T < c.A) {
       const b = w('бейбітшілік') - .1, k = w('құс') - .1, u = w('бірақ') - .1; pan(kog, 1.04 + T * .004, 0, 0); if (T < b) say(T, 'Ақ көгершін', w('көгершінді') - .1, 716); else if (T < k) say(T, '<b>Бейбітшілік</b>', b, 716); else if (T < u) say(T, 'Құс – құс қана', k, 716); else say(T, 'Бірақ <b>үлкен ұғымды</b><br>білдіріп тұр', u, 716);
-      dP.g.visible = T > b; const f = io(seg(T, b, 1.3)); dP.g.position.set(mix(-1.2, 2.5, f), mix(-.6, -1.05, f) + Math.sin(f * Math.PI) * .9 + Math.sin(T * 1.8) * .08, .4); kx(dP.g, mix(.3, 1.05, f)); dP.g.rotation.y = mix(-.2, -.5, f) + Math.sin(T * .8) * .12; dP.fly(T, 1); gl.forEach((o, i) => { o.position.set(2.5 + Math.cos(i * .7) * 1.5, -.9 + Math.sin(i * .7) * 1.0, 1.4); flash(o, T, u + .2 + i * .06, .6, .8); });
+      dP.g.visible = T > b; const f = io(seg(T, b, 1.3)); dP.g.position.set(mix(-1.05, 2.5, f), mix(.7, -.95, f) + Math.sin(f * Math.PI) * .9 + Math.sin(T * 1.8) * .08, .4); kx(dP.g, mix(.3, 1.05, f)); dP.g.rotation.y = mix(-.2, -.5, f) + Math.sin(T * .8) * .12; dP.fly(T, 1); gl.forEach((o, i) => { o.position.set(2.5 + Math.cos(i * .7) * 1.5, -.9 + Math.sin(i * .7) * 1.0, 1.4); flash(o, T, u + .2 + i * .06, .6, .8); });
     } else if (T < c.s3) {
-      const u = T - c.s2; pan(aqqu, 1.04 + u * .003, 0, 0);
+      const u = T - c.s2; pan(aqqu, 1.04 + u * .003, 0, 0); vis('shade', true); $('shade').style.opacity = 1;
       if (T < c.s2q) name(T, 'Мұқағали Мақатаев<small>«Аққулар ұйықтағанда»</small>', c.s2 + .3); else if (T < c.s2a) line(T, V); else if (T < c.s2b) say(T, 'Аққу – <b>жай құс емес</b>', c.s2a); else say(T, 'Пәктік пен қасиеттің<br><b>символы</b>', c.s2b);
     } else if (T < c.L) {
       const u = T - c.s3, k = io(seg(T, w('ақбоз', 2) - .3, 1)); pan(ogiz, 1.04 + u * .003, 0, 0); pan(boz, 1.04 + u * .003, 0, 0); boz.visible = k > 0; boz.material.opacity = k;
