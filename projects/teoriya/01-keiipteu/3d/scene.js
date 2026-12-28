@@ -1,12 +1,13 @@
-// 3D сахналар: анықтама (S6) және теңеумен салыстыру (S7). render(t) — таза функция, t дауыстың уақыты.
+// «Кейіптеу» видеосының барлық сахнасы. render(T) — таза функция, T видеоның уақыты.
 import * as THREE from 'three';
 import { TTFLoader } from 'three/examples/jsm/loaders/TTFLoader.js';
 import { Font } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
+import { PAUSES, LEAD, END, E } from './time.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const W = 1280, H = 720, R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.setPixelRatio(+(new URLSearchParams(location.search).get('s') || 1)); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; document.getElementById('c').append(R.domElement);
 const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, W / H, .1, 200);
 S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .42;
@@ -22,7 +23,7 @@ const ball = new THREE.SphereGeometry(1, 48, 32);
 // еден мен аспан: қарлы дала, таңғы шапақ
 const sky = document.createElement('canvas'); sky.width = 8; sky.height = 512; { const c = sky.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#9fcfd0'); g.addColorStop(.45, '#d9ebe6'); g.addColorStop(.68, '#fbe3cf'); g.addColorStop(1, '#fdeee0'); c.fillStyle = g; c.fillRect(0, 0, 8, 512); }
 S.background = new THREE.CanvasTexture(sky); S.background.colorSpace = THREE.SRGBColorSpace; S.fog = new THREE.Fog('#f3e6da', 26, 62);
-{ const g = new THREE.PlaneGeometry(120, 90, 160, 120); g.rotateX(-Math.PI / 2); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), d = Math.max(0, Math.min(1, (-z - 5) / 14)); a.setY(i, d * (Math.sin(x * .16 + 1) * 1.1 + Math.sin(x * .37 + z * .2) * .5 + 1.1) + Math.sin(x * .8 + z * .5) * .03); } g.computeVertexNormals(); const m = mesh(g, mat('#dfeaec', { roughness: .95 }), S); m.castShadow = false; }
+{ const g = new THREE.PlaneGeometry(120, 90, 160, 120); g.rotateX(-Math.PI / 2); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), d = Math.max(0, Math.min(1, (-z - 5) / 14)); a.setY(i, d * (Math.sin(x * .16 + 1) * 1.1 + Math.sin(x * .37 + z * .2) * .5 + 1.1) + Math.sin(x * .8 + z * .5) * .03); } g.computeVertexNormals(); const m = mesh(g, mat('#cfe3e9', { roughness: .95 }), S); m.castShadow = false; S.userData.floor = m; }
 
 // қозғалыс құралдары
 const cl = x => Math.min(1, Math.max(0, x)), seg = (t, a, d) => cl((t - a) / d), io = x => x * x * (3 - 2 * x), out = x => 1 - Math.pow(1 - x, 3);
@@ -73,8 +74,8 @@ new TTFLoader().load('nunito900.ttf', j => {
 
   const drop = (L, t, a, st = .05) => L.forEach((o, i) => { const x = seg(t, a + i * st, .5), b = x < .55 ? Math.pow(x / .55, 2) : 1; o.visible = x > 0; o.position.y = (1 - b) * 5; const q = x > .55 ? Math.sin((x - .55) / .45 * Math.PI) * .16 : 0; o.scale.set(1 + q * .5, 1 - q, 1); });
   const cap = document.getElementById('cap');
-  api.render = t => {
-    A.visible = t < 37.95; B.visible = t >= 37.95 && t < 44.98; C.visible = t >= 44.98;
+  const scene3d = (t, w) => {
+    A.visible = w === 'A'; B.visible = w === 'B'; C.visible = w === 'C';
     let cx = 0, cy = 3.2, cz = 14, ly = 2.15;
     if (A.visible) {
       const k = pop(t, 30.98), tk = pop(t, 32.24); cloud.scale.setScalar(k); cloud.position.y = 2.75 + Math.sin(t * 1.6) * .1; tree.scale.setScalar(tk);
@@ -97,8 +98,93 @@ new TTFLoader().load('nunito900.ttf', j => {
       cz = 14.8 - (t - 45) * .12; cy = 3.1; ly = 2.45; cx = 1.2 - (t - 45) * .35;
     }
     cam.position.set(cx, cy, cz); cam.lookAt(0, ly, 0);
-    const c = t > 39.85 && t < 44.95 ? 'Қар <b>мақтадай</b>' : t > 45 ? 'Қар жерді <b>құшақтады</b>' : ''; if (cap.dataset.c !== c) { cap.innerHTML = c; cap.dataset.c = c; } const q = out(seg(t, t > 45 ? 45.05 : 39.9, .4)); cap.style.opacity = c ? q : 0; cap.style.transform = `translate(-50%,${(1 - q) * -14}px)`;
+    const c = w === 'A' ? (t > 36.75 ? 'Жансыз зат <b>+</b> адамның ісі' : '') : w === 'B' ? (t > 39.85 ? 'Қар <b>мақтадай</b>' : '') : 'Қар жерді <b>құшақтады</b>'; if (cap.dataset.c !== c) { cap.innerHTML = c; cap.dataset.c = c; } const q = out(seg(t, { A: 36.75, B: 39.9, C: 45.05 }[w], .4)); cap.style.opacity = c ? q : 0; cap.style.transform = `translate(-50%,${(1 - q) * -14}px)`;
+  };
+  // ---------- СУРЕТТІ САХНАЛАР: әр сурет тереңдігі бар қабат ----------
+  const VH = d => 2 * d * Math.tan(16 * Math.PI / 180), loader = new THREE.TextureLoader(), waits = [];
+  const tex = f => { let ok; waits.push(new Promise(r => ok = r)); const x = loader.load('../assets/img/' + f, ok); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; };
+  const flat = (map, o = {}) => new THREE.MeshBasicMaterial({ map, toneMapped: false, fog: false, ...o });
+  const P = G(), full = (f, z = -5) => { const h = VH(10 - z), m = new THREE.Mesh(new THREE.PlaneGeometry(h * 16 / 9, h), flat(tex(f))); m.position.z = z; P.add(m); return m; };
+  const dala = full('dala.jpg'), bet = full('bet.jpg'), etik = full('etik.jpg'), agash = full('agash.jpg'), bgs = [dala, bet, etik, agash];
+  const qys = new THREE.Mesh(new THREE.PlaneGeometry(894 / 1403, 1), flat(tex('qys.png'), { transparent: true, depthWrite: false })); qys.material.color = new THREE.Color(); P.add(qys);
+  const shade = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(40,80,92,.55)'); g.addColorStop(1, 'rgba(40,80,92,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flat(new THREE.CanvasTexture(c), { transparent: true, depthWrite: false })); P.add(m); return m; })();
+  const texReady = Promise.all(waits);
+  // қар: екі қабат, орны тек уақытқа байланысты
+  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.5, 'rgba(255,255,255,.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const h1 = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+  const flk = [[420, .055, 1.5], [90, .13, 6]].map(([n, size, z]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ map: dot, size, transparent: true, depthWrite: false, toneMapped: false, fog: false, opacity: .9 })); m.frustumCulled = false; m.renderOrder = 9; P.add(m); return { m, n, z }; });
+  const snowfall = (T, drift, amt) => flk.forEach(({ m, n, z }, L) => { const a = m.geometry.attributes.position, w = VH(10 - z) * 1.9, h = VH(10 - z) * 1.15; for (let i = 0; i < n; i++) { const sp = .5 + h1(i + 9), x = (h1(i) * w + drift * sp * (L ? 1.5 : 1) + Math.sin(T * 1.3 + i) * .12) % w, y = (h1(i + 3.3) * h - T * (.45 + .5 * h1(i + 5)) * (L ? 1.2 : 1)) % h; a.setXYZ(i, x - w / 2, (y + h) % h - h / 2, z + h1(i + 7) * .8); } a.needsUpdate = true; m.material.opacity = amt; });
+  // сұрақ белгісі, сақалымен
+  const Q = G(P), qm = word('?', 2.6, M.teal, Q, .7)[0], beard = G(Q, .05, .98, .55); [[0, 0, 0, .42], [-.38, .12, -.05, .3], [.38, .12, -.05, .3], [-.2, -.34, 0, .33], [.2, -.34, 0, .33], [0, -.68, 0, .28], [0, -.95, 0, .17]].forEach(a => mesh(ball, M.snow, beard, ...a));
+  const cape = G(Q, 0, .02, 0); [[-.62, .05, 0, .42], [.62, .05, 0, .42], [0, -.05, -.1, .6], [-.35, -.1, .25, .4], [.35, -.1, .25, .4]].forEach(a => mesh(ball, M.snow, cape, ...a));
+  // қар кесегі, қырау түйіршіктері, жүрек
+  const puff = G(P); [[0, 0, 0, .34], [-.3, -.06, 0, .24], [.3, -.06, 0, .25], [.05, .24, 0, .22]].forEach(a => mesh(ball, M.snow, puff, ...a));
+  const ice = new THREE.MeshPhysicalMaterial({ color: '#e8fbff', roughness: .15, emissive: '#9fd6e2', emissiveIntensity: .35 }), cry = [...Array(16)].map((_, i) => mesh(new THREE.OctahedronGeometry(.1 + h1(i) * .08), ice, P)), chip = [...Array(34)].map((_, i) => mesh(new THREE.IcosahedronGeometry(.05 + h1(i + 40) * .09, 1), ice, P));
+  const hs = new THREE.Shape(); hs.moveTo(0, -.5); hs.bezierCurveTo(-.9, .1, -.5, .75, 0, .35); hs.bezierCurveTo(.5, .75, .9, .1, 0, -.5); const life = mesh(new THREE.ExtrudeGeometry(hs, { depth: .16, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 4 }), M.peach, P);
+  // жапырақ
+  const leafM = mat('#e39a3f', { roughness: .55, side: THREE.DoubleSide }), leaf = G(P), lb = G(leaf); { const s = new THREE.Shape(); s.moveTo(0, -1); s.bezierCurveTo(-1.05, -.45, -.85, .5, 0, 1.15); s.bezierCurveTo(.85, .5, 1.05, -.45, 0, -1); mesh(new THREE.ExtrudeGeometry(s, { depth: .12, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 5, curveSegments: 24 }), leafM, lb, 0, 0, -.06); const v = mesh(new THREE.CylinderGeometry(.035, .05, 2.5, 10), M.wood, lb, 0, -.2, .1); v.scale.z = .6; }
+  const lf = face(lb, .12, .22, .95), aL = arm(lb, leafM, -1, .9, .075), aR = arm(lb, leafM, 1, .9, .075);
+  const T3 = [Q, puff, ...cry, ...chip, life, leaf];
+  P.traverse(o => { if (o.isMesh && !bgs.includes(o)) o.receiveShadow = false; });
+
+  // мәтін: өлең жолдары дауыспен бірге сөзбе-сөз шығады
+  const $ = id => document.getElementById(id), LN = [
+    ['p1', 8.0, 11.1, 'Ақ|8|киімді,|8.24|денелі,|9.16|<b>ақ|10.08|сақалды,</b>|10.32'], ['p2', 11.28, 14.3, 'Соқыр,|11.28|мылқау,|12.08|танымас|12.92|тірі|13.4|жанды.|13.64'],
+    ['p3', 14.56, 17.26, 'Үсті-басы|14.56|ақ|15.28|қырау,|15.56|түсі|16.16|суық,|16.56'], ['p4', 17.32, 19.85, 'Басқан|17.32|жері|17.76|<b>сықырлап,</b>|18.08|келіп|18.84|қалды.|19.16']];
+  const br = { p1: [1, 2], p2: [1], p3: [2], p4: [] };
+  LN.forEach(([id, , , s]) => { const a = s.replace(/<\/?b>/g, '').split('|'), hot = s.split('|'); let on = false, h = ''; for (let i = 0; i < a.length; i += 2) { if (hot[i].includes('<b>')) on = true; h += `<span data-v="${a[i + 1]}" class="${on ? 'hot' : ''}">${a[i]}</span>${br[id].includes(i / 2) ? '<br>' : ' '}`; if (hot[i].includes('</b>')) on = false; } $(id).innerHTML = h; });
+  const show = (el, k, dy = 14) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; }, vis = (id, v) => { $(id).style.display = v ? '' : 'none'; };
+  const e = E, cuts = { s2: e(4.6) - .2, s3: e(7.95) - .3, s4: e(11.2) - .15, s5: e(14.45) - .12, s6: e(17.3) - .1, s7: e(20.1) - .35, A: e(30.9) - .25, B: e(37.5) - .35, C: e(44.95) - .2, s8: e(50.2) - .35, end: e(63.4) + .25 };
+  const pose = (h, x, feet, k = 0) => { qys.visible = shade.visible = true; qys.scale.set(h, h, 1); qys.position.set(x, feet + h / 2, 0); qys.material.color.setRGB(1 - k * .52, 1 - k * .36, 1 - k * .32); shade.position.set(x, feet + h * .02, -.05); shade.scale.set(h * .85, h * .14, 1); };
+
+  api.render = T => {
+    const w3 = T >= cuts.A && T < cuts.B ? 'A' : T >= cuts.B && T < cuts.C ? 'B' : T >= cuts.C && T < cuts.s8 ? 'C' : '';
+    P.visible = !w3; S.userData.floor.visible = !!w3; sun.position.set(-7, 12, 9);
+    vis('film', !w3 && T < cuts.end); vis('end', T >= cuts.end); cap.style.display = w3 ? '' : 'none';
+    let white = 0;
+    if (w3) scene3d(T - { A: e(33) - 33, B: e(40) - 40, C: e(47) - 47 }[w3], w3);
+    else {
+      A.visible = B.visible = C.visible = false; bgs.forEach(b => b.visible = false); qys.visible = shade.visible = false; T3.forEach(o => o.visible = false);
+      cam.position.set(0, 0, 10); cam.lookAt(0, 0, 0); ['abai', 'p1', 'p2', 'p3', 'p4', 'l1', 'l2', 'l3', 'l4', 'quiz'].forEach(i => vis(i, false));
+      const pan = (b, z, x, y) => { b.visible = true; b.scale.setScalar(z); b.position.x = x; b.position.y = y; };
+      const line = id => { vis(id, true); $(id).querySelectorAll('span').forEach(s => show(s, out(seg(T, e(+s.dataset.v) - .06, .38)))); };
+      let drift = T * .5, amt = .85;
+      if (T < cuts.s2) {
+        const u = T / cuts.s2; pan(dala, 1.04 + u * .05, -.1 - u * .2, 0);
+        Q.visible = true; const up = pop(T, .1, .7), hop = seg(T, e(2.84), 1.5), j = Math.abs(Math.sin(hop * Math.PI * 3)); Q.position.set(1.7 - hop * 2.2, -2.05 + j * .35 - (1 - Math.min(1, up)) * 2.2, 1); Q.scale.setScalar(.92); Q.rotation.set(0, -.3 + Math.sin(T * 1.7) * .2, Math.sin(hop * Math.PI * 3) * .1);
+        beard.scale.setScalar(.82 * pop(T, e(.26), .5)); cape.scale.setScalar(pop(T, e(2.04), .5));
+      } else if (T < cuts.s3) {
+        const u = (T - cuts.s2) / (cuts.s3 - cuts.s2); pan(dala, 1.12 + u * .1, -.35, .1); drift = T * .5 + u * u * 9; amt = .95; const k = io(u); pose(mix(1.5, 3.3, k), 1.9, mix(-.35, -1.0, k), mix(1, .75, k)); qys.material.opacity = mix(.0, .9, io(seg(u, .05, .5)));
+        vis('abai', true); show($('abai'), out(seg(T, e(4.72), .5)) * (1 - seg(T, cuts.s3 - .25, .2)));
+      } else if (T < cuts.s4) {
+        const c = io(seg(T, e(8.95), .75)), d = io(seg(T, e(9.98), .7)), z = 1 + (T - cuts.s3) * .012; pan(dala, 1.2 + c * -.06 + d * .1, -.5, .15); drift = T * .5 + 9; qys.material.opacity = 1;
+        const h = mix(mix(9.2, 5.3, c), 9.6, d) * z; pose(h, 2.35, mix(mix(-4.6, -2.65, c), -6.3, d), 0); line('p1');
+      } else if (T < cuts.s5) { const u = T - cuts.s4; pan(bet, 1.03 + u * .022, -.1 - u * .05, -u * .02); drift = T * 1.6; line('p2'); }
+      else if (T < cuts.s6) { const u = T - cuts.s5; pan(bet, 1.32 + u * .03, -1.35 - u * .02, 1.15 + u * .06); drift = T * 1.6; line('p3'); white = seg(T, e(15.3), 1.8) * .95; }
+      else if (T < cuts.s7) {
+        const hit = e(18.12), a = seg(T, cuts.s6, hit - cuts.s6), post = T - hit, sh = post > 0 ? Math.exp(-post * 6) : 0; pan(etik, mix(1.6, 1.16, a * a) + (post > 0 ? post * .012 : 0), Math.sin(T * 71) * sh * .16, mix(-2.4, .3, a * a) + Math.sin(T * 93) * sh * .2); drift = T * .8; line('p4');
+        chip.forEach((o, i) => { const q = post / (.7 + h1(i) * .7); o.visible = post > 0 && q < 1; const an = (h1(i + 1) - .5) * 2.6; o.position.set(.35 + Math.sin(an) * (1.3 + h1(i + 2) * 3) * q * 1.3, -1.75 + (3.1 + h1(i + 3) * 2.4) * q - 5.2 * q * q, 1 + h1(i + 4) * 2); o.rotation.set(T * 6 + i, T * 5, 0); });
+      } else if (T < cuts.A) {
+        const u = T - cuts.s7, br2 = seg(T, e(29.4), .5), bre = br2 ? Math.sin((T - e(29.4)) * 3.2) * .012 : 0; pan(dala, 1.1 + u * .006, .15, .05); drift = T * .5 + 9; pose(4.9 * (1 + u * .003), 0, -2.6); qys.scale.y *= 1 + bre; qys.scale.x *= 1 - bre * .5;
+        const fly = (a, b) => io(seg(T, a, b - a)); { const q = fly(e(21.84), e(22.35)); puff.visible = T > e(21.2) && q < 1; puff.scale.setScalar(Math.max(.001, pop(T, e(21.24), .45) * (1.25 - q * .9))); puff.position.set(mix(-3.1, -.75, q), mix(1.15, -.1, q) + Math.sin(q * Math.PI) * .5, 1); }
+        cry.forEach((o, i) => { const q = fly(e(23.2) + i * .02, e(23.95) + i * .03); o.visible = T > e(22.9) && q < 1; const an = i / 16 * 6.283; o.position.set(mix(3.05 + Math.cos(an) * .5, (h1(i) - .5) * .5, q), mix(1.2 + Math.sin(an) * .42, 1.0 - h1(i + 2) * .6, q), 1); o.scale.setScalar(pop(T, e(22.92) + i * .012, .35) * (1 - q * .5)); o.rotation.set(T * 2 + i, T * 1.5, 0); });
+        chip.forEach((o, i) => { let on = false, q = 0; [25.2, 26.2].forEach((v, k) => { const z = (T - e(v)) / .8; if (z > 0 && z < 1 && i % 2 === k) { on = true; q = z; } }); o.visible = on; const s = i % 2 ? 1 : -1; o.position.set(s * .42 + (h1(i) - .5) * 2.2 * q, -2.5 + 2.4 * h1(i + 1) * q - 1.9 * q * q, 1); o.scale.setScalar(.65); o.rotation.set(T * 5 + i, i, 0); });
+        [['l1', 21.24], ['l2', 22.92], ['l3', 24.68], ['l4', 28.4]].forEach(([i, v]) => { vis(i, true); show($(i), out(seg(T, e(v) - .05, .4))); const m = $(i).querySelector('b'), w = { l1: 21.84, l2: 23.28, l3: 25.68, l4: 29.44 }[i]; m.style.opacity = out(seg(T, e(w) - .05, .35)); });
+        life.visible = br2 > 0; const beat = 1 + Math.pow(Math.max(0, Math.sin((T - e(29.4)) * 6)), 4) * .18; life.position.set(0, .15, 1); life.scale.setScalar(.62 * pop(T, e(29.4), .5) * beat); life.rotation.y = Math.sin(T * 1.5) * .3;
+      } else if (T < cuts.end) {
+        const u = T - cuts.s8; pan(agash, 1.03 + u * .0022, .1, 0); amt = 0; leaf.visible = true;
+        const one = e(51.5), two = e(54.15), ans = e(59.04), f = seg(T, e(52.5), 1.5), sw = Math.sin(f * 9) * (1 - f) * .7; let k = pop(T, cuts.s8 + .1, .5), wave = 0;
+        if (T < two) { leaf.position.set(mix(-.55, .25, f) + sw, mix(.15, -2.15, io(f)), 1.2); lb.rotation.set(-1.15 * io(f), sw * 1.2, .5 + sw); leaf.scale.setScalar(.42 * k); }
+        else { const g = out(seg(T, two, .6)); wave = out(seg(T, e(55.3), .5)); leaf.position.set(mix(.25, -.72, g), mix(-2.15, -1.05, g) + Math.sin(T * 2.4) * .07, 1.2); lb.rotation.set(mix(-1.15, 0, g), mix(0, -.3, g), Math.sin(T * 2.2) * .1); leaf.scale.setScalar(mix(.42, .66, g) * (1 + (T > ans ? Math.abs(Math.sin((T - ans) * 5)) * .08 * (1 - seg(T, ans, 2)) : 0))); }
+        lf(T, two + .4, T > ans ? .5 : 0); const wv = Math.sin(T * 8); aL(-.62, .0, .1, .75 + wv * .4, .6, wave); aR(.62, 0, .1, -.35, -.5, wave);
+        vis('quiz', true); show($('qh'), out(seg(T, e(50.2), .45))); show($('c1'), out(seg(T, one, .45))); show($('c2'), out(seg(T, two, .45)));
+        const th = e(58.6) - 3.2 + .15; const left = 3 - (T - th); $('ring').style.opacity = T > th && left > 0 ? 1 : 0; $('rn').textContent = Math.max(1, Math.ceil(left)); $('rc').style.strokeDashoffset = 283 * (1 - cl(left / 3));
+        const a = seg(T, ans, .35); $('c1').style.opacity = Math.min($('c1').style.opacity, 1 - a * .55); $('c2').className = 'card' + (T > ans ? ' ok' : ''); $('tick').style.opacity = a; $('tick').style.transform = `scale(${pop(T, ans, .45)})`; $('hw').style.color = T > e(61.4) ? '#ffd9b8' : ''; show($('why'), out(seg(T, e(61.44), .45)));
+      } else { const u = T - cuts.end; pan(dala, 1.15 + u * .012, -.3, 0); $('end').style.opacity = 1; const q = out(seg(u, .05, .6)); show($('elogo'), q); show($('eurl'), out(seg(u, .4, .6))); show($('etag'), out(seg(u, .7, .6))); }
+      snowfall(T, drift, amt); flk.forEach(f => f.m.visible = amt > 0);
+    }
+    $('frost').style.opacity = white; $('fade').style.opacity = Math.max(1 - seg(T, 0, .35), seg(T, END - .5, .45), ...Object.values(cuts).map(c => 0));
     R.render(S, cam);
   };
-  document.fonts.load('700 50px Onest', 'Қарқұңі').then(() => api.ready = true);
+  Promise.all([texReady, document.fonts.load('700 50px Onest', 'Қарқұңі'), document.fonts.load('500 50px Onest', 'Қарқұңі')]).then(() => api.ready = true);
 });
