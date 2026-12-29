@@ -50,7 +50,7 @@ fontReady.then(() => {
       const u = T - c.s2; pan(juk, 1.03 + u * .003, 0, 0);
       if (T < c.s2q) name(T, 'Ахмет Байтұрсынұлы<small>«Аққу, шортан һәм шаян»</small>', c.s2 + .3); else if (T < c.s2a) line(T, V, 70); else if (T < c.s2b) say(T, 'Бұл – <b>бірлігі жоқ</b><br>адамдар', c.s2a); else say(T, 'Жүк <b>орнында</b> тұр', c.s2b);
     } else if (T < c.L) {
-      const u = T - c.s3, te = w('ешкіні') - .15, z = 1.03 + u * .003; vis('shade', true); $('shade').style.opacity = .8; pan(a1, z, 0, 0); pan(a2, z, 0, 0); const k = io(seg(T, w('мүйізіне') - .1, .7)); a2.visible = k > 0; a2.material.opacity = k;
+      const u = T - c.s3, te = w('ешкіні') - .15, z = 1.03 + u * .003; vis('shade', true); pan(a1, z, 0, 0); pan(a2, z, 0, 0); const k = io(seg(T, w('мүйізіне') - .1, .7)); a2.visible = k > 0; a2.material.opacity = k; $('shade').style.opacity = mix(.8, .15, k);
       if (T < c.s3q) name(T, 'Ыбырай Алтынсарин<small>«Түлкі мен ешкі»</small>', c.s3 + .3); else if (T < te) say(T, 'Түлкі апанға <b>түсіп қалды</b>', c.s3q); else if (T < c.s3a) say(T, 'Ешкіні <b>алдап түсірді</b>', te); else if (T < c.s3b) say(T, 'Өзі <b>қашып кетті</b>', c.s3a); else if (T < w('ешкі', 2) - .15) say(T, 'Түлкі – <b>қу адам</b>', c.s3b); else say(T, 'Ешкі – <b>аңғал адам</b>', w('ешкі', 2) - .15);
     } else if (T < c.end) {
       const ans = w('дұрыс'); pan(qar, 1.03 + (T - c.q) * .002, 0, 0); gl.forEach((q, i) => { q.position.set(-2.4 + Math.cos(i * .7) * 1.6, 1.3 + Math.sin(i * .7) * 1.0, .8); flash(q, T, ans + .1 + i * .07, .7, .9); });
