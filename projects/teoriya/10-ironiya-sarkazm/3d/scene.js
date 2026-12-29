@@ -42,13 +42,13 @@ fontReady.then(() => {
     } else if (w3 === 'U') {
       [[w('мақтап', 2), w('ирония', 3)], [w('ащы', 2), w('сарказм', 3)]].forEach(([a, b], i) => { const r = ur[i], y = Math.sin(T * 1.6 + i) * .03; r.l.visible = T > a - .12; r.r.visible = T > b - .12; r.l.position.y = r.r.position.y = y; kx(r.l, pop(T, a - .12, .45)); kx(r.r, pop(T, b - .12, .45)); }); cz = 14; cy = 3; ly = 2.5; cx = Math.sin((T - c.U) * .3) * .5; capt(T, 'Есіңде сақта', c.U + .15);
     } else if (T < c.A) {
-      const d = w('қандай') - .1, q = w('шынымен') - .1; pan(nos, 1.03 + T * .004, 0, 0); if (T < d) say(T, 'Далада <b>нөсер</b>', w('нөсер') - .15, 716); else if (T < q) say(T, '«Қандай <b>тамаша</b> күн!»', d, 640); else say(T, 'Шынымен<br><b>мақтап</b> тұр ма?', q, 716);
+      const d = w('қандай') - .1, q = w('шынымен') - .1; pan(nos, 1.03 + T * .004, 0, 0); $('film').className = 'card2'; if (T < d) say(T, 'Далада <b>нөсер</b>', w('нөсер') - .15, 730); else if (T < q) say(T, '«Қандай <b>тамаша</b> күн!»', d, 700); else say(T, 'Шынымен<br><b>мақтап</b> тұр ма?', q, 730);
     } else if (T < c.s3) {
-      const u = T - c.s2, z = 1.03 + u * .003, k = io(seg(T, w('жеп') - .3, .8)); [t1, t2].forEach(p => pan(p, z, 0, 0)); t2.visible = k > 0; t2.material.opacity = k;
-      if (T < c.s2q) name(T, 'Ахмет Байтұрсынұлы<small>«Қайырымды түлкі»</small>', c.s2 + .3); else if (T < c.s2a) line(T, V, 92); else if (T < c.s2b) say(T, 'Балапандарды <b>өзі жеді</b>', w('балапандарды') - .1); else if (T < c.s2c) say(T, '«Қайырымды» деп<br><b>мысқылдап</b> тұр', c.s2b); else say(T, 'Бұл – <b>ирония</b>', c.s2c);
+      const u = T - c.s2, z = 1.03 + u * .003, k = io(seg(T, w('жеп') - .3, .8)); [t1, t2].forEach(p => pan(p, z, 0, 0)); t2.visible = k > 0; t2.material.opacity = k; vis('shade', true); $('shade').style.opacity = .7;
+      if (T < c.s2q) name(T, 'Ахмет Байтұрсынұлы<small>«Қайырымды түлкі»</small>', c.s2 + .3); else if (T < c.s2a) line(T, V, 92); else if (T < c.s2b) say(T, 'Балапандарды<br><b>өзі жеді</b>', w('балапандарды') - .1); else if (T < c.s2c) say(T, '«Қайырымды»<br>деп <b>мысқылдап</b> тұр', c.s2b); else say(T, 'Бұл – <b>ирония</b>', c.s2c);
     } else if (T < c.U) {
-      const u = T - c.s3; pan(jan, 1.03 + u * .003, 0, 0);
-      if (T < c.s3q) name(T, 'Бердібек Соқпақбаев<small>«Менің атым Қожа»</small>', c.s3 + .3); else if (T < c.s3a) say(T, '«Ал сен <b>көшедегі<br>иттерді тәртіпке салуға</b><br>ауылда қалатын болдың»', w('сен') - .15); else if (T < c.s3b) say(T, 'Қожаның <b>жанына батты</b>', c.s3a); else say(T, 'Бұл – <b>сарказм</b>', c.s3b);
+      const u = T - c.s3; pan(jan, 1.03 + u * .003, 0, 0); $('film').className = 'card2';
+      if (T < c.s3q) name(T, 'Бердібек Соқпақбаев<small>«Менің атым Қожа»</small>', c.s3 + .3, 48); else if (T < c.s3a) say(T, '«Ал сен <b>көшедегі<br>иттерді тәртіпке салуға</b><br>ауылда қалатын болдың»', w('сен') - .15, 48); else if (T < c.s3b) say(T, 'Қожаның <b>жанына батты</b>', c.s3a, 48); else say(T, 'Бұл – <b>сарказм</b>', c.s3b, 48);
     } else if (T < c.end) {
       const ans = w('дұрыс'); pan(syn, 1.03 + (T - c.q) * .002, 0, 0); gl.forEach((q, i) => { q.position.set(-2.4 + Math.cos(i * .7) * 1.6, 1.0 + Math.sin(i * .7) * 1.0, .8); flash(q, T, ans + .1 + i * .07, .7, .9); });
       quiz(T, c.q + .15, w('бірінші') - .05, w('екінші') - .05, ans, 1, '«Ерте келіпсің ғой!»', '«Тасбақа да жетер еді!»', 'Сырты – мақтау, іші – мысқыл', w('сырты', 2) - .1);
