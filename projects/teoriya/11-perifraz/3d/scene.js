@@ -51,7 +51,7 @@ fontReady.then(() => {
       [[w('аты', 3), w('метафора', 2)], [w('атының'), w('перифраз', 4)]].forEach(([a, b], i) => { const r = ur[i], y = Math.sin(T * 1.6 + i) * .03; r.l.visible = T > a - .12; r.r.visible = T > b - .12; r.l.position.y = r.r.position.y = y; kx(r.l, pop(T, a - .12, .45)); kx(r.r, pop(T, b - .12, .45)); }); cz = 14; cy = 3; ly = 2.5; cx = Math.sin((T - c.U) * .3) * .5; capt(T, 'Есіңде сақта', c.U + .15);
     } else if (T < c.A) {
       // алдымен бос дала, «Арыстан!» дегенде камера арыстанға бұрылады
-      const ta = w('арыстан'), k = io(seg(T, ta - .45, .9)); pan(ary, mix(1.62, 1.03 + T * .003, k), mix(-4.55, 0, k), mix(-1.2, 0, k)); if (T < ta - .1) say(T, '<b>Аң патшасы</b> кім?', w('аң') - .1, 640); else if (T < w('атын') - .15) say(T, '<b>Арыстан!</b>', ta - .05, 760); else say(T, 'Атын айтпасам да,<br><b>бірден таптың</b>', w('бірден') - .15, 740);
+      const ta = w('арыстан'), k = io(seg(T, ta - .45, .9)); pan(ary, mix(1.85, 1.03 + T * .003, k), mix(-6.3, 0, k), mix(-1.2, 0, k)); if (T < ta - .1) say(T, '<b>Аң патшасы</b> кім?', w('аң') - .1, 640); else if (T < w('атын') - .15) say(T, '<b>Арыстан!</b>', ta - .05, 760); else say(T, 'Атын айтпасам да,<br><b>бірден таптың</b>', w('бірден') - .15, 740);
     } else if (T < c.s) {
       pan(kok, 1.03 + (T - c.k) * .006, 0, 0); vis('shade', true); $('shade').style.opacity = .7; const tk = w('көкшетау') - .12; if (T < tk) say(T, '«Арқаның<br><b>кербез сұлуы</b>»', w('арқаның') - .1); else say(T, '<b>Көкшетау</b>', tk);
     } else if (T < c.N) {
