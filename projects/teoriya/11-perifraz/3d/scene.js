@@ -43,6 +43,7 @@ fontReady.then(() => {
     } else if (w3 === 'E') {
       [[e1, w('ақ'), w('мақта')], [e2, w('көгілдір'), w('газ')]].forEach(([e, a, b], i) => { const y = Math.sin(T * 1.6 + i) * .03; e.top.visible = T > a - .12; kx(e.top, pop(T, a - .12, .45)); e.top.position.y = 4.75 + y; e.o.visible = T > b - .15; kx(e.o, pop(T, b - .15, .5)); e.low.visible = T > b - .05; kx(e.low, pop(T, b - .05, .45)); });
       e1.o.rotation.z = Math.sin(T * 1.5) * .03; fl.forEach((g, i) => g.scale.set(1, .85 + Math.sin(T * 11 + i * 2.1) * .13 + Math.sin(T * 17 + i) * .08, 1));
+      if (T < w('ақ')) capt(T, 'Мысалы', c.E + .1);
       cz = 14.6; cy = 3.3; ly = 2.7; cx = Math.sin((T - c.E) * .3) * .5;
     } else if (w3 === 'N') {
       const k = io(seg(T, w('шатастырма') - .1, .6)), y = Math.sin(T * 1.7) * .04; kx(n1, pop(T, c.N + .08)); kx(n2, pop(T, c.N + .2)); n1.position.set(mix(-1.5, -3.1, k), 3.1 + y - (1 - k) * .1, 0); n2.position.set(mix(1.5, 3.1, k), 2.6 - y + (k) * .45 - .1, mix(-.9, 0, k)); n1.rotation.z = (1 - k) * .12; n2.rotation.z = (1 - k) * -.12;
